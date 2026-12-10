@@ -454,3 +454,5 @@ body.l-en:not(.l-ja):not(.l-ro) :is(td.ref, .uses-pop) .cv:is(.ce, .cj.or-en, .c
 .theme-note{display:grid;grid-template-columns:auto minmax(0,auto);column-gap:.6em;row-gap:.2em;justify-content:start;align-items:baseline}
 .theme-note .tn-l{grid-column:1} .theme-note .tn-w{color:var(--muted);font-size:.92em;white-space:normal} .theme-note .tn-p{grid-column:2;justify-self:start;white-space:nowrap}
 .theme-note .artist{display:inline;margin:0}
+details.sg-also>summary{font-family:var(--body);font-size:var(--s-1);font-weight:400;color:var(--muted)}   /* the films' "also play in" list: a small toggle under the songs, its title in line with theirs */
+details.sg-also>ul{margin:0 0 .5em 29px}   /* the list under its title (summary padding 4px + chevron 13px + gap 12px) */
