@@ -32,15 +32,17 @@ a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* language visibility: the checkboxes set body.l-ja / l-ro / l-en, and these rules are the only ones that read them */
-/* two-language text (.tx, from bi()/tx()): Japanese and/or English; English if only romaji is on */
+/* titles, headings, notes (.tx, from bi()/tx()): Japanese, romaji (when the text has it) and English. Romaji on with no
+   romaji to show: the English stands in (unless the Japanese does: .or-ro, Latin letters) */
 .tx>span{display:none}
-body.l-ja .tx>.ja, body.l-en .tx>.en, body:not(.l-ja):not(.l-en) .tx>.en{display:inline}
-/* both on: the English sits under the Japanese, quieter */
-body.l-ja.l-en .tx>.ja+.en{display:block;font-size:.86em;font-weight:400;color:var(--muted);margin-top:.15em;line-height:1.35}
-/* .full (notes, running text): English full-size; .inl (buttons, counts): both on one line */
-body.l-ja.l-en .tx.full>.ja+.en{font-size:1em;line-height:inherit}
-body.l-ja.l-en .tx.inl>.ja+.en{display:inline;font-size:inherit;color:inherit;font-weight:inherit;margin:0;line-height:inherit}
-body.l-ja.l-en .tx.inl>.ja+.en::before{content:' / '}
+body.l-ja .tx>.ja, body.l-ro .tx>.ro, body.l-ro .tx>.ja.or-ro, body.l-en .tx>.en,
+body.l-ro:not(.l-ja):not(.l-en) .tx:not(:has(>.ro, >.or-ro))>.en{display:inline}
+/* several on: each later line sits under the first, quieter */
+body.l-ja.l-ro .tx>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx>.ro+.en, body.l-ja.l-en .tx>.ja~.en, body.l-ro.l-en .tx>.ja.or-ro+.en{display:block;font-size:.86em;font-weight:400;color:var(--muted);margin-top:.15em;line-height:1.35}
+/* .full (notes, running text): every line full-size; .inl (buttons, counts): all on one line, with / between */
+body.l-ja.l-ro .tx.full>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx.full>.ro+.en, body.l-ja.l-en .tx.full>.ja~.en, body.l-ro.l-en .tx.full>.ja.or-ro+.en{font-size:1em;line-height:inherit}
+body.l-ja.l-ro .tx.inl>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx.inl>.ro+.en, body.l-ja.l-en .tx.inl>.ja~.en, body.l-ro.l-en .tx.inl>.ja.or-ro+.en{display:inline;font-size:inherit;color:inherit;font-weight:inherit;margin:0;line-height:inherit}
+body.l-ja.l-ro .tx.inl>.ja+.ro::before, body.l-en:is(.l-ja, .l-ro) .tx.inl>.ro+.en::before, body.l-ja.l-en .tx.inl>.ja~.en::before, body.l-ro.l-en .tx.inl>.ja.or-ro+.en::before{content:' / '}
 /* table cells: each enabled language on its own line in the same cell (Japanese, romaji, English) */
 .cv{display:block}
 body:not(.l-ja) .cv.cj, body:not(.l-ro) .cv.cr, body:not(.l-en) .cv.ce{display:none}
@@ -168,7 +170,32 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* album tables: no text wraps; every column is as wide as its contents (long titles and references are cut off with …
    until their button shows them in full), and the table as wide as its columns */
 table.bk[data-kind=album]{table-layout:auto;width:auto;min-width:0}
-table.bk[data-kind=album] tr.cols th{white-space:nowrap}   /* its columns size to their contents, so a heading and its ? stay on one line */
+table.bk[data-kind=album] tr.cols th{white-space:nowrap}
+/* the songs page: one entry per song, its versions grouped under part rows, then where it plays */
+table.bk[data-kind=song]{table-layout:auto;width:auto;min-width:0}
+table.bk[data-kind=song] tr.cols th{white-space:nowrap}
+table.bk[data-kind=song] td.num{white-space:nowrap}
+table.bk[data-kind=song] td.sg-t{min-width:16em}
+table.bk[data-kind=song] td.sg-ep{white-space:nowrap}
+details.sg-melody table.bk td.sg-ep{white-space:normal;min-width:16em;max-width:30em}   /* a melody piece's uses, each with its cue-sheet description */
+table.bk[data-kind=song] td.sg-ep .sg-n, table.bk[data-kind=song] td.sg-ep .du-ep{white-space:nowrap}
+.sg-cues .du-text{display:flex;align-items:baseline;text-align:left} .sg-cues .du-desc{min-width:0} .sg-cues .refsep{padding:0 .3em;white-space:pre}   /* Ep 7 › its description, the description's lines beside the episode */
+table.bk[data-kind=song], table.bk[data-kind=song] tbody tr:nth-child(even) td{background:#fff}   /* songs: plain white rows, no stripes */
+table.bk[data-kind=song] td.sg-vo{min-width:8em;max-width:16em;font-size:.88em}
+table.bk[data-kind=song] td.sg-t .sg-cr{display:block;margin-top:.25em;font-size:.88em;color:var(--muted)}   /* a version's own credits, under its title */
+table.bk[data-kind=song] td.sg-no{min-width:14em;max-width:26em;font-size:.88em}
+details.sg-melody{margin-left:1.5em}
+.sg-shot{justify-self:start;padding:0;border:1px solid var(--tableborder);border-radius:10px;overflow:hidden;background:none;cursor:zoom-in;line-height:0}   /* a song's still from its opening or ending */
+.sg-shot img{display:block;width:320px;max-width:100%;height:auto}
+details.sub>summary img.sg-th{width:44px;height:44px;box-sizing:border-box;border:1px solid var(--thumbline);border-radius:3px}   /* a song's still, a square detail of it, while the song is closed */
+details.sub[open]>summary img.sg-th{display:none}
+.shot-dlg{padding:0;border:0;border-radius:10px;overflow:hidden;background:#000;max-width:92vw;max-height:90vh;cursor:zoom-out} .shot-dlg img{display:block;max-width:min(92vw,960px);max-height:90vh;width:auto;height:auto}   /* the whole still, within the window */ .shot-dlg::backdrop{background:rgba(20,16,40,.7)}
+.sg-rec{margin:.4em 0 .3em;font-size:1em;font-weight:700}   /* a song's recording with a table of its own (Moonlight Legend: DALI version) */
+.sg-rec-note{margin:0 0 .6em} .sg-rec + .sg-shared{margin-top:0}   /* its arranger, right under the heading */   /* songs page: the pieces using the melody, a panel of their own inside the song's */
+.sg-n{display:block;color:var(--muted);font-size:.92em} .sg-cues{list-style:none;margin:.15em 0 0;padding:0} .sg-cues li{margin:.1em 0} .alt-mark{color:var(--muted);cursor:help;margin-left:.2em}   /* on a phone the table scrolls rather than squeezing the titles */
+.song-link{font-size:.92em}   /* in a cue-sheet row's Notes: the song the row plays */
+.sg-what{display:block;color:var(--muted);font-size:.92em;margin-top:.15em}
+details[id^="song-"]{scroll-margin-top:84px}   /* its columns size to their contents, so a heading and its ? stay on one line */
 table.bk[data-kind=album] col{width:auto}
 table.bk[data-kind=album] :is(td,th){white-space:nowrap}
 /* while a uses list is open, its table's Uses column widens (and Description gives way) */
@@ -221,6 +248,8 @@ details.sub[id^="al-"][open]>summary .al-links{display:inline}
 /* the editor's columns (CD, Track, Uses, Notes): not in the booklet. They share the table's colours; a line in the
    table's border grey down their left edge sets them apart from the book's own */
 .artist{color:var(--muted);font-size:.88em;margin-left:.35em}   /* who sings, after a song title */
+.al-cr{display:block;margin-top:.3em;font-size:.82em;line-height:1.35;color:var(--muted)}   /* albums page: the track's printed credits, under its title */
+.sg-shared{margin:.2em 0 .6em;font-size:.9em;color:var(--muted)}   /* songs page: the credits every version shares, above the table */
 col.w-used{width:7.2em} col.w-rel{width:8.4em} col.w-cdtrk{width:28em} col.w-tvno{width:11.6em}   /* Notes (w-notes): the rest */
 table.bk[data-kind=cdkey] col.w-mno{width:5em} col.w-key{width:17em} col.w-site{width:7em}   /* the key to the CD references */
 table.bk[data-kind=cdkey] td.ed a.go{text-decoration:none}   /* its album links: no underline, the accent color on hover */
@@ -231,6 +260,7 @@ table.bk:not([data-kind=album]) :is(td,th):not(.ed):has(+ .ed){border-right:1px 
 td.notes b{color:var(--muted)}
 td.notes p{margin:0 0 .45em;overflow-wrap:anywhere} td.notes p:last-child{margin-bottom:0}
 .was{color:var(--muted)}
+a.arch{color:var(--muted);font-size:.85em;white-space:nowrap}   /* the Wayback Machine copy of a source link */
 .sl{display:inline-block;transform:skewX(-14deg)}   /* a half-width ! in Japanese text, slanted as the booklet prints it */
 .trk{display:flex;gap:.55em;align-items:flex-start}   /* the cover, and beside it the place above the title */
 .trk>a{flex:none}
@@ -276,7 +306,7 @@ details.epi>summary{display:grid;grid-template-columns:1em 2.6em minmax(0,1fr);g
 details.epi:nth-of-type(even)>summary{background:var(--stripe)}
 details.epi>summary:hover{background:var(--rowhover)}
 details.epi[open]>summary .chev, details.epi[open]>summary .epn{color:var(--band-ink)}
-details.epi[open]>summary .tx>.en, body.l-ja.l-en details.epi[open]>summary .tx>.ja+.en{color:rgb(255 255 255 / .9)}
+body:is(.l-ja, .l-ro, .l-en) details.epi[open]>summary .tx>:is(.ro, .en){color:rgb(255 255 255 / .9)}
 .epn{font-weight:700;color:var(--band);font-variant-numeric:tabular-nums;text-align:right}
 /* an open episode: its title bar becomes the top row of its cue sheet, like a BGM list's title band, inside the same outline */
 details.epi[open]>summary{background:var(--band);color:var(--band-ink);border:1px solid var(--tableborder);border-bottom:0;
@@ -366,6 +396,9 @@ body.l-ja .pop-dlg .dlg-head h2 .cv:is(.cr, .ce), body.l-ro .pop-dlg .dlg-head h
 /* the editor's columns: a soft green, in their head cells and (lightly) their data cells, under a labelled group row */
 table.bk tr.grp th{font-weight:700;padding:.3em .75em;background:var(--colhead);color:var(--band);border-bottom:0;vertical-align:bottom}
 /* the booklet / added-by labels: small, light and italic, all alike; they sit on the row's bottom line */
+.book-note{border:1px solid var(--tableborder);border-radius:10px;overflow:hidden;background:var(--row);max-width:64em}   /* the booklet's notes atop the TV and movie pages, boxed and labeled as the tables' booklet columns are */
+.book-note .book-label{padding:.3em .75em;background:var(--colhead);color:var(--band);font-size:calc(var(--s-1) * .82);font-style:italic;letter-spacing:.02em}
+.book-note .book-body{padding:.5em .75em} .book-note .book-body .note{margin:0} .book-note .book-body .note + .note{margin-top:.5em}
 table.bk .grp-label{display:block;font-size:.82em;line-height:1.35;font-weight:400;font-style:italic;letter-spacing:.02em}
 table.bk:not([data-kind=album]) th.ed{background:var(--edhead);color:var(--edink)}   /* the albums page is all this site's */
 table.bk tr.grp th.ed{background:var(--edgrp);color:var(--edink)}
@@ -401,7 +434,7 @@ td.xcol.cut:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 /* a reference link (BGM list reference, uses): the icon and its text, one link; the text keeps its own look until hover */
 .ref-link{display:flex;gap:.45em;align-items:baseline;color:inherit;text-decoration:none}
 .ref-go{flex:none;width:1.1em;color:var(--band)}
-.ref-i{display:block;width:1.1em;height:1.1em;transform:translateY(.18em)}
+.ref-i{display:block;width:1.1em;height:1.1em;transform:translateY(.18em)} .cd-i{overflow:visible}   /* a disc's outline isn't clipped at a fractional pixel */
 .ref-link:hover, .ref-link:hover *{color:var(--accent)}
 .refsep{color:var(--muted)}
 table.bk td.ref .refcode{white-space:nowrap}
@@ -416,3 +449,8 @@ body.l-en:not(.l-ja):not(.l-ro) :is(td.ref, .uses-pop) .cv:is(.ce, .cj.or-en, .c
   .bar, .btn.back, #uses-pop{display:none !important}
   body{padding-top:0}
 }
+/* the TV page's season opening theme line, under the heading */
+.theme-note{margin:.2rem 0 .5rem calc(.42rem + 1px + .75rem)}   /* starts at the left edge of the season's logo, where the episodes' chevrons are (the list's edge plus a row's padding) */
+.theme-note{display:grid;grid-template-columns:auto minmax(0,auto);column-gap:.6em;row-gap:.2em;justify-content:start;align-items:baseline}
+.theme-note .tn-l{grid-column:1} .theme-note .tn-w{color:var(--muted);font-size:.92em;white-space:normal} .theme-note .tn-p{grid-column:2;justify-self:start;white-space:nowrap}
+.theme-note .artist{display:inline;margin:0}

@@ -1,0 +1,16 @@
+series,role,place,first_ep,last_ep,song,what_en,note_en,credit_ja,credit_ro,credit_en,note_check,also,listed
+SM,opening,2-2,\N,\N,\N,\N,"The version in the first season and R: the same DALI recording as 1-1, with the tolling bell and the tone over it before the song; it doesn't have the sound effect that plays when the R logo is shown",\N,\N,\N,\N,\N,\N
+R,opening,2-2,\N,\N,\N,\N,\N,\N,\N,\N,\N,\N,\N
+S,opening,4-2,\N,\N,\N,\N,"The Sailor Moon S version: the same Moon Lips recording as 5-2; the tone over the bell before the song is different this time, and it has the sound effect for the S logo",\N,\N,\N,\N,\N,\N
+SS,opening,5-2,\N,\N,\N,\N,"The Sailor Moon SuperS version: the same Moon Lips recording as 4-2; the tone over the bell before the song goes back to the original version (as in 2-2), and it has the sound effect for the SuperS logo",\N,\N,\N,"The SuperS special plays it too: matched from the audio of the special, 2026-12-04.",TV-SP,\N
+ST,opening,6-2,\N,\N,\N,\N,\N,\N,\N,\N,\N,\N,\N
+SM,ending,1-56,1,26,\N,\N,\N,\N,\N,\N,\N,\N,\N
+SM,ending,2-26,27,46,\N,\N,\N,\N,\N,\N,\N,\N,\N
+R,ending,3-18,47,89,\N,\N,\N,\N,\N,\N,"Episode 89 ends with it too: matched from the audio of the episode, and the user confirmed it, 2026-12-04 (the span was 47–88 before).",\N,\N
+S,ending,3-18,90,91,\N,\N,\N,\N,\N,\N,\N,\N,\N
+S,ending,4-22,92,127,\N,\N,\N,\N,\N,\N,\N,\N,\N
+SS,ending,5-16,128,140,\N,\N,\N,\N,\N,\N,"The SuperS special plays it too: matched from the audio of the special, 2026-12-04.",TV-SP,\N
+SS,ending,10-28,141,166,\N,\N,\N,\N,\N,\N,\N,\N,\N
+ST,ending,\N,167,172,the-wind-and-the-sky-surely,Konishi arrangement,"The TV ending in episodes 167–172, a TV size; never released on CD",編曲／小西貴雄,Henkyoku: Konishi Takao,Arrangement: Takao Konishi,\N,\N,\N
+ST,ending,歌-1-10,173,199,\N,Otsuki arrangement,The TV ending in episodes 173–199 is this recording edited down to a TV size,編曲／大槻啓之,Henkyoku: Ootsuki Hiroyuki,Arrangement: Hiroyuki Otsuki,Matched from the audio 2026-11-26.,\N,\N
+ST,ending,10-2,200,200,\N,\N,\N,\N,\N,\N,"Episode 200 ends with the Moon Lips TV size of Moonlight Legend, which the cue sheet lists (B M14), so it is not counted twice",\N,1

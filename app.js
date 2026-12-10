@@ -2,13 +2,13 @@
    The pages set window.MMB_VIEW before loading it; everything above the view-specific part is shared. */
 (async () => {
 /* which page this is: 'cues' (index.html: the TV series' BGM lists), 'tv' (tv.html: the TV cue sheets), 'films'
-   (movies.html: the movies' cue sheets, which double as their BGM lists) or 'albums' (albums.html). A link to another page
+   (movies.html: the movies' cue sheets, which double as their BGM lists), 'albums' (albums.html) or 'songs' (songs.html). A link to another page
    carries ?from=, so the page it opens offers "← Back" (see backBtn); the browser's referrer would do, but it is empty for
    pages opened from a file. */
-const VIEW = ['albums', 'tv', 'films'].includes(window.MMB_VIEW) ? window.MMB_VIEW : 'cues';
-const PAGE = {cues: 'index.html', tv: 'tv.html', films: 'movies.html', albums: 'albums.html'};
+const VIEW = ['albums', 'tv', 'films', 'songs'].includes(window.MMB_VIEW) ? window.MMB_VIEW : 'cues';
+const PAGE = {cues: 'index.html', tv: 'tv.html', films: 'movies.html', albums: 'albums.html', songs: 'songs.html'};
 const pageHref = v => v === VIEW ? '' : `${PAGE[v]}?from=${VIEW}`;
-const HOME = pageHref('cues'), ALBUMS_PAGE = pageHref('albums');
+const HOME = pageHref('cues'), ALBUMS_PAGE = pageHref('albums'), SONGS_PAGE = pageHref('songs');
 /* the page a row lives on: TV cue-sheet rows (r-TV-98-B-19) and episodes (ep98, sp) on tv.html; film rows (q-MOVIE-R-6)
    and the films' instrumentals lists (ROW_PANEL marks them) on movies.html; the BGM lists on index.html */
 const pageOfRow = id => /^(r-|ep\d+$|sp$)/.test(id) ? 'tv' : /^q-/.test(id) || ROW_PANEL[id]?.film ? 'films' : 'cues';
@@ -46,7 +46,7 @@ if (!D) {
   return;
 }
 /* the TIME column's tip: the booklet's notes on its TIMEs (p.104), transcribed in its Japanese (shown when Japanese is on) and our English (hidden when Japanese is on without English) */
-const TIME_TIP = ['Transcribed from the booklet:',
+const TIME_TIP = ['Transcribed from the Memorial Music Box booklet:',
   {ja: '※TIMEは、オリジナルのBGMリストより転載しています。'}, {en: '※TIMEs are taken from the original BGM list.'},
   {ja: '今回の〔メモリアルミュージックボックスへの〕収録にあたって編集を施した楽曲は、このリストのTIME表示と実際の収録時間が異なる場合があります。'},
   {en: 'For pieces edited for inclusion in this [Memorial Music Box] set, the TIME in this list may differ from the actual length on the CD.'},
@@ -60,7 +60,7 @@ const UI = {
   epHead: [{h: ['M','M','M'], c: 'num'}, {h: ['曲の内容','Kyoku no naiyou','Scene / music']}, {h: ['クレジット','Kurejitto','Credit'], c: 'code'}, {h: ['秒','Byou','Sec.'], c: 'tm'}],
   bgmHead: [{h: ['M-NO.','M-NO.','M-NO.'], c: 'code'}, {h: ['TIME','TIME','Time'], c: 'tm', t: TIME_TIP}, {h: ['内容','Naiyou','Description']}, {h: ['収録CD','Shuuroku CD','CD'], c: 'num', pop: 'cdkey'}],
   qHead: [{h: ['NO.','NO.','No.'], c: 'num'}, {h: ['M-NO.','M-NO.','M-NO.'], c: 'code'}, {h: ['TIME','TIME','Time'], c: 'tm', t: TIME_TIP}, {h: ['内容','Naiyou','Description']}, {h: ['収録CD','Shuuroku CD','CD'], c: 'num', pop: 'cdkey'}],
-  albums: 'Albums', albumsMast: 'Sailor Moon Albums, Annotated', cuesNav: 'TV BGM Lists', tvNav: 'TV Cue Sheets', filmsNav: 'Movie Cue Sheets & BGM Lists',   // the bar's links to the pages
+  albums: 'Albums', albumsMast: 'Sailor Moon Albums, Annotated', songs: 'Songs', songsMast: 'Sailor Moon Songs, Annotated', cuesNav: 'TV BGM Lists', tvNav: 'TV Cue Sheets', filmsNav: 'Movie Cue Sheets & BGM Lists',   // the bar's links to the pages
 };
 /* the editor's columns, after the book's own: not in the booklet */
 const ED_HEAD = {
@@ -88,19 +88,21 @@ const filmRowId = (w, r) => `q-${w.id}-${r.m}`;
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* Language display. The checkboxes set body.l-ja / l-ro / l-en, and styles.css shows or hides each line from those.
-   - bi(jaHtml, enHtml, cls): any text with a Japanese and an English version (titles, headings, notes, labels,
-     buttons). Shows whichever of the two is switched on, the English under the Japanese when both are,
-     and the English when only romaji is on. cls 'full' keeps the English full-size (notes, running text);
+   - bi(jaHtml, enHtml, cls, roHtml): any text with a Japanese and an English version, and optionally romaji (titles,
+     headings, notes, labels, buttons). Shows whichever are switched on, each later one under the first, quieter;
+     with romaji on but none to show, the English stands in. cls 'full' keeps the English full-size (notes, running text);
      'inl' puts both on one line (buttons, counts).
    - tx(triple, fix, cls): bi() for a [Japanese, romaji, English] triple (or a [Japanese, English] pair), escaped,
      with an optional misprint correction in the Japanese.
-   - stack(triple): table cells, the only place romaji appears: every enabled language on its own line.
+   - stack(triple): table cells: every enabled language on its own line.
    - tm(time, fix, marker): times (printed and/or decimal), with a note marker after a misprint.
    - en(html): text this site wrote, which is English only and always shown.
    In the data, a time, description or credit that reads the same in all three languages is one string, and a blank one
    is left out; tri() turns either back into a triple. */
 const tri = a => Array.isArray(a) ? a : [a ?? '', a ?? '', a ?? ''];
-const ext = (url, text, note) => `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(note)}">${text}</a>`;
+/* an outside link; a source with a Wayback Machine copy (data.js arch) gets a small "archived" link after it, in case it goes away */
+const archived = url => { const a = D.arch?.[url]; return a ? ` <a class="arch" href="${esc(a[0])}" target="_blank" rel="noopener" title="${esc(`Archived copy (Wayback Machine, ${a[1]})`)}">(archived)</a>` : ''; };
+const ext = (url, text, note) => `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(note)}">${text}</a>${archived(url)}`;
 /* a link when there is a source address, plain text when there isn't */
 const extOr = (url, text, note) => url ? ext(url, text, note) : text;
 const fixSpan = (printed, mark) => `<span class="fixed"><s>${printed}</s><mark>${mark}</mark></span>`;
@@ -122,8 +124,15 @@ const jaWords = html => html.split(/(<[^>]*>)/).map(part => part.startsWith('<')
 /* the booklet's typeface slants a half-width ! in Japanese text (its full-width ！ stands upright), so the page tilts
    it too (.sl in styles.css); the text itself stays a plain ! for copying and search */
 const slant = h => h.replace(/!(?![^<]*>)/g, '<span class="sl">!</span>');
-const bi = (j, e, cls) => `<span class="tx${cls ? ' ' + cls : ''}"><span class="ja" lang="ja" translate="no">${slant(j)}</span><span class="en">${jaWords(e)}</span></span>`;
-const tx = (a, f, cls) => bi(jaFix(a[0], f), esc(a[a.length - 1]), cls);
+/* r: the romaji (HTML), when it reads differently from the Japanese; or-ro marks a Japanese line that stands in for it
+   (HEART MOVING), so romaji alone shows it instead of falling back to the English */
+const bi = (j, e, cls, r) => `<span class="tx${cls ? ' ' + cls : ''}"><span class="ja${r === '' ? ' or-ro' : ''}" lang="ja" translate="no">${slant(j)}</span>`
+  + (r ? `<span class="ro" translate="no">${r}</span>` : '') + `<span class="en">${jaWords(e)}</span></span>`;
+const tx = (a, f, cls) => {
+  const r = a.length > 2 && a[1] ? a[1] : null;
+  // romaji that reads the same as the Japanese (a title in Latin letters) isn't repeated; with no romaji at all, the English stands in
+  return bi(jaFix(a[0], f), esc(a[a.length - 1]), cls, r === null ? undefined : same(r, a[0]) ? '' : esc(r));
+};
 /* text this site wrote (labels, notes, tooltips): English only, shown whichever languages are switched on.
    en() takes HTML; Japanese quoted inside it is still marked for auto-translate. */
 const en = h => `<span class="en1">${jaWords(h)}</span>`;
@@ -137,10 +146,10 @@ function tm(t, f, k){
 }
 
 /* ---------- static labels ---------- */
-label('mastTitle', {albums: UI.albumsMast, tv: UI.tvMast, films: UI.filmsMast, cues: UI.mast}[VIEW]);
-/* the bar's links to the four pages, in page order: TV BGM Lists, TV Cue Sheets, Movie Cue Sheets & BGM Lists, Albums; this
+label('mastTitle', {albums: UI.albumsMast, songs: UI.songsMast, tv: UI.tvMast, films: UI.filmsMast, cues: UI.mast}[VIEW]);
+/* the bar's links to the pages, in page order: TV BGM Lists, TV Cue Sheets, Movie Cue Sheets & BGM Lists, Albums, Songs; this
    page's own button is marked (styles.css colours it) */
-{ const NAV = {cues: UI.cuesNav, tv: UI.tvNav, films: UI.filmsNav, albums: UI.albums};
+{ const NAV = {cues: UI.cuesNav, tv: UI.tvNav, films: UI.filmsNav, albums: UI.albums, songs: UI.songs};
   document.querySelectorAll('#bar [data-nav]').forEach(a => { const v = a.dataset.nav, here = v === VIEW;
     a.innerHTML = en(esc(NAV[v])); a.href = here ? PAGE[v] : pageHref(v); a.classList.toggle('current', here);
     if (here) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
@@ -149,6 +158,8 @@ const ED_NOTES = [
   'The BGM Lists and Cue Sheets are transcribed as printed in the Sailor Moon Memorial Music Box booklet. Many thanks to <a href="https://sailormusic.net/guide-to-sailor-moon-music-cues/" target="_blank" rel="noopener">sailormusic.net</a> for providing the scans of the booklet!<ul class="ed-sub"><li>Columns that are not in the booklet have been added in some places (shaded green, under an “Added by this site” heading):<ul class="ed-sub"><li>Notes, with corrections and their sources</li><li>CD / Track, showing which disc and track each piece is on, with any corrections applied (the cover links to the album and the track number to the track, on the Albums page)</li><li>Uses, listing every episode and film that uses a piece</li><li>Related, linking each piece to its other versions (full, karaoke and instrumental versions, edits, other recordings) and to the songs whose melodies it uses</li></ul></li><li>半 in the original means "and a half": 28"半 is 28.5 seconds. When the 日本語 button is off, times are shown as decimals.</li></ul>',
   'English episode titles are Viz Media\'s official translations, as listed on <a href="https://www.hulu.com/series/sailor-moon-4e1c9108-f973-48fb-8824-a69280ca0438" target="_blank" rel="noopener">Hulu</a>.',
   'Thanks to <a href="https://vgmdb.net/" target="_blank" rel="noopener">VGMdb</a> for providing high-quality scans of the album covers, booklets, and tray cards. Our Japanese album and track names are transcribed directly from those scans.',
+  'Thanks to <a href="https://threelights.net/gallery/index.php?cat=11" target="_blank" rel="noopener">threelights.net</a> for its scans of the original 3-inch singles. Their covers, track names and credits (the lyric sheets\' 作詩, 作曲 and 編曲 lines) are transcribed from those scans.',
+  'Thanks to <a href="https://sailormooncenter.net/3/music_files/" target="_blank" rel="noopener">Sailor Moon Center</a> for its scans of the music collections. The songs\' credits on those albums are transcribed from them.',
   'Some of the English and romaji track titles reference the ones on <a href="https://sailormusic.net/anime/memorial-music-box/" target="_blank" rel="noopener">sailormusic.net</a> and <a href="https://vgmdb.net/album/26875" target="_blank" rel="noopener">VGMdb</a>, edited to match this site\'s style.',
   'If you spot an error, please <a href="https://github.com/gigglyfluff/sailor-moon-cue-sheets/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> to report it (you\'ll need a free GitHub account).'];
 /* an episode's site note on its title, under its cue sheet when it is opened. A misprint the data corrects (w.hx) is
@@ -161,10 +172,10 @@ const toeiLink = w => { const first = Math.min(...D.works.filter(x => x.type ===
 /* each note takes the episode and its Toei link (TOEI). asPrinted: the booklet's title kept in the list, beside the
    official one on Toei's site (as Toei writes it), and what differs */
 const bookTitle = w => w.h[0].replace(/^第\d+話\s*/, '');
-const asPrinted = (official, why) => (w, TOEI) => `The booklet lists this episode's title as ${bookTitle(w)}; the official title on ${TOEI} is ${official}. ${why} Our episode list uses the version from the booklet.`;
+const asPrinted = (official, why) => (w, TOEI) => `The Memorial Music Box booklet lists this episode's title as ${bookTitle(w)}; the official title on ${TOEI} is ${official}. ${why} Our episode list uses the version from the booklet.`;
 const EP_TITLE_NOTES = {
-  43: (w, TOEI) => `The booklet misprints this episode's title as さぎが孤立, dropping the first う of うさぎ (Usagi). The episode list shows it corrected, うさぎが孤立, as on ${TOEI}.`,
-  162: (w, TOEI) => `The booklet misprints this episode's title as テッドムーンサーカス, without the dakuten on テ. The episode list shows it corrected, デッドムーンサーカス (Dead Moon Circus), as on ${TOEI}.`,
+  43: (w, TOEI) => `The Memorial Music Box booklet misprints this episode's title as さぎが孤立, dropping the first う of うさぎ (Usagi). The episode list shows it corrected, うさぎが孤立, as on ${TOEI}.`,
+  162: (w, TOEI) => `The Memorial Music Box booklet misprints this episode's title as テッドムーンサーカス, without the dakuten on テ. The episode list shows it corrected, デッドムーンサーカス (Dead Moon Circus), as on ${TOEI}.`,
   3: asPrinted('謎の眠り病、守れ乙女の恋する心', 'The booklet writes ねむり ("sleep") in hiragana where Toei uses the kanji, 眠り.'),
   18: asPrinted('進悟の純情！悲しみのフランス人形', 'The booklet leaves out the particle の ("Shingo\'s pure heart"), with the same meaning, and writes 哀しみ where Toei has 悲しみ; both mean "sorrow" and are read kanashimi.'),
   20: asPrinted('なつよ海よ青春よ！おまけに幽霊もよ', 'The booklet writes 夏 ("summer") in kanji where Toei uses hiragana, なつ, and adds an exclamation mark at the end.'),
@@ -179,8 +190,14 @@ const EP_TITLE_NOTES = {
   179: asPrinted('敵?　味方?　スターライツとS戦士', 'The booklet has 敵？味方！, "Enemy? Ally!", where Toei has 敵? 味方?, "Enemy? Ally?": the booklet answers the question the official title leaves open.'),
   194: asPrinted('銀河の聖戦セーラーウォーズ伝説', 'The booklet adds an exclamation mark after 銀河の聖戦.'),
 };
-const epTitleNote = w => { const t = EP_TITLE_NOTES[w.n]?.(w, toeiLink(w)); if (!t) return '';
-  return `<aside class="ed-box"><div class="ed-box-h">${en('Site note')}</div><ul class="ednotes"><li>${en(t)}</li></ul></aside>`; };
+/* sound an episode has that its cue sheet doesn't list (an unusual eyecatch), by episode number: () => HTML (a function, so
+   it can link album tracks once the page has them) */
+const EP_MUSIC_NOTES = {
+  89: () => `Instead of the usual eyecatch, this episode shows two of Usagi's attacks without her voice: Moon Healing Escalation, then Moon Princess Halation, each with the first-season Sailor Moon logo (not Sailor Moon R's) and the cast calling out "Sailor Moon" without Usagi's usual "R!". Their sound effects are on the box set's track <a class="go" href="${esc(ALBUMS_PAGE)}#${esc(trackId('8', '30'))}" title="Show on the albums page">Sound Effects: Sailor Moon 2 (8-30)</a>: Moon Healing Escalation's at the start of the track, Moon Princess Halation's at about 1:15. The cue sheet doesn't list the eyecatch.`,   // the eyecatch and its effects confirmed by ear
+};
+/* an episode's site notes, under its cue sheet: the title note, then any music note */
+const epTitleNote = w => { const t = [EP_TITLE_NOTES[w.n]?.(w, toeiLink(w)), EP_MUSIC_NOTES[w.n]?.()].filter(Boolean); if (!t.length) return '';
+  return `<aside class="ed-box"><div class="ed-box-h">${en(t.length > 1 ? 'Site notes' : 'Site note')}</div><ul class="ednotes">${t.map(x => `<li>${en(x)}</li>`).join('')}</ul></aside>`; };
 const noteList = items => `<ul class="ednotes">${items.map(h => `<li>${en(h)}</li>`).join('')}</ul>`;
 /* production terms the cue sheets and lists use throughout: [term as printed, explanation ja (not shown), term en, explanation en].
    Shown as a table in English, with the booklet's term beside each. */
@@ -203,7 +220,7 @@ const GLOSSARY = [
   ['劇伴', 'ドラマやアニメの劇中音楽（BGM）。', 'Score', 'the show\'s background music.'],
 ];
 /* a table, in alphabetical order of the English term: the English term, the booklet's term, what it means */
-const glossary = () => `<table class="gloss"><thead><tr><th>${en('Term')}</th><th>${en('In the booklet')}</th><th>${en('Meaning')}</th></tr></thead><tbody>`
+const glossary = () => `<table class="gloss"><thead><tr><th>${en('Term')}</th><th>${en('In the Memorial Music Box booklet')}</th><th>${en('Meaning')}</th></tr></thead><tbody>`
   + [...GLOSSARY].sort((x, y) => x[2].localeCompare(y[2], 'en', {sensitivity: 'base'})).map(([tj, , te, de]) => `<tr><th scope="row">${en(esc(te))}</th><td lang="ja" translate="no">${esc(tj)}</td><td>${en(esc(de[0].toUpperCase() + de.slice(1)))}</td></tr>`).join('')
   + '</tbody></table>';
 label('notesBtn', UI.notes); label('openAll', UI.openAll); label('closeAll', UI.closeAll);
@@ -317,7 +334,8 @@ function rowNotes(r){
   else if (r.cdn) mark.cd = add(cdRefs(noteText(r.cdn)));   // a note on a CD entry that stands as printed
   return {items, mark};
 }
-const notesCell = n => `<td class="ed notes">${n.items.map((h, i) => `<p>${mk(i + 1)} ${h}</p>`).join('')}</td>`;
+// extra: this site's links after the notes (the song a row plays, on the songs page)
+const notesCell = (n, extra = '') => `<td class="ed notes">${n.items.map((h, i) => `<p>${mk(i + 1)} ${h}</p>`).join('')}${extra}</td>`;
 
 /* a description cell, as printed: a marker after a misprint in the Japanese line (or at the end of the cell while
    Japanese is off), and one at the end for an editor's note. End-of-cell markers go on every line and styles.css shows
@@ -370,7 +388,7 @@ const REL_ROLE = {
   recording: ['another recording of the song', 'another recording of the song'],
   size: ['the full-length song (this is the {W})', '{W}'],
   uses: ['source of the melody', "uses this song's melody"]};
-const BASIS = {booklet: 'from the booklet', 'tray card': 'from the tray card', 'track titles': 'from the track titles',
+const BASIS = {booklet: 'from the Memorial Music Box booklet', 'tray card': 'from the tray card', 'track titles': 'from the track titles',
   'by ear': 'found by ear', 'audio match': 'found from the audio'};
 /* a BGM-list code's place on the CD (corrections applied), for linking a related piece to its album track */
 let CODE_PLACE;   // built on first use (NO_CD is defined further down)
@@ -405,7 +423,8 @@ function albumName(place){
    of its own for the albums the booklet has no code for: SM for the first Music Collection, and 🎬 for the movies'
    (R 🎬-15). The data keeps its own album keys (MC, RM, SM, SSM), which also name the albums page's anchors. */
 const SHOWN_CODE = {MC: 'SM', RM: 'R\u00a0🎬', SM: 'S\u00a0🎬', SSM: 'SS\u00a0🎬'};   // a no-break space: R 🎬 never splits over two lines
-const shownPlace = place => String(place).replace(/^(MC|RM|SSM|SM)(?=-)/, c => SHOWN_CODE[c]);
+const shownPlace = place => String(place).replace(/^(MC|RM|SSM|SM)(?=-)/, c => SHOWN_CODE[c])
+  .replace(/^(CODC|CODA|FMDC)(\d+)-/, '$1-$2 · ');   // a single: its catalog number, then the track (CODC-8995 · 1)
 /* the two box sets are named, whichever languages are on: Music · 5-21-2, Song · 3-10 */
 function placeLabel(place){
   const o = parseCd(String(place).replace(/[a-z]$/, ''));   // a part of a piece keeps its letter (3-11-3a)
@@ -427,6 +446,21 @@ function relTarget(key){
 /* a BGM-list row's relation keys: its code (or, with none, its CD place), and the whole track its piece is on */
 const relKeys = r => { const pl = r.cdx && r.cdx !== NO_CD ? r.cdx : r.cd, o = parseCd(pl);
   return [r.c !== '—' ? r.c : pl, o ? `${o.code}-${o.key}` : '']; };
+/* a film row's Related keys: its CD place and, for a piece, the whole track (10-27-1 and 10-27: a relation recorded on the
+   track, such as a melody it uses in every piece) */
+const filmRelKeys = r => { const pl = r.cdx && r.cdx !== NO_CD ? r.cdx : r.cd, o = parseCd(pl);
+  return [pl, o && o.piece ? `${o.code}-${o.key}` : '']; };
+/* links to the songs page: a cue-sheet row that plays a song (its sg), and a piece that is a version of one (SONG_OF) */
+const songById = id => (D.songs || []).find(g => g.id === id);
+const songTitle = g => tri(g.t)[2];
+const songLinks = ids => (ids || []).map(songById).filter(Boolean).map(g =>
+  `<p class="song-ref"><a class="go song-link" href="${esc(SONGS_PAGE)}#song-${esc(g.id)}" title="Show the song on the Songs page">${en('\u266a ' + esc(songTitle(g)))}</a></p>`).join('');
+let SONG_OF;
+const songsOf = keys => {
+  if (!SONG_OF) { SONG_OF = {}; (D.songs || []).forEach(g => songVersions(g).forEach(v => [v.key, keyPlace(v.key), ...alsoOn(keyPlace(v.key))].filter(Boolean)
+    .forEach(k => { (SONG_OF[k] ||= new Set()).add(g.id); const c = !parseCd(k) ? null : placeCode(k); if (c) (SONG_OF[c] ||= new Set()).add(g.id); }))); }
+  return [...new Set(keys.flatMap(k => [...(SONG_OF[k] || [])]))].filter(id => songUsed(songById(id)));   // only songs the songs page lists
+};
 /* the Related cell: a piece's relations (keys: its code, its CD place), as the Uses cell: a button, then a list of the
    other pieces, each with its role (Without drums, Karaoke, The full version...) */
 function relCell(keys, cls = 'du'){
@@ -434,8 +468,9 @@ function relCell(keys, cls = 'du'){
   const seen = new Set();
   const list = keys.flatMap(k => REL[k] || []).filter(x => x.kind !== 'same').filter(x => {   // same recordings: the Same as column
     const id = x.kind + '|' + x.other + '|' + x.back; if (seen.has(id) || keys.includes(x.other)) return false; seen.add(id); return true; });
-  if (!list.length) return `<td class="${cls}"></td>`;
-  const n = list.length, count = `${n} related`;
+  const sgs = VIEW === 'songs' ? [] : songsOf(keys);   // the song it is a version of, as the list's first line
+  if (!list.length && !sgs.length) return `<td class="${cls}"></td>`;
+  const n = list.length + sgs.length, count = `${n} related`;
   const toggle = `<button type="button" class="du-toggle" aria-expanded="false" title="Show or hide the related pieces">${en(count)}<svg class="du-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   const phrase = x => {
     let t = REL_ROLE[x.kind]?.[x.back ? 1 : 0] || x.kind;
@@ -462,7 +497,9 @@ function relCell(keys, cls = 'du'){
   // pieces that share a phrase (several tracks that use this song's melody) go under one heading, in first-seen order
   const groups = new Map();
   list.forEach(x => { const t = phrase(x); groups.set(t, [...(groups.get(t) || []), x]); });
-  const html = [...groups].map(([t, xs]) => xs.length === 1 ? line(xs[0], t)
+  const songLine = id => { const g = songById(id);
+    return `<li class="du-use"><a class="go ref-link" href="${esc(SONGS_PAGE)}#song-${esc(id)}" title="Show the song on the Songs page"><span class="ref-go">${REF_ICON}</span><span class="du-text"><span class="du-desc">${en('The song')}:</span> <span class="du-ep">${stack(tri(g.t))}</span></span></a></li>`; };
+  const html = sgs.map(songLine).join('') + [...groups].map(([t, xs]) => xs.length === 1 ? line(xs[0], t)
     : `<li class="du-group"><span class="du-gh">${en(esc(t))}:</span><ul>${xs.map(x => line(x, t, true)).join('')}</ul></li>`).join('');
   return `<td class="${cls}">${toggle}<ul class="du-uses" hidden>${html}</ul></td>`;
 }
@@ -474,21 +511,50 @@ D.works.forEach(w => { const seen = new Set(); w.parts.forEach(p => p.r.forEach(
   if (seen.has(id)) id += '-2';
   seen.add(id); ROW_ID.set(r, id);
 })); });
-/* every use of every cue, by the target's row id: [{w, rows: [{id, part, m}]}] in page order (TV episodes, then films) */
+/* every use of every cue, by the target's row id: [{w, rows: [{id, part, m}]}] in page order (TV episodes, then films).
+   A row naming a song and giving its recording (sgp: "La Soldier" with vocals, CODC227-1) is a use of that track. */
 const USES = {};
-[...D.works.filter(w => w.type !== 'movie'), ...D.works.filter(w => w.type === 'movie')].forEach(w => w.parts.forEach(p => p.r.forEach(r =>
-  new Set((r.cl || []).map(c => c[1]).filter(Boolean)).forEach(t => {
+const useTargets = (w, r) => new Set([...(r.cl || []).map(c => c[1]), ...(r.sgp || []).map(x => x && 'cue-cd-' + x),
+    // a TV row whose credit links nowhere but whose CD the editor supplied (a music box: 8-28) is a use of that track
+    ...(w.type !== 'movie' && r.cdx && r.cdx !== '—' && !(r.cl || []).some(c => c[1]) ? ['cue-cd-' + r.cdx] : [])].filter(Boolean));
+/* the row whose credit cell a row shares (r.sh: the book prints one merged cell over several M rows), or null. The merged
+   cell is one play, so what a row plays that its head row plays too is one use, the head row's (TV-185 B-17/18) */
+const shareHead = (p, r) => r.sh ? p.r.find(h => h.m === r.sh && !h.sh) || null : null;
+[...D.works.filter(w => w.type !== 'movie'), ...D.works.filter(w => w.type === 'movie')].forEach(w => w.parts.forEach(p => p.r.forEach(r => {
+  const head = shareHead(p, r), headTs = head ? useTargets(w, head) : new Set();
+  [...useTargets(w, r)].filter(t => !headTs.has(t)).forEach(t => {
     const list = USES[t] || (USES[t] = []);
     let e = list[list.length - 1];
     if (!e || e.w !== w) list.push(e = {w, rows: []});
     e.rows.push({id: ROW_ID.get(r), part: w.type === 'movie' ? null : p.k[0], m: r.m, d: r.d});   // d: the row's description, for the albums page
-  }))));
+  });
+})));
 /* a film row that plays its own piece is one of that piece's uses (a film table is the film's cue sheet and its music
    list at once): by row id, the use it adds to its own Uses list, and to the list of any row elsewhere reusing it */
 const OWN_USE = {};
 D.works.filter(w => w.type === 'movie').forEach(w => w.parts.forEach(p => p.r.forEach(r => {
-  if (!(r.cl || []).some(c => c[1])) { const id = ROW_ID.get(r); OWN_USE[id] = {w, rows: [{id, part: null, m: r.m}]}; }
+  if (!(r.cl || []).some(c => c[1])) { const id = ROW_ID.get(r); OWN_USE[id] = {w, rows: [{id, part: null, m: r.m, d: r.d}]}; }
 })));
+/* theme songs heard in every episode of a season, or of a run of its episodes (the openings and endings): the cue sheets
+   never list them, so each is one line in its recording's Uses list, counted once per episode. By CD place (2-2):
+   [{s, r, n, from, to}] */
+const THEME_USES = {}, THEME_SONG = {};   // THEME_SONG: a version on no album, by its song: [{s, r, n, from, to, w, x}]
+(D.themes || []).filter(t => !t.l).forEach(t => {   // t.l: the cue sheet lists it already (episode 200's ending), so not counted again
+  const ns = D.works.filter(w => w.type === 'tv' && w.s === t.s && w.n && (!t.a || w.n >= t.a && w.n <= t.b)).map(w => w.n);
+  const sp = (t.o || []).filter(id => D.works.some(w => w.id === id)).length;   // works with no episode number (the SuperS special)
+  const e = {s: t.s, r: t.r, n: ns.length + sp, from: Math.min(...ns), to: Math.max(...ns), sp, w: t.w, x: t.x, c: t.c};
+  if (t.p) (THEME_USES[t.p] ||= []).push(e); else (THEME_SONG[t.g] ||= []).push(e);
+});
+// a recording with no BGM-list row goes by its CD place (cue-cd-2-2), as bgmRowId does
+const themesOf = id => String(id || '').startsWith('cue-cd-') ? THEME_USES[id.slice(7)] || [] : [];
+const THEME_WORDS = {opening: ['毎回のオープニング', 'Maikai no oopuningu', 'Opening theme, every episode'],
+  ending: ['毎回のエンディング', 'Maikai no endingu', 'Ending theme, every episode']};
+// one season's line: the episodes, linked to the season on the TV page, and what it is
+/* a theme's run of episodes, for its Uses line: the short label (Eps 128–140 & SP) and the hover text */
+const themeEps = t => `Eps ${t.from}–${t.to}${t.sp ? ' &amp; SP' : ''}`;
+const themeTitle = t => `Episodes ${t.from}–${t.to}${t.sp ? ' and the special' : ''}: ${THEME_WORDS[t.r][2].toLowerCase()} (not listed in the cue sheets)`;
+const themeLine = t => `<li class="du-use"><a class="go ref-link" href="${esc(pageHref('tv'))}#sec-${esc(t.s)}" title="${esc(themeTitle(t))}">`
+  + `<span class="ref-go">${REF_ICON}</span><span class="du-text"><span class="du-ep">${en(themeEps(t))}</span>${REF_SEP}<span class="du-desc">${stack(THEME_WORDS[t.r])}</span></span></a></li>`;
 /* a BGM list or film row's Uses cell: the same "N uses" button and list as the albums page's Uses column */
 const usedCell = (id, self) => usesCell(id, self, 'ed du');
 /* a BGM list or film row's CD / Track cell: the album its CD position points to (cover) and the track (place and title),
@@ -500,9 +566,10 @@ const NO_CD = '—';
    goes by its CD place instead, cue-cd-9-20, so album rows and cue-sheet credits can still link to it */
 const bgmRowId = r => r.c !== '—' ? cueId(r.c) : (r.cdx && r.cdx !== NO_CD ? r.cdx : r.cd) ? 'cue-cd-' + (r.cdx && r.cdx !== NO_CD ? r.cdx : r.cd) : '';
 /* the track number, and the piece within it after a hyphen as in the booklet's own key (p.104: 1-1-1 = disc 1, track 1, first piece) */
-/* a CD position: album code (a box-set disc number, or R, S, SS, ST1, ST2, EX, 歌), then track and piece; 歌 adds its
+/* a CD position: album code (a box-set disc number, or R, S, SS, ST1, ST2, EX, 歌, or a single's catalog number without its
+   hyphen, CODC8995), then track and piece; 歌 adds its
    disc first. key = the track's key in albums.js (歌: disc-track). */
-const CD_RE = /^(\d+(?=-)|ST[12]|SSM|SS|SM|RM|MC|EX|R|S|歌)-?(\d+)(?:-(\d+))?(?:-(\d+))?$/;
+const CD_RE = /^(\d+(?=-)|(?:CODC|CODA|FMDC)\d+(?=-)|ST[12]|SSM|SS|SM|RM|MC|EX|R|S|歌)-?(\d+)(?:-(\d+))?(?:-(\d+))?$/;
 function parseCd(cd){
   const o = CD_RE.exec(cd || ''); if (!o) return null;
   const multi = o[1] === '歌';
@@ -607,6 +674,17 @@ function cueTable(w, noCap){
     // and the reverse (TV-78 B-26): one M row whose number and description cover several credits ("cont" rows)
     const more = p.r.map(() => 0);
     p.r.forEach((r, i) => { if (r.cont) { let j = i - 1; while (p.r[j].cont) j--; more[j]++; } });
+    // a TV table's Notes cell spans a merged credit's rows too when the rows after the first add nothing of their own
+    // but the same song (TV-185 B-17/18: one play of "To the Shooting Star" across two scenes), or only the same notes
+    // again (TV-114 B-24/25: the shared credits' R Movie renumbering notes, repeated on each row)
+    const sameSongs = (a, b) => (a.sg || []).join() === (b.sg || []).join();
+    const addsNothing = (f, r) => { const fi = rowNotes(f).items; return !fi.length || fi.join('\u0000') === rowNotes(r).items.join('\u0000'); };
+    const notesRs = p.r.map((r, i) => {
+      if (film || !span[r.m] || r.sh) return 0;
+      const rest = p.r.slice(i + 1, i + span[r.m]);
+      return rest.length === span[r.m] - 1 && rest.every(f => f.sh === r.m && sameSongs(f, r) && addsNothing(f, r)) ? span[r.m] : 0;
+    });
+    const notesIn = new Set(p.r.flatMap((r, i) => notesRs[i] ? p.r.slice(i + 1, i + notesRs[i]) : []));
     p.r.forEach((r, i) => {
       const rs = span[r.m] && !r.sh ? ` rowspan="${span[r.m]}"` : '', n = rowNotes(r), id = ROW_ID.get(r);
       const mrs = more[i] ? ` rowspan="${more[i] + 1}"` : '';
@@ -614,11 +692,13 @@ function cueTable(w, noCap){
       const ct = r.sh ? '' : `<td class="code"${rs}>${creditCell(r, n.mark)}</td><td class="tm" translate="no"${rs}>${tm(r.t, r.tx, n.mark.tx)}</td>`;
       const m = r.cont ? '' : `<td class="num" translate="no"${mrs}>${esc(r.m)}</td>`;
       const d = r.cont ? '' : dcells(r.d, r.dx, n.mark.dx, n.mark.dn).replace('<td', '<td' + mrs);
+      // the song the row plays: a link in this site's Notes column, not in the transcribed description
+      const notes = notesIn.has(r) ? '' : notesCell(n, songLinks(r.sg)).replace('<td', notesRs[i] ? `<td rowspan="${notesRs[i]}"` : '<td');
       // a row that reuses a cue from another table (its credit links there) shows that cue's uses, its own among them
       const reused = film && (r.cl || []).find(c => c[1])?.[1];
       const used = film ? (reused ? usedCell(reused, OWN_USE[reused]) : usedCell(id, OWN_USE[id])) : '';
-      html += film ? `<tr id="${esc(id)}">${m}${ct}${d}<td class="num" translate="no">${cdCell(r, n.mark.cd)}</td>${cdCells(r.cdx || r.cd)}${tvno ? tvNoCell(id) : ''}${used}${relCell([r.cdx && r.cdx !== NO_CD ? r.cdx : r.cd], 'ed du')}${notesCell(n)}</tr>`
-                   : `<tr id="${esc(id)}">${m}${d}${ct}${notesCell(n)}</tr>`;
+      html += film ? `<tr id="${esc(id)}">${m}${ct}${d}<td class="num" translate="no">${cdCell(r, n.mark.cd)}</td>${cdCells(r.cdx || r.cd)}${tvno ? tvNoCell(id) : ''}${used}${relCell(filmRelKeys(r), 'ed du')}${notes}</tr>`
+                   : `<tr id="${esc(id)}">${m}${d}${ct}${notes}</tr>`;
     });
     html += '</tbody>';
   });
@@ -684,16 +764,16 @@ const CD_KEY = [
   {b: ['1-1-1', ['DISC-1 トラック1の一曲目', 'DISC-1 Torakku 1 no ikkyokume', 'Disc 1, Track 1, first piece']], site: ['1']},
   {b: ['R', ['R音楽集', 'R Ongakushuu', 'R Music Collection']], site: ['R']},
   {b: ['S', ['音楽集', 'Ongakushuu', 'Music Collection']], site: ['MC'],
-   n: `The booklet accidentally uses the same code, 'S', for both Sailor Moon and Sailor Moon S.<br>Here, we're using the code 'SM' for the Sailor Moon Music Collection.`},
+   n: `The Memorial Music Box booklet accidentally uses the same code, 'S', for both Sailor Moon and Sailor Moon S.<br>Here, we're using the code 'SM' for the Sailor Moon Music Collection.`},
   {b: ['S', ['S音楽集', 'S Ongakushuu', 'S Music Collection']], site: ['S']},
   {b: ['SS', ['Supers音楽集', 'Supers Ongakushuu', 'SuperS Music Collection']], site: ['SS']},
   {b: ['EX', ['エキストラヴァージョン', 'Ekisutora vaajon', 'Extra Version']], site: ['EX'], n: 'Sailor Moon Music Collection Extra Version'},
   {b: ['ST1', ['セーラースターズ・ミュージックコレクション1', 'Seeraa Sutaazu Myuujikku Korekushon 1', 'Sailor Stars Music Collection 1']], site: ['ST1']},
   {b: ['ST2', ['セーラースターズ・ミュージックコレクション2', 'Seeraa Sutaazu Myuujikku Korekushon 2', 'Sailor Stars Music Collection 2']], site: ['ST2']},
-  {b: ['歌', ['メモリアルソングBOX', 'Memoriaru Songu BOX', 'Memorial Song Box']], site: ['歌'], n: 'The booklet\'s 歌 means "song".'},
-  {site: ['RM'], n: 'R Movie Music Collection.<br>The booklet has no code for it.'},
-  {site: ['SM'], n: 'S Movie Music Collection.<br>The booklet has no code for it.'},
-  {site: ['SSM'], n: 'SuperS Movie Music Collection.<br>The booklet has no code for it.'},
+  {b: ['歌', ['メモリアルソングBOX', 'Memoriaru Songu BOX', 'Memorial Song Box']], site: ['歌'], n: 'The Memorial Music Box booklet\'s 歌 means "song".'},
+  {site: ['RM'], n: 'R Movie Music Collection.<br>The Memorial Music Box booklet has no code for it.'},
+  {site: ['SM'], n: 'S Movie Music Collection.<br>The Memorial Music Box booklet has no code for it.'},
+  {site: ['SSM'], n: 'SuperS Movie Music Collection.<br>The Memorial Music Box booklet has no code for it.'},
 ];
 /* an album's code alone, as this site writes it: R, SM, R 🎬, and the box sets as Music and Song */
 const codeLabel = c => esc({'1': 'Music', '歌': 'Song'}[c] || SHOWN_CODE[c] || c);
@@ -762,11 +842,13 @@ function tvList(sid){
   noteSec('glossary', en('Glossary'), glossary);
   // p.124's note on where the TV cue sheets come from heads the TV cue sheets page instead
   const tvNote = bookNotes.find(n => n.p === 124);
-  if (tvNote && VIEW === 'tv') document.querySelector('.mast').insertAdjacentHTML('beforeend', `<div class="page-note">${noteBlock([tvNote])}</div>`);
+  // in a box labeled as the booklet's, as the tables label the booklet's columns
+  const bookBox = list => `<div class="page-note book-note"><div class="book-label">${en('Transcribed from the Memorial Music Box Booklet')}</div><div class="book-body">${noteBlock(list)}</div></div>`;
+  if (tvNote && VIEW === 'tv') document.querySelector('.mast').insertAdjacentHTML('beforeend', bookBox([tvNote]));
   // p.118: the note on how the film tables work applies to every film
   const filmNotes = plainNotes.filter(n => n.s === 'MOVIE' && !n.w && !n.c);
   // p.118's note on how the film tables work heads the movies page instead
-  if (filmNotes.length && VIEW === 'films') document.querySelector('.mast').insertAdjacentHTML('beforeend', `<div class="page-note">${noteBlock(filmNotes)}</div>`);
+  if (filmNotes.length && VIEW === 'films') document.querySelector('.mast').insertAdjacentHTML('beforeend', bookBox(filmNotes));
   dlg.innerHTML = `<div class="dlg-head"><h2 id="notesDlgH">${en(UI.notes)}</h2>`
     + `<nav class="dlg-toc">${parts.map(p => `<a href="#${p.id}" data-note="${p.id}">${p.title}</a>`).join('')}</nav>`
     + `<button class="btn dlg-x" type="button">${en(UI.close)}</button></div>`
@@ -812,7 +894,7 @@ const ALBUM_HEAD = [
     ['~', 'Approximate: a change in the music with no gap'], ['×', 'Crossfade: two codes on one piece, one fading into the other']]},
   {en: 'Uses', t: 'Every episode and film that uses the piece, with that cue sheet\'s description. Click the button to show them'},
   {en: 'Related', t: 'Other pieces this one is a version of, or that are versions of it: without drums, karaoke, an edit, a bridge version... Click the button to show them'},
-  {en: 'BGM list reference', t: 'The piece\'s M-NO. in the BGM list (or the film\'s cue sheet) and its description there, from the booklet. The link icon goes to that entry, which also has the length printed in the booklet (TIME). Long text is cut off with …: click the cell to show the whole column'},
+  {en: 'BGM list reference', t: 'The piece\'s M-NO. in the BGM list (or the film\'s cue sheet) and its description there, from the Memorial Music Box booklet. The link icon goes to that entry, which also has the length printed in the booklet (TIME). Long text is cut off with …: click the cell to show the whole column'},
   {en: 'Same as', c: 'also', t: 'The same recording on another album, found from the audio: the box set\'s place for an original-album piece, the original albums\' pieces for a box-set piece, and a song\'s place on the Memorial Song Box'}];
 const ALBUM_PANEL = {};   // album code -> the panel it sits in (a box-set disc: the box set's), or '' at the top level
 function albumPieces(){
@@ -857,21 +939,23 @@ const partSeg = ([, start, end, mix], t) => { const [mark, title] = MIX[mix] || 
 /* a piece the tray card prints but the booklet never places at this track (albums.js e: [as printed, code]): its code
    (linked to its BGM-list row), what the card adds (編集 = an edit, ―4種 = four versions), and a note */
 const EXTRA_WORDS = [[/編集$/, ['編集', 'henshuu', 'edit']], [/―4種$/, ['4種', 'yonshu', '4 versions']]];
-function extraCells(ex, also = '', rel = '<td></td>'){
-  if (!ex) return `<td></td>${rel}<td></td><td class="also">${also}</td>`;
+function extraCells(ex, also = '', rel = '<td></td>', place = ''){
+  const uses = place ? usesCell('cue-cd-' + place) : '<td></td>';
+  if (!ex) return `${uses}${rel}<td></td><td class="also">${also}</td>`;
   const [printed, code, cardNote] = ex;
   const fmt = p => p.replace(/^([A-Z]+)(\d)/, '$1-$2');      // J10 -> J-10
   const word = EXTRA_WORDS.find(([re]) => re.test(printed));
   const list = code ? [code] : printed.split('+').map(fmt);   // two joined: C1a+C1b (the icon goes to the first)
   // what the card's label means, when the site has worked it out (J11編集: an edit of J-11, and which parts)
   const note = 'Not on BGM list (the tray card prints ' + printed + ')' + (cardNote ? ': ' + cardNote : '');
-  return '<td></td>' + rel + refCell(cueId(list[0]), `${esc(list.join('+'))}${word ? ` <span class="src">${tx(word[1], null, 'inl')}</span>` : ''}`, en(esc(note)), 'was')
+  return uses + rel + refCell(cueId(list[0]), `${esc(list.join('+'))}${word ? ` <span class="src">${tx(word[1], null, 'inl')}</span>` : ''}`, en(esc(note)), 'was')
     + `<td class="also">${also}</td>`;
 }
 /* a track title, then (on its own line in each language) who sings or speaks on it, as the card credits them (albums.js
    ar: [歌／三石琴乃, Uta: Mitsuishi Kotono, Vocals: Kotono Mitsuishi]); its own language lines, so a title that reads the
    same in every language (HEART MOVING) still shows the credit in each */
-const titleWithArtist = (t, ar) => ar ? `${stack(t)} <span class="artist" translate="no">${stack(ar)}</span>` : stack(t);
+const titleWithArtist = (t, ar, cr) => (ar ? `${stack(t)} <span class="artist" translate="no">${stack(ar)}</span>` : stack(t))
+  + (cr ? `<span class="al-cr" translate="no">${stack(tri(cr).map(creditLines), h => h)}</span>` : '');   // the track's credits, one to a line
 function albumTable(code, al, pieces){
   let html = `<div class="scroll">${tableTag('album')}<thead>${headRow(ALBUM_HEAD, false)}</thead>`;
   const keys = [...new Set([...Object.keys(al.t), ...Object.keys(pieces || {})])].sort(keyOrder);
@@ -897,11 +981,17 @@ function albumTable(code, al, pieces){
     if (!places.length && !list.length && twins['1']) list.push(...twinRows('1', ''));
     const partStart = x => al.x?.[key]?.[x.r?.c]?.[1] ?? 0;   // two codes on one piece: in the order they play
     list.sort((a, b) => (+a.piece || 0) - (+b.piece || 0) || partStart(a) - partStart(b));
-    const rows = list.length || 1, n = al.p === 'MMB' ? `${al.d}-${key}` : key;   // disc-track (the song box's keys already are)
+    // several codes on one whole piece (M-330 and its edit M-330A on 4-20-2; a box-set code and a film's M number on 10-2):
+    // one row, its BGM list reference cell a line for each, its Uses and Related lists combined. A code with its own part
+    // of a piece (a, b) keeps its own row.
+    const pieceKey = x => x.blank || (!(x.w && FILMS[x.w.id]) && al.x?.[key]?.[x.r.c]) ? null : 'p' + (x.piece || '');
+    const groups = [];
+    list.forEach((x, i) => { const k = pieceKey(x); if (k && i && pieceKey(list[i - 1]) === k) groups[groups.length - 1].push(x); else groups.push([x]); });
+    const rows = groups.length || 1, n = al.p === 'MMB' ? `${al.d}-${key}` : key;   // disc-track (the song box's keys already are)
     html += `<tbody id="${esc(trackId(code, key))}">`;
     // Time: the whole track's length, once, beside its title; Piece: each piece and its place in the track
     const len = al.l?.[key];
-    const head = `<td class="num" translate="no" rowspan="${rows}">${esc(n)}</td>` + xcolCell('title', al.t[key] ? titleWithArtist(al.t[key], al.ar?.[key]) : '', {max: '26em', cls: 'ttl', attrs: ` rowspan="${rows}"`})
+    const head = `<td class="num" translate="no" rowspan="${rows}">${esc(n)}</td>` + xcolCell('title', al.t[key] ? titleWithArtist(al.t[key], al.ar?.[key], al.cr?.[key]) : '', {max: '26em', cls: 'ttl', attrs: ` rowspan="${rows}"`})
       + `<td class="tm" translate="no" rowspan="${rows}"${len ? ' title="Measured from the audio"' : ''}>${len ? mss(len) : ''}</td>`;
     // the last piece ends where the track does (its stored duration is rounded to a tenth of a second)
     const segOf = (x, t) => segCell(places.length && x.piece && places[x.piece - 1], t, len && +x.piece === places.length ? len : undefined);
@@ -913,29 +1003,35 @@ function albumTable(code, al, pieces){
       + sameRecordings(here(x));
     // Related: by the piece's code (not a film's own M number) and by its CD place
     const rel = x => relCell([x.r && x.r.c !== '—' && !(x.w && FILMS[x.w.id]) ? x.r.c : '', here(x), `${code}-${key}`]);   // and the whole track's
-    if (!list.length) html += `<tr>${head}${segOf({}, '')}${extraCells(ex?.['1'], also({}), rel({}))}</tr>`;
-    // several codes on one whole piece (M-330 and its edit M-330A on 4-20-2): one Piece cell spanning their rows. A code
-    // with its own part of a piece (a, b) keeps its own cell.
-    const pieceKey = x => x.blank || (!(x.w && FILMS[x.w.id]) && al.x?.[key]?.[x.r.c]) ? null : 'p' + (x.piece || '');
-    const span = list.map((x, i) => { const k = pieceKey(x); if (!k) return 1; if (i && pieceKey(list[i - 1]) === k) return 0;
-      let n = 1; while (i + n < list.length && pieceKey(list[i + n]) === k) n++; return n; });
-    const spanned = (cell, i) => !span[i] ? '' : span[i] > 1 ? cell.replace('<td class="seg"', `<td class="seg" rowspan="${span[i]}"`) : cell;
-    list.forEach((x, i) => {
+    if (!list.length) html += `<tr>${head}${segOf({}, '')}${extraCells(ex?.['1'], also({}), rel({}), here({}))}</tr>`;
+    const merged = new Set();
+    groups.forEach((g, i) => {
+      const x = g[0];
       if (x.blank && x.twin) { html += `<tr>${i ? '' : head}${segOf(x, x.piece)}<td></td>${rel(x)}<td></td><td class="also">${also(x)}</td></tr>`; return; }
-      if (x.blank) { html += `<tr>${i ? '' : head}${segOf(x, x.piece)}${extraCells(ex?.[x.piece], also(x), rel(x))}</tr>`; return; }
+      if (x.blank) { html += `<tr>${i ? '' : head}${segOf(x, x.piece)}${extraCells(ex?.[x.piece], also(x), rel(x), here(x))}</tr>`; return; }
+      // each code's own parts: its reference line, its uses (a film row is its own use), its related keys
+      const one = x => {
+        const r = x.r, film = x.w && FILMS[x.w.id];
+        const codeTxt = r.c && r.c !== '—' ? r.c : film ? 'M ' + r.m : '';
+        // a code with a variant word (M-58 S・マーキュリー), or a film credit printed with words ((M-520別)), shows it in each
+        // language, as in the BGM list
+        const shown = !film && r.cn ? stack(r.cn) : Array.isArray(codeTxt) ? stack(codeTxt) : esc(codeTxt);
+        const self = film ? {w: x.w, rows: [{id: x.id, part: null, m: r.m}]} : null;
+        return {id: x.id, self, code: `${shown}${film ? ` <span class="src">${en(esc(film.short))}</span>` : ''}`, desc: r.d ? stack(r.d) : ''};
+      };
       const r = x.r, film = x.w && FILMS[x.w.id];
       const part = !film && al.x?.[key]?.[r.c];
       const pt = (x.piece || '') + (part ? partLetter(code, key, r.c) : '');
       const placeHere = part ? partSeg(part, pt) : segOf(x, pt);
-      const codeTxt = r.c && r.c !== '—' ? r.c : film ? 'M ' + r.m : '';
-      // a code with a variant word (M-58 S・マーキュリー), or a film credit printed with words ((M-520別)), shows it in each
-      // language, as in the BGM list
-      const shown = !film && r.cn ? stack(r.cn) : Array.isArray(codeTxt) ? stack(codeTxt) : esc(codeTxt);
-      const self = film ? {w: x.w, rows: [{id: x.id, part: null, m: r.m}]} : null;
-      html += `<tr>${i ? '' : head}${spanned(placeHere, i)}`
-        + usesCell(x.id, self) + rel(x)
-        + refCell(x.id, `${shown}${film ? ` <span class="src">${en(esc(film.short))}</span>` : ''}`, r.d ? stack(r.d) : '')
-        + `<td class="also">${also(x)}</td></tr>`;
+      const ps = g.map(one);
+      // the rows naming a song and giving this track as its recording are filed by CD place (cue-cd-10-2): shown with the
+      // place's first row when its rows go by a BGM code or a film row
+      const byPlace = 'cue-cd-' + here(x), more = !g.some(y => y.id === byPlace) && !merged.has(byPlace) && USES[byPlace] ? (merged.add(byPlace), byPlace) : null;
+      const alsos = [...new Set(g.map(also))].join('');
+      html += `<tr>${i ? '' : head}${placeHere}`
+        + usesCell(ps.map(p => p.id), ps.map(p => p.self), 'du', more) + relCell(g.flatMap(y => [y.r && y.r.c !== '—' && !(y.w && FILMS[y.w.id]) ? y.r.c : '', here(y)]).concat(`${code}-${key}`))
+        + (ps.length === 1 ? refCell(ps[0].id, ps[0].code, ps[0].desc) : refCells(ps))
+        + `<td class="also">${alsos}</td></tr>`;
     });
     html += '</tbody>';
   });
@@ -944,9 +1040,13 @@ function albumTable(code, al, pieces){
 /* a piece's uses: a button ("N uses") that shows or hides every use of the piece, each with that cue-sheet row's
    description. self = a film row, which is its own use (its description is the one beside it, so it isn't repeated).
    Used by the albums page's Uses column and the BGM lists' and film tables' Uses column. */
-function usesCell(id, self, cls = 'du'){
-  const uses = [...(self ? [{...self, self: true}] : []), ...(USES[id] || [])].flatMap(e => e.rows.map(x => ({w: e.w, self: e.self, ...x})));
-  const n = uses.length; if (!n) return `<td class="${cls}"></td>`;
+function usesCell(id, self, cls = 'du', more = null){
+  // several codes on one piece (albumTable): their ids and film rows together, each cue-sheet row once
+  const ids = [].concat(id), selves = [].concat(self || []).filter(Boolean), once = new Set();
+  const uses = [...selves.map(s => ({...s, self: true})), ...ids.flatMap(i => USES[i] || []), ...(more && USES[more] || [])].flatMap(e => e.rows.map(x => ({w: e.w, self: e.self, ...x})))
+    .filter(u => !u.id || !once.has(u.id) && once.add(u.id));
+  const themes = ids.flatMap(themesOf);
+  const n = uses.length + themes.reduce((a, t) => a + t.n, 0); if (!n) return `<td class="${cls}"></td>`;
   const count = `${n} ${n === 1 ? 'use' : 'uses'}`;
   const toggle = `<button type="button" class="du-toggle" aria-expanded="false" title="Show or hide the uses">${en(count)}<svg class="du-chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   const line = u => {
@@ -959,11 +1059,19 @@ function usesCell(id, self, cls = 'du'){
     return `<li class="du-use">${refLink(u.id, title,
       `<span class="du-text"><span class="du-ep">${en(esc(name))}</span>${desc ? REF_SEP + `<span class="du-desc">${desc}</span>` : ''}</span>`)}</li>`;
   };
-  return `<td class="${cls}">${toggle}<ul class="du-uses" hidden>${uses.map(line).join('')}</ul></td>`;
+  return `<td class="${cls}">${toggle}<ul class="du-uses" hidden>${themes.map(themeLine).join('')}${uses.map(line).join('')}</ul></td>`;
 }
 /* the albums page's BGM list reference: an icon linking to the piece's BGM-list (or film-table) row, then its code (and
    film) and its description, run together: M-58 Sailor Mars › … */
 const REF_ICON = '<svg class="ref-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M10.6 13.4l2.8-2.8M9.4 11.2l-1.5 1.5a2.6 2.6 0 0 0 3.7 3.7l1.5-1.5M14.6 12.8l1.5-1.5a2.6 2.6 0 0 0-3.7-3.7l-1.5 1.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>';   // a chain link in a circle
+// a CD in a circle, the same size and colors, for links to a track on the albums page
+/* the discs' gradients, once, in an SVG that is always drawn: an icon's own <defs> is lost when the first copy of its id is
+   in a closed panel, which leaves every later disc with only its outline */
+document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
+  + '<linearGradient id="cd-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe2ec"/><stop offset=".25" stop-color="#8cc8f4"/><stop offset=".42" stop-color="#ef9ad8"/><stop offset=".58" stop-color="#f8d65e"/><stop offset=".75" stop-color="#8ddcaa"/><stop offset="1" stop-color="#c3c6d6"/></linearGradient><linearGradient id="nocd-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e7ec"/><stop offset=".5" stop-color="#c4c6cf"/><stop offset="1" stop-color="#d7d9e0"/></linearGradient></defs></svg>');
+const CD_ICON = '<svg class="ref-i cd-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.9" fill="url(#cd-sheen)" stroke="#7f8294" stroke-width="1.1"/><circle cx="12" cy="12" r="4.3" fill="#eef0f5" stroke="#a9abb9" stroke-width=".9"/><circle cx="12" cy="12" r="1.8" fill="#fff" stroke="#a9abb9" stroke-width=".8"/></svg>';
+// a recording on no CD: the same disc, greyed, with a red slash across it
+const NO_CD_ICON = '<svg class="ref-i cd-i no-cd-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.9" fill="url(#nocd-sheen)" stroke="#7f8294" stroke-width="1.1"/><circle cx="12" cy="12" r="4.3" fill="#eef0f5" stroke="#a9abb9" stroke-width=".9"/><circle cx="12" cy="12" r="1.8" fill="#fff" stroke="#a9abb9" stroke-width=".8"/><line x1="4.2" y1="4.2" x2="19.8" y2="19.8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="4.2" y1="4.2" x2="19.8" y2="19.8" stroke="#d6455d" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const REF_SEP = '<span class="refsep" aria-hidden="true"> › </span>';
 // a reference link: the icon and its text together, one link (cls: more classes for the link itself)
 const refLink = (id, title, body, cls = '') =>
@@ -984,10 +1092,11 @@ function measureXcols(root = document){
   root.querySelectorAll('td.xcol').forEach(td => {
     // an expanded column keeps the mark on the cells that were cut off, so they can shorten it again
     if (!td.classList.contains('open')) {
-      const t = td.querySelector('.xcol-text'), over = e => e.scrollWidth > e.clientWidth + 1;
-      // cut off only when the text has reached its limit (a glyph poking past its line, like a slanted !, doesn't count)
-      const atMax = t && t.clientWidth >= parseFloat(getComputedStyle(t).maxWidth) - 1;
-      td.classList.toggle('cut', !!atMax && (over(t) || [...t.querySelectorAll('.cv')].some(over)));   // or one language's line
+      const over = e => e.scrollWidth > e.clientWidth + 1;
+      // cut off only when the text has reached its limit (a glyph poking past its line, like a slanted !, doesn't count);
+      // a cell of several lines (refCells), when any of them is
+      td.classList.toggle('cut', [...td.querySelectorAll('.xcol-text')].some(t => t.clientWidth >= parseFloat(getComputedStyle(t).maxWidth) - 1
+        && (over(t) || [...t.querySelectorAll('.cv')].some(over))));   // or one language's line
     }
     const cut = td.classList.contains('cut'), open = td.classList.contains('open');
     td.tabIndex = cut ? 0 : -1;
@@ -1018,7 +1127,7 @@ document.addEventListener('keydown', e => {
   // the first line showing of a heading, in the languages switched on (a hidden element's innerText is all its text, so skip it)
   const shown = el => (el?.getClientRects().length ? el.innerText : '').split('\n').map(s => s.trim()).find(Boolean) || '';
   const label = sum => {
-    const t = shown(sum.querySelector('.ept, .tx') || sum), n = sum.querySelector('.epn')?.textContent;
+    const t = shown(sum.querySelector('.ept, .tx, .sum-name') || sum), n = sum.querySelector('.epn')?.textContent;
     return n ? (/^\d+$/.test(n) ? 'Ep ' + n : n) + ': ' + t : t;
   };
   // a season's logo, or an album's thumbnail (which gets the albums' thin blue frame)
@@ -1112,6 +1221,11 @@ const refCell = (id, code, desc, cls = '') => {
     {max: '75ch', cls: 'ref' + (cls ? ' ' + cls : ''), before: linked ? '' : '<span class="ref-go"></span>',
      link: linked ? (inner, c) => refLink(id, goTitle(id), inner, c) : null});
 };
+/* several BGM list references on one piece (10-2: M-3 of the S movie and M-3 of the SuperS movie): one cell, a line each */
+const refCells = ps => `<td class="xcol ref ref-multi" data-xcol="ref" style="--xcol-max:75ch">` + ps.map(p => {
+  const inner = `<span class="xcol-text">${p.code ? `<span class="refcode">${p.code}</span>` : ''}${p.code && p.desc ? REF_SEP : ''}${p.desc ? `<span class="refdesc">${p.desc}</span>` : ''}</span>`;
+  return p.id && ROW_PANEL[p.id] ? refLink(p.id, goTitle(p.id), inner, 'xcol-row') : `<div class="xcol-row"><span class="ref-go"></span>${inner}</div>`;
+}).join('') + '</td>';
 /* the Same as column on a box-set disc: the original albums' pieces that are the same recording as this box-set place
    (albums.js q, read backwards), each linked to its track: SS-12-1, or S-8 for a single-piece track */
 let ORIGINALS;
@@ -1162,12 +1276,12 @@ function renderAlbums(){
     ALBUM_PANEL[id] = parent;
     const n = Object.keys(al.t).length;
     return subDetails('al-' + id, albumSummary(al, title, `${n} ${n === 1 ? 'track' : 'tracks'}`), '',
-      () => (al.p || al.dn || albumComplete(al) ? '' : `<p class="note">${en('Only the tracks the booklet cites are listed.')}</p>`)
+      () => (al.p || al.dn || albumComplete(al) ? '' : `<p class="note">${en('Only the tracks the Memorial Music Box booklet cites are listed.')}</p>`)
         + albumTable(code, al, pc));
   };
-  const set = (code, al, discs) => {
+  const set = (code, al, discs, unit = 'discs') => {
     ALBUM_PANEL[code] = '';
-    const d = app.appendChild(details('sub', 'al-' + code, albumSummary(al, tx(al.n), `${discs.length} discs`), 'inner discs'));
+    const d = app.appendChild(details('sub', 'al-' + code, albumSummary(al, tx(al.n), `${discs.length} ${unit}`), 'inner discs'));
     d.build = () => {};   // its discs are already in place; each builds its own table when opened
     const body = d.querySelector('.inner');
     discs.forEach(([id, dal, title, dcode, dpc]) => body.appendChild(panel(id, dal, 'al-' + code, title, dcode, dpc)));
@@ -1178,11 +1292,356 @@ function renderAlbums(){
     const al = ALBUMS[k];
     if (k === 'MMB') set(k, al, Object.keys(ALBUMS).filter(c => ALBUMS[c].p === 'MMB').sort((a, b) => ALBUMS[a].d - ALBUMS[b].d)
       .map(c => [c, ALBUMS[c], discTitle(ALBUMS[c].d, ALBUMS[c].n)]));
+    // the singles: one group, each single inside it under its own name and catalog number
+    else if (k === 'SG') set(k, al, Object.keys(ALBUMS).filter(c => ALBUMS[c].p === 'SG').sort((a, b) => ALBUMS[a].d - ALBUMS[b].d)
+      .map(c => [c, ALBUMS[c], tx([`${ALBUMS[c].n[0]}　${ALBUMS[c].cat}`, `${ALBUMS[c].n[1]} (${ALBUMS[c].cat})`])]), 'singles');
     else if (al.dn) set(k, al, Object.entries(al.dn).map(([n, name]) =>
-      [`${k}-${n}`, {t: ofDisc(al.t, n), l: ofDisc(al.l, n), ar: ofDisc(al.ar, n), img: name[2], dn: al.dn}, discTitle(n, name), k, ofDisc(pieces[k], n)]));
+      [`${k}-${n}`, {t: ofDisc(al.t, n), l: ofDisc(al.l, n), ar: ofDisc(al.ar, n), cr: ofDisc(al.cr, n), img: name[2], dn: al.dn}, discTitle(n, name), k, ofDisc(pieces[k], n)]));
     else app.appendChild(panel(k, al, '', tx(al.n)));
   });
 }
+/* ---------- the songs page ----------
+   Every vocal song on the Memorial Song Box, and the Sailor Moon songs the cue sheets use that it doesn't have (data.js
+   songs). Each starts from its places (its vocal recordings, or for a song not on the song box its instrumental and
+   music-box versions); everything else is found through the relations (data.js rel): other recordings, karaoke,
+   instrumental and music-box versions, edits and sizes of those, and the BGM pieces that use the song's melody. Its
+   uses are the cue-sheet rows that play the song itself (each row's sg). */
+const SONG_USES = {};
+[...D.works.filter(w => w.type !== 'movie'), ...D.works.filter(w => w.type === 'movie')].forEach(w => w.parts.forEach(p => p.r.forEach(r =>
+  (r.sg || []).forEach((sg, i) => {
+    // a row sharing its head row's merged credit cell and playing the same song is the head row's use (see shareHead)
+    if ((shareHead(p, r)?.sg || []).includes(sg)) return;
+    (SONG_USES[sg] ||= []).push({w, id: ROW_ID.get(r), part: w.type === 'movie' ? null : p.k[0], m: r.m, d: r.d, place: r.sgp?.[i] || null, alt: r.sga?.[i] || null});
+  }))));
+/* a film row by the CD place it plays (a film table doubles as the film's music list), for a version's uses */
+// every film row playing a place (two films can play the same track: 10-2 opens both the S and SuperS movies); the first
+// is the place's own row
+let FILM_AT;
+const filmRowsAt = place => {
+  if (!FILM_AT) { FILM_AT = {}; D.works.filter(w => w.type === 'movie').forEach(w => w.parts.forEach(p => p.r.forEach(r => {
+    const pl = r.cdx && r.cdx !== NO_CD ? r.cdx : r.cd; if (pl && !(r.cl || []).some(c => c[1])) (FILM_AT[pl] ||= []).push(ROW_ID.get(r)); }))); }
+  return FILM_AT[place] || [];
+};
+const filmRowAt = place => filmRowsAt(place)[0];
+/* the versions of a song, in groups: [{key, group, x (the relation that found it), via (the version it is a version of)}] */
+const SONG_GROUPS = [['tv', 'TV size'], ['vocal', 'Full song'], ['karaoke', 'Karaoke'], ['instrumental', 'Instrumental versions'],
+  ['music box', 'Music box versions'], ['other', 'Other versions'], ['melody', "Pieces that use the song's melody"]];
+function songVersions(song){
+  const out = [], seen = new Set();
+  // a piece already listed, or the same recording as one listed (its Same as column shows it), isn't listed again
+  const add = v => { if (seen.has(v.key)) return false; seen.add(v.key); alsoOn(keyPlace(v.key)).forEach(k => seen.add(k)); out.push(v); return true; };
+  // a whole track whose every piece uses the melody (1-57): each piece on its own row, as the BGM lists cite them
+  const pieces = key => { const o = parseCd(key), sp = o && !o.piece && ALBUMS[o.code]?.s?.[o.key];
+    return sp && sp.length > 1 ? sp.map((_, i) => `${key}-${i + 1}`) : [key]; };
+  const sameAs = key => [key, ...(REL[key] || []).filter(x => x.kind === 'same').map(x => x.other)];
+  // root: the starting recording a version is made from (its index in song.p), for a song with a table per recording
+  song.p.forEach(([key, role], root) => add({key, group: role === 'vocal' ? 'vocal' : role, root}));
+  const walk = (key, depth, root) => sameAs(key).forEach(k => (REL[k] || []).forEach(x => {
+    if (x.kind === 'same') return;
+    if (x.kind === 'recording') { if (add({key: x.other, group: 'vocal', x, root})) walk(x.other, depth, root); return; }
+    if (!x.back) return;   // only what is made from this piece
+    // a TV size has its own group; a karaoke, instrumental or music box of a version (a TV size's karaoke) goes in that group too
+    const g = x.kind === 'size' && /^TV size/.test(x.what || '') ? 'tv'
+      : {karaoke: 'karaoke', instrumental: 'instrumental', 'music box': 'music box', uses: 'melody'}[x.kind] || 'other';
+    pieces(x.other).forEach(pk => { if (add({key: pk, group: depth && g === 'tv' ? 'other' : g, x, from: k, via: depth ? key : null, root}) && depth < 1 && g !== 'melody') walk(pk, depth + 1, root); });
+  }));
+  song.p.forEach(([key], root) => walk(key, 0, root));
+  // TV sizes without sound effects first
+  const se = v => v.group === 'tv' && /sound effects/.test(v.x.what) ? 1 : 0;
+  return out.map((v, i) => [v, i]).sort((a, b) => se(a[0]) - se(b[0]) || a[1] - b[1]).map(a => a[0]);
+}
+/* where a piece is: its CD place (a BGM code's place, from the lists) */
+const keyPlace = key => parseCd(key) ? key : codePlace(key);
+/* the BGM list or film row that lists a piece: by its code, its place's code, or its place (a row with no code, cue-cd-...) */
+function listRow(key){
+  if (!parseCd(key)) return ROW_PANEL[cueId(key)] ? cueId(key) : '';
+  const c = placeCode(key) || placeCode(key.replace(/-\d+$/, ''));
+  if (c && ROW_PANEL[cueId(c)]) return cueId(c);
+  if (ROW_PANEL['cue-cd-' + key]) return 'cue-cd-' + key;
+  return filmRowAt(key) || '';
+}
+/* the same recording elsewhere: the relations' same, and the original albums' pieces found on the box set (albums.js q) */
+function alsoOn(place){
+  if (!place) return [];
+  sameAsOriginals('');   // builds ORIGINALS
+  return [...(REL[place] || []).filter(x => x.kind === 'same').map(x => x.other), ...(ORIGINALS[place] || []).map(o => o.label)];
+}
+const placeLink = place => { const o = parseCd(String(place).replace(/[a-z]$/, '')), track = o && ALBUMS[o.code]?.t[o.key];
+  return track ? `<a class="go" href="${esc(ALBUMS_PAGE)}#${esc(trackId(o.code, o.key))}" title="Show on the albums page" translate="no">${placeLabel(place)}</a>` : `<span translate="no">${placeLabel(place)}</span>`; };
+/* the cues a version plays in, as rows beside it: every episode of a season it opens (one line each), then the cue-sheet
+   rows that use it, by its BGM list or film row (or, with neither, its CD place), and the rows that name the song and give
+   this version (a film row's CD place, a credit's code). [{theme} | {w, id, part, m, d}] */
+function versionCues(v){
+  const place = keyPlace(v.key), row = listRow(v.key), id = row || (place ? 'cue-cd-' + place : '');
+  const films = [row, ...(place ? filmRowsAt(place).filter(r => r !== row) : [])];   // and another film's row playing it
+  const rows = [...films.filter(r => OWN_USE[r]).map(r => OWN_USE[r]), ...(USES[id] || [])].flatMap(e => e.rows.map(x => ({w: e.w, ...x})));
+  return [...(place ? THEME_USES[place] || [] : []).map(t => ({theme: t})), ...rows];
+}
+/* one cue's link: the episode or movie (its part and M in the tooltip), and for a piece using the melody (desc) › its
+   cue-sheet row's description, as the albums page's uses show them; or a season's episodes for an opening */
+const cueLink = (c, desc = false) => c.theme
+  ? `<a class="go ref-link" href="${esc(pageHref('tv'))}#sec-${esc(c.theme.s)}" title="${esc(themeTitle(c.theme))}"><span class="ref-go">${REF_ICON}</span><span class="du-text"><span class="du-ep">${en(themeEps(c.theme))}</span></span></a>`
+  : refLink(c.id, (c.w.type === 'movie' ? FILMS[c.w.id].short : c.w.n ? 'Episode ' + c.w.n : 'Special') + (c.part ? `: ${c.part} part, M ${c.m}` : `: M ${c.m}`),
+      `<span class="du-text"><span class="du-ep">${en(esc(c.w.type === 'movie' ? FILMS[c.w.id].short : c.w.n ? 'Ep ' + c.w.n : 'SP'))}${c.alt && !(desc && c.d) ? altMark(c.alt) : ''}</span>`
+      + `${desc && c.d ? REF_SEP + `<span class="du-desc">${stack(c.d, x => esc(x) + (c.alt ? altMark(c.alt) : ''))}</span>` : ''}</span>`);
+/* a use that could be another recording too (song_uses alt): the full size or the TV size, when the episode plays only
+   the part the two share */
+const altMark = alt => `<span class="alt-mark" title="${esc(`Full size or TV size: the episode plays only the part they share, so it could also be ${relTarget(alt).label}`)}">*</span>`;
+/* a cell of cues: the total at the top (an opening counts each episode), then a link per cue */
+const cueCount = cues => cues.reduce((a, c) => a + (c.theme ? c.theme.n : 1), 0);
+const cueCell = (cues, desc = false) => { const n = cueCount(cues); return !n ? '<td class="sg-ep"></td>'
+  : `<td class="sg-ep"><span class="sg-n">${en(`${n} ${n === 1 ? 'use' : 'uses'}`)}</span><ul class="sg-cues">${cues.map(c => `<li>${cueLink(c, desc)}</li>`).join('')}</ul></td>`; };
+/* the singer a piece's vocal credit names (English), for "the DALI version": the first credit, without its role */
+const singerOf = key => { const place = key && keyPlace(key), o = place && parseCd(place.replace(/[a-z]$/, '')), ar = o && ALBUMS[o.code]?.ar?.[o.key];
+  return ar ? ar[ar.length - 1].split(';')[0].replace(/^[^:]*:\s*/, '').trim() : ''; };
+/* a version's row: its album place and title, and the cues it plays in (a melody piece, in its own table: no vocals or credits) */
+function songRow(v, melody = false){
+  const place = keyPlace(v.key), o = place && parseCd(place.replace(/[a-z]$/, ''));
+  const title = o && ALBUMS[o.code]?.t[o.key], ar = o && ALBUMS[o.code]?.ar?.[o.key];
+  // what it is: a karaoke "with chorus", an edit, a TV size... and, for a version of a version, of which
+  // (a track with a vocal credit shows the credit instead)
+  // a karaoke, instrumental or music box names the singer of the version it is made from, when the song has more than one
+  // recording: "Karaoke of the DALI version"
+  let what = '';
+  if (v.x && !ar && v.group !== 'vocal' && v.group !== 'melody') {
+    const t = (REL_ROLE[v.x.kind]?.[1] || v.x.kind).replace(' ({W})', v.x.what ? ' (' + v.x.what + ')' : '').replace('{W}', v.x.what || '');
+    // or, when the version it is made from heads a section of its own (an arrangement), names that: "of the Otsuki arrangement"
+    const made = ['karaoke', 'instrumental', 'music box'].includes(v.x.kind), src = v.from && keyPlace(v.from);
+    const arrangement = made && src && (THEME_USES[src] || []).find(t => t.w)?.w;
+    const singer = !arrangement && v.multi && made && singerOf(v.from);
+    what = t[0].toUpperCase() + t.slice(1) + (arrangement ? ` of the ${arrangement}` : singer ? ` of the ${singer} version` : v.via ? ' of ' + (keyPlace(v.via) ? shownPlace(keyPlace(v.via)) : v.via) : '');
+  }
+  const note = (place && D.vnotes?.[place]) || v.cues?.find(c => c.theme?.x)?.theme.x;
+  return `<tr id="sg-${esc(v.song)}-${v.n}"><td class="num">${place ? placeLink(place) : ''}</td>`
+    + `<td class="sg-t">${title ? stack(title) : ''}${what ? `<span class="sg-what">${en(esc(what))}</span>` : ''}${melody ? '' : titleCredits(dropShared(versionCredits(v), v.shared))}</td>`
+    + (melody ? '' : songVocals(ar)) + songNotes(note) + cueCell(v.cues, melody) + '</tr>';
+}
+/* a version's credits: the track's own printed ones, or, where it prints none (the Song Box), those of the same recording
+   elsewhere (its single); and a theme's arranger from the theme data, unless the track prints one */
+function versionCredits(v){
+  const place = keyPlace(v.key), arr = v.cues?.find(c => c.theme?.c)?.theme.c;
+  const crOf = p => { const q = parseCd(String(p).replace(/[a-z]$/, '')); return q && ALBUMS[q.code]?.cr?.[q.key]; };
+  const cr = place && songCreditPart(crOf(place) || alsoOn(place).map(crOf).find(Boolean), D.songs.find(g => g.id === v.song));
+  return joinCredits(cr, cr && /編曲/.test(cr[0]) ? null : arr);
+}
+/* credits as items, one per role and name: 作・編曲／樫原伸彦 becomes music and arrangement, so a version printing 作曲 matches
+   one printing 作・編曲. Anything else (使用楽曲「…」, 脚本, a BGM's bracketed credits) is an item with no role. Each item
+   keeps the line it came from (k). null when the three languages don't split into the same number of lines. */
+const CR_ROLE = {'作詩': 'lyrics', '作詞': 'lyrics', '作曲': 'music', '作': 'music', '編曲': 'arrangement', '編': 'arrangement'};
+const CR_WORD = {lyrics: ['作詩', 'Sakushi', 'Lyrics'], music: ['作曲', 'Sakkyoku', 'Music'], arrangement: ['編曲', 'Henkyoku', 'Arrangement']};
+/* a credited name, for telling whether two credits name the same person: without spaces, and with a kanji's old form
+   read as its standard one (芹澤 類 on the song box, 芹沢 類 on the box set) */
+const OLD_KANJI = {澤: '沢', 邊: '辺', 邉: '辺', 齋: '斎', 齊: '斉', 髙: '高', 﨑: '崎', 濱: '浜', 廣: '広', 櫻: '桜', 國: '国', 惠: '恵', 眞: '真', 實: '実'};
+const sameName = n => n.replace(/\s/g, '').replace(/[澤邊邉齋齊髙﨑濱廣櫻國惠眞實]/g, k => OLD_KANJI[k]);
+function creditItems(c){
+  const L = tri(c).map(creditSplit); if (L[1].length !== L[0].length || L[2].length !== L[0].length) return null;
+  return {L, items: L[0].flatMap((ja, k) => {
+    const m = /^([^／「（(]+)／(.+)$/.exec(ja), roles = m && m[1].split('・').map(r => CR_ROLE[r]);
+    if (!roles || roles.some(r => !r)) return [{k}];
+    const ro = L[1][k].replace(/^[^:]*:\s*/, ''), en = L[2][k].replace(/^[^:]*:\s*/, '');
+    return roles.map(r => ({k, role: r, name: sameName(m[2]), t: [`${CR_WORD[r][0]}／${m[2]}`, `${CR_WORD[r][1]}: ${ro}`, `${CR_WORD[r][2]}: ${en}`]}));
+  })};
+}
+/* the credits a song's versions have in common, shown above its table: lyrics, music and arrangement when every version
+   that credits them names the same people. A credit they don't share goes under its version's title. {role: item} */
+function sharedCredits(crs){
+  const rows = crs.filter(Boolean).map(creditItems).filter(Boolean), out = {};
+  ['lyrics', 'music', 'arrangement'].forEach(r => {
+    const names = rows.map(x => x.items.filter(i => i.role === r).map(i => i.name).sort().join('|')).filter(Boolean);
+    if (names.length && names.every(n => n === names[0]) && !names[0].includes('|'))
+      out[r] = rows.flatMap(x => x.items).find(i => i.role === r);
+  });
+  return out;
+}
+/* a version's credits without the shared ones: a line keeps its printed form unless part of it moved up (作・編曲 with a
+   shared composer leaves 編曲) */
+function dropShared(c, shared){
+  if (!c || !shared || !Object.keys(shared).length) return c;
+  const x = creditItems(c); if (!x) return c;
+  const gone = i => i.role && shared[i.role]?.name === i.name;
+  const lines = [[], [], []];
+  x.L[0].forEach((_, k) => { const parts = x.items.filter(i => i.k === k), kept = parts.filter(i => !gone(i));
+    if (kept.length === parts.length) [0, 1, 2].forEach(n => lines[n].push(x.L[n][k]));
+    else kept.forEach(i => [0, 1, 2].forEach(n => lines[n].push(i.t[n]))); });
+  return lines[0].length ? lines.map((l, n) => l.join(n ? '; ' : '　')) : null;
+}
+/* the shared credits, as a line above the song's table */
+// one person in two roles reads as printed: 作詩・作曲／上田知華 (Lyrics and music: Chika Ueda)
+const sharedLine = shared => {
+  const l = [];
+  ['lyrics', 'music', 'arrangement'].map(r => shared[r]).filter(Boolean).forEach(i => {
+    const prev = l[l.length - 1];
+    if (prev && prev.name === i.name) prev.roles.push(i.role); else l.push({name: i.name, roles: [i.role], t: i.t}); });
+  const fmt = (x, n) => { if (x.roles.length === 1) return x.t[n];
+    const w = x.roles.map(r => CR_WORD[r][n]), who = x.t[n].replace(/^[^／:]*[／:]\s*/, '');
+    return n === 0 ? `${w.join('・')}／${who}` : n === 1 ? `${[w[0], ...w.slice(1).map(s => s.toLowerCase())].join(', ')}: ${who}`
+      : `${w[0]}${w.slice(1).map(s => ' and ' + s.toLowerCase()).join('')}: ${who}`; };
+  return l.length ? `<p class="note sg-shared" translate="no" title="${esc(CREDITS_TIP)}">${stack([0, 1, 2].map(n => l.map(x => fmt(x, n)).join(n ? '; ' : '　')))}</p>` : ''; };
+/* the song's versions with their cues; the cue-sheet rows that name the song without saying which version: {vs, other} */
+function songCues(song){
+  // a row naming the song that gives its recording (song_uses place) joins that version's cues
+  const named = SONG_USES[song.id] || [];
+  // a use that could be another recording too (alt) keeps its asterisk however the version reached it
+  const altOf = new Map(named.filter(u => u.alt).map(u => [u.id, u.alt]));
+  const vs = songVersions(song).map(v => { const cues = versionCues(v).map(c => altOf.has(c.id) ? {...c, alt: altOf.get(c.id)} : c), ids = new Set(cues.map(c => c.id));
+    return {...v, cues: [...cues, ...named.filter(u => u.place && u.place === keyPlace(v.key) && !ids.has(u.id))]}; });
+  const seen = new Set(vs.flatMap(v => v.cues.map(c => c.id)));
+  return {vs, other: (SONG_USES[song.id] || []).filter(u => !seen.has(u.id))};
+}
+/* a track's credits as they apply to one song: where the tray card names two songs a track uses (6-4: 使用楽曲「セーラー
+   スターソング」作曲／荒木将器　「風も空もきっと…」作曲／上田知華), only that song's part, since each piece uses one */
+function songCreditPart(cr, song){
+  if (!cr || !song || (cr[0].match(/「/g) || []).length < 2) return cr;
+  const ja = cr[0].replace(/^使用楽曲／?/, '').split(/(?=「)/), ro = cr[1].split(/; (?=Shiyou gakkyoku )/), en = cr[2].split(/; (?=Uses ")/);
+  const i = ja.findIndex(g => g.includes(`「${song.t[0]}」`));
+  return i < 0 || ro.length !== ja.length || en.length !== ja.length ? cr : ['使用楽曲' + ja[i].trim(), ro[i], en[i]];
+}
+/* a version's credits, each language on its own line (as printed: lyrics, music, arrangement, then vocals) */
+/* credits one to a line: split at the separators (　 in Japanese, "; " in romaji and English) outside brackets, so a
+   BGM credit's own "(Music: ...; Arrangement: ...)" stays on its line */
+const creditSplit = (c, i) => { const out = ['']; let depth = 0; const sep = i ? '; ' : '　';
+  if (!i) c = c.replace(/」(?=作|編)/g, '」　');   // 使用楽曲「…」作曲／…: the song, then its composer on the next line, as in English
+  for (let k = 0; k < c.length; k++) { const ch = c[k];
+    if ('（(「'.includes(ch)) depth++; else if ('）)」'.includes(ch)) depth--;
+    if (!depth && c.startsWith(sep, k)) { out.push(''); k += sep.length - 1; } else out[out.length - 1] += ch; }
+  return out; };
+const creditLines = (c, i) => creditSplit(c, i).map(esc).join('<br>');
+/* the site's own notes on a version (what differs from the other uses of a recording: the bell, a logo's sound effect) */
+const songNotes = x => `<td class="sg-no">${x ? en(esc(x)) : ''}</td>`;
+// the credits printed for a version and not shared by the song's others (the Stars ending's two arrangers): under its title
+const titleCredits = c => c ? `<span class="sg-cr" translate="no">${stack(tri(c).map(creditLines), h => h)}</span>` : '';
+const CREDITS_TIP = 'Lyrics, music and arrangement, as the Memorial Music Box tray cards and the original singles\' lyric sheets print them. The Song Box prints only the singers, so its tracks show the credits of the same recording on its single. An arranger no album prints comes from the theme data, as its song note says';
+/* the singers, in a column of their own: the vocal credit without its 歌 (Uta, Vocals), the column saying it; other roles
+   (コーラス, 声の出演) keep theirs */
+const songVocals = ar => { const a = ar && tri(ar).map((x, i) => x.replace([/^歌／/, /^Uta: /, /^Vocals: /][i], ''));
+  return `<td class="sg-vo">${a ? `<span translate="no">${stack(a.map(creditLines), h => h)}</span>` : ''}</td>`; };
+const songHead = () => '<thead>' + headRow([{en: 'Album / track', c: 'num'}, {en: 'Title'}, {en: 'Vocals'},
+  {...ED_HEAD.notes, sub: 'Added by this site'},
+  {en: 'Uses', t: 'The cue-sheet rows that play this version: by its BGM list or movie table entry, or naming the song and giving this version. The openings aren\'t in the cue sheets, so each season is one line, counted once per episode'}], false) + '</thead>';
+/* the BGM pieces that use the song's melody, in a table of their own under the song's: album place, title, notes, uses */
+const melodyHead = () => '<thead>' + headRow([{en: 'Album / track', c: 'num'}, {en: 'Title'}, {...ED_HEAD.notes, sub: 'Added by this site'},
+  {en: 'Uses', t: 'The cue-sheet rows that play this piece, by its BGM list or movie table entry'}], false) + '</thead>';
+function songTable(song){
+  const {vs, other} = songCues(song);
+  const part = name => `<tr class="part"><th colspan="5"><span class="part-name">${en(name)}</span></th></tr>`;
+  const themes = (THEME_SONG[song.id] || []).filter(t => t.w);
+  const shared = sharedCredits([...vs.map(v => versionCredits({...v, song: song.id})), ...themes.map(t => t.c)]);
+  const row = (v, sh = shared) => songRow({...v, song: song.id, n: vs.indexOf(v), multi: vs.filter(w => w.group === 'vocal').length > 1, shared: sh});
+  // a theme with a heading of its own (the Stars ending's two arrangements) heads its own section, first, in episode order:
+  // a version on no album (a row with no album place), or the album version it is counted on
+  const named = v => v.cues.find(c => c.theme?.w)?.theme;
+  const own = [...themes.map((t, i) => ({t, html: `<tr id="sgx-${esc(song.id)}-${i}"><td class="num"></td>`
+      + `<td class="sg-t">${stack(tri(song.t))}${titleCredits(dropShared(t.c, shared))}</td>${songVocals(singerCredit(song))}${songNotes(t.x)}${cueCell([{theme: t}])}</tr>`})),
+    ...vs.filter(named).map(v => ({t: named(v), html: row(v)}))].sort((a, b) => a.t.from - b.t.from);
+  const groups = (list, sh = shared) => SONG_GROUPS.filter(([g]) => g !== 'melody').map(([g, name]) => { const l = list.filter(v => v.group === g && !named(v)); if (!l.length) return '';
+      return `<tbody>${part(name)}${l.map(v => row(v, sh)).join('')}</tbody>`; }).join('');
+  const table = b => `<div class="scroll"><table class="bk" data-kind="song">${songHead()}${b}</table></div>`;
+  // a song with a table per recording (Moonlight Legend: the DALI and the Moon Lips versions): each recording's versions
+  // under its heading and note; a row naming the song but not its recording, after them
+  const recs = song.p.map(([, , h, n], i) => h ? {i, h, n} : null).filter(Boolean);
+  if (recs.length) {
+    const unsorted = vs.filter(v => !recs.some(r => r.i === v.root));
+    const tables = recs.map((r, k) => {
+      // the credits this recording's versions share that the whole song doesn't (its arranger): a line under its heading
+      const list = vs.filter(v => v.root === r.i || !k && unsorted.includes(v));
+      const own2 = Object.fromEntries(Object.entries(sharedCredits(list.map(v => versionCredits({...v, song: song.id})))).filter(([role]) => !shared[role]));
+      const b = (k ? '' : own.map(o => `<tbody>${part(o.t.w)}${o.html}</tbody>`).join('')) + groups(list, {...shared, ...own2});
+      // one block, so the panel's grid gap falls between the recordings, not between a heading and its table
+      return b ? `<div class="sg-rec-block"><h3 class="sg-rec">${en(esc(r.h))}</h3>${sharedLine(own2)}${r.n ? `<p class="note sg-rec-note">${en(esc(r.n))}</p>` : ''}${table(b)}</div>` : ''; }).join('')
+      + (other.length ? `<div class="sg-rec-block"><h3 class="sg-rec">${en('Recording not given in the cue sheets')}</h3>` + table(`<tbody><tr id="sgu-${esc(song.id)}"><td class="num"></td><td class="sg-t"></td><td class="sg-vo"></td><td class="sg-no"></td>${cueCell(other)}</tr></tbody>`) + '</div>' : '');
+    return sharedLine(shared) + tables + melodyPanel();
+  }
+  const body = own.map(o => `<tbody>${part(o.t.w)}${o.html}</tbody>`).join('')
+    + groups(vs)
+    + (other.length ? `<tbody>${part('Version not given in the cue sheets')}<tr id="sgu-${esc(song.id)}"><td class="num"></td><td class="sg-t"></td><td class="sg-vo"></td><td class="sg-no"></td>${cueCell(other)}</tr></tbody>` : '');
+  return (body ? sharedLine(shared) + table(body) : '') + melodyPanel();
+  function melodyPanel(){
+  const melody = vs.filter(v => v.group === 'melody' && !named(v)), mname = SONG_GROUPS.find(([g]) => g === 'melody')[1];
+  // the pieces using the melody: a panel of their own inside the song's, closed at first
+  const mUses = melody.reduce((n, v) => n + cueCount(v.cues), 0);
+  const mmeta = `${melody.length} ${melody.length === 1 ? 'piece' : 'pieces'}` + (mUses ? `, used ${mUses} ${mUses === 1 ? 'time' : 'times'}` : '');
+  const mtable = melody.length ? `<details class="sub sg-melody" id="sgm-${esc(song.id)}"><summary><span class="chev">▶</span><span class="sum-title"><span class="sum-name">${en(mname)}</span><span class="sum-meta">${en(mmeta)}</span></span></summary>`
+    + `<div class="inner"><div class="scroll"><table class="bk" data-kind="song">${melodyHead()}<tbody>${melody.map(v => songRow({...v, song: song.id, n: vs.indexOf(v), shared}, true)).join('')}</tbody></table></div></div></details>` : '';
+  return mtable;
+  }
+}
+/* how many times the song itself plays (not the pieces using its melody): its versions' cues (a season's opening counts each episode) and the rows naming it */
+const songPlays = song => { const {vs, other} = songCues(song);
+  return vs.filter(v => v.group !== 'melody').reduce((a, v) => a + cueCount(v.cues), 0) + other.length
+    + cueCount((THEME_SONG[song.id] || []).map(t => ({theme: t}))); };
+/* a song the shows use: the song itself plays, or a piece using its melody does (The Three O'Clock Fairy). The songs page
+   lists only these, and only these are linked to it */
+const SONG_USED = new Map();
+const songUsed = g => { if (!SONG_USED.has(g.id)) SONG_USED.set(g.id, songPlays(g) > 0
+  || songCues(g).vs.some(v => v.group === 'melody' && cueCount(v.cues) > 0)); return SONG_USED.get(g.id); };
+function renderSongs(){
+  app.insertAdjacentHTML('beforeend', `<p class="note page-note">${en('The songs used in episodes, movies, and specials, as listed in the cue sheets.')}</p>`);
+  const panel = song => {
+    const nUses = songPlays(song), meta = nUses ? `Played ${nUses} ${nUses === 1 ? 'time' : 'times'}` : '';
+    // a character song: whose it is, first in its note (Character song for Seiya Kou)
+    const who = song.c && tri(song.c)[2].split(', ').map(n => /^Three Lights$/.test(n) ? 'the ' + n : n);   // a group: the Three Lights
+    const note = [who && `Character song for ${who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who.at(-1) : who[0]}.`, song.n].filter(Boolean).join(' ');
+    // a still from its opening or ending, at the top: a click shows it full size
+    const shot = song.img ? `<button type="button" class="sg-shot" title="Show full size"><img src="${esc(song.img[0])}" alt="${esc(song.img[1])}" loading="lazy"></button>` : '';
+    const d = subDetails('song-' + song.id, tx(tri(song.t)), en(meta), () =>
+      shot + (note ? `<p class="note">${en(esc(note))}</p>` : '') + songTable(song));
+    // closed: a square detail of the still beside the title (images/song-shots/thumbs), as the albums page's covers; open: the still itself
+    if (song.img) d.querySelector('summary .chev').insertAdjacentHTML('afterend', `<img class="sg-th" src="${esc(song.img[0].replace(/([^/]+)$/, 'thumbs/$1'))}" alt="">`);
+    return d;
+  };
+  // a song's still, full size, in a lightbox over the dimmed page; any click or Escape closes it
+  const shotDlg = document.body.appendChild(document.createElement('dialog'));
+  shotDlg.className = 'shot-dlg';
+  shotDlg.addEventListener('click', () => shotDlg.close());
+  app.addEventListener('click', e => { const b = e.target.closest('.sg-shot'); if (!b) return;
+    const img = b.querySelector('img'); shotDlg.innerHTML = `<img src="${esc(img.getAttribute('src'))}" alt="${esc(img.alt)}">`; shotDlg.showModal(); });
+  // a melody panel (built hidden, with its song's) measures its cut-off notes once it opens
+  app.addEventListener('toggle', e => { const d = e.target; if (d.matches?.('details.sg-melody') && d.open) measureXcols(d); }, true);
+  // three groups: the openings and endings (in the order they first play), the insert songs, and the character songs
+  const themeIds = [...new Set((D.themes || []).map(t => t.g || songsOf([t.p])[0]).filter(Boolean))];
+  const group = (id, name, songs) => {
+    if (!songs.length) return;
+    const d = app.appendChild(details('sub', id, `<span class="sum-title">${tx(name)}<span class="sum-meta">${en(`${songs.length} ${songs.length === 1 ? 'song' : 'songs'}`)}</span></span>`, 'inner discs'));
+    d.build = () => {};   // its songs are already in place; each builds its own table when opened
+    songs.forEach(g => d.querySelector('.inner').appendChild(panel(g)));
+  };
+  const used = D.songs.filter(songUsed);
+  /* when a song was first heard: its earliest use, the song itself or a piece using its melody. An episode goes by its
+     number; a film or special just after the episode it came out after (works af); within one, by M number */
+  const heard = c => c.theme ? [c.theme.from, 0, 0] : [c.w.type === 'tv' ? c.w.n : (c.w.af ?? 0) + .5, D.works.indexOf(c.w), parseFloat(c.m) || 0];
+  const before = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+  const usesOf = g => { const {vs, other} = songCues(g); return [...vs.flatMap(v => v.cues), ...other, ...(THEME_SONG[g.id] || []).map(t => ({theme: t}))]; };
+  const firstHeard = g => usesOf(g).map(heard).sort(before)[0] || [Infinity, 0, 0];
+  const byHeard = songs => songs.map(g => [g, firstHeard(g)]).sort((a, b) => before(a[1], b[1])).map(([g]) => g);
+  // a song heard only in the films and the special (not in a TV episode): a group of its own
+  const filmOnly = g => usesOf(g).every(c => !c.theme && c.w.type !== 'tv');
+  group('songs-themes', ['オープニング・エンディング', 'Oopuningu・Endingu', 'Opening & Ending Songs'], themeIds.map(songById).filter(g => g && songUsed(g)));
+  const rest = used.filter(g => !themeIds.includes(g.id));
+  // the character songs among them (whose they are is in each one's note)
+  group('songs-insert', ['挿入歌', 'Sounyuuka', 'Insert Songs'], byHeard(rest.filter(g => !filmOnly(g))));
+  group('songs-films', ['劇場版・スペシャルの歌', 'Gekijouban・Supesharu no Uta', 'Movie & Special Songs'], byHeard(rest.filter(filmOnly)));
+  // the other songs the films and the special use, listed in the other groups: a link to each, with where it plays
+  const filmName = w => FILMS[w.id]?.short || 'SuperS special';
+  const alsoIn = byHeard([...themeIds.map(songById).filter(g => g && songUsed(g)), ...rest.filter(g => !filmOnly(g))]
+    .filter(g => usesOf(g).some(c => !c.theme && c.w.type !== 'tv')))
+    .map(g => { const ws = [...new Set(usesOf(g).filter(c => !c.theme && c.w.type !== 'tv').sort((a, b) => before(heard(a), heard(b))).map(c => c.w))];
+      return `<li><a class="go song-link" href="#song-${esc(g.id)}" title="Show the song">${en(esc(songTitle(g)))}</a> <span class="sg-also-w">${en('(' + esc(ws.map(filmName).join(', ')) + ')')}</span></li>`; });
+  const films = document.getElementById('songs-films');
+  if (films && alsoIn.length) films.querySelector('.inner').insertAdjacentHTML('afterbegin',
+    `<div class="note sg-also">${en('Also in the movies and the special, listed with the TV songs:')}<ul>${alsoIn.join('')}</ul></div>`);
+}
+/* open a song (#song-moonlight-legend), or a row in its tables (sg-moonlight-legend-3, sgu-..., sgx-...: back from another page) */
+function revealSong(id){
+  const m = /^(?:song|sg[ux]?)-(.+?)(?:-(\d+))?$/.exec(id || ''); if (!m) return false;
+  const sid = /^song-/.test(id) ? id.slice(5) : m[1], d = document.getElementById('song-' + sid); if (!d) return false;
+  const group = d.parentElement.closest('details'); if (group) group.open = true;   // a character song: open its group too
+  d.open = true; d.build();
+  const row = /^song-/.test(id) ? null : document.getElementById(id);
+  const mel = row?.closest('details.sg-melody'); if (mel) mel.open = true;   // a piece using the melody: open its panel
+  goTo(row || d, row ? 'center' : 'start', row ? 1800 : 0);
+  return true;
+}
+
 /* an albums-page link (#al-7, #al-7-22) opens its album (and the box set, for a disc) and scrolls to it */
 function revealAlbum(id){
   const code = Object.keys(ALBUM_PANEL).filter(c => id === 'al-' + c || id.startsWith('al-' + c + '-')).sort((a, b) => b.length - a.length)[0];
@@ -1198,9 +1657,33 @@ function epSpan(sid){
   const eps = D.works.filter(w => (w.type === 'tv' || w.type === 'special') && w.s === sid), ns = eps.map(w => w.n).filter(Boolean);
   return `<span class="sec-eps">${en(`Episodes ${Math.min(...ns)}–${Math.max(...ns)}${eps.some(w => !w.n) ? ' &amp; SP' : ''}`)}</span>`;
 }
+/* a song's vocal credit: its first recording's, for a version on no album */
+const singerCredit = g => { const p = g && keyPlace(g.p[0][0]), o = p && parseCd(p); return o && ALBUMS[o.code]?.ar?.[o.key] || null; };
+/* credits as one, in each language: a vocal credit, the tray card's other credits, an arranger from the theme data... */
+const joinCredits = (...cs) => { const l = cs.filter(Boolean).map(tri); return l.length ? [0, 1, 2].map(i => l.map(c => c[i]).join(i ? '; ' : '　')) : null; };
+/* the TV page's season: its opening and ending themes (which the cue sheets don't list), each linked to its album track */
+function seasonThemes(sid){
+  // one grid for them all, so the songs line up whatever the labels' widths
+  const items = (D.themes || []).filter(t => t.s === sid).map(t => {
+    const label = `<span class="tn-l" title="${t.l ? 'The ending of this episode; its cue sheet lists it' : "Heard in every episode; the cue sheets don't list it"}">${en((t.r === 'opening' ? 'Opening theme' : 'Ending theme') + (t.a ? (t.a === t.b ? `, ep ${t.a}` : `, eps ${t.a}–${t.b}`) : '') + (t.a && t.o ? ' &amp; SP' : '') + ':')}</span>`;
+    // a version on no album: the song, linked to the songs page, then what it is
+    if (!t.p) { const g = D.songs.find(x => x.id === t.g), tt = tri(g.t), at = joinCredits(singerCredit(g), t.c);
+      return label + `<a class="go ref-link tn-t" href="${esc(SONGS_PAGE)}#song-${esc(g.id)}" title="Show on the songs page"><span class="ref-go">${NO_CD_ICON}</span><span>${stack(tt.map((x, i) => esc(x) + (at ? ` <span class="artist">(${esc(at[i])})</span>` : '')), h => h)}</span></a>`; }
+    const o = parseCd(t.p), title = o && ALBUMS[o.code]?.t[o.key], ar = o && ALBUMS[o.code]?.ar?.[o.key];
+    // each language on its own line: the title, then who sings it
+    const tt = title ? tri(title) : ['', '', ''], at = joinCredits(ar, t.c);
+    const name = title ? stack(tt.map((x, i) => esc(x) + (at ? ` <span class="artist">(${esc(at[i])})</span>` : '')), h => h) : '';
+    return label
+      // as the albums page's BGM list links: an icon (a CD), then the text, no underline until hovered; to the album track
+      + (title ? `<a class="go ref-link tn-t" href="${esc(ALBUMS_PAGE)}#${esc(trackId(o.code, o.key))}" title="${esc(placeLabel(t.p).replace(/<[^>]+>/g, ''))}: show on the albums page"><span class="ref-go">${CD_ICON}</span><span>${name}</span></a>` : `<span class="tn-t">${placeLabel(t.p)}</span>`)
+      + (t.w && !t.c ? `<span class="tn-p tn-w">${en(esc(t.w))}</span>` : '');
+  }).join('');
+  return items ? `<div class="note theme-note" id="themes-${esc(sid)}">${items}</div>` : '';   // id: so Back from the album track it links to returns here
+}
 /* one section per season: on index.html its BGM list; on tv.html its TV cue sheets; on movies.html its films */
 const pointer = (html, id) => { const p = document.createElement('p'); p.className = 'note page-pointer'; p.id = id; p.innerHTML = en(html); return p; };   // id: so Back from the page it links to returns here
 if (VIEW === 'albums') renderAlbums();
+else if (VIEW === 'songs') renderSongs();
 else ['SM','R','S','SS','ST'].forEach(sid => {
   const films = D.works.filter(w => w.type === 'movie' && FILMS[w.id]?.season === sid);
   if (VIEW === 'films' && !films.length) return;   // the movies page has only the seasons with films
@@ -1208,7 +1691,7 @@ else ['SM','R','S','SS','ST'].forEach(sid => {
   const box = section('sec-' + sid, logo + (VIEW === 'tv' ? `<span class="sec-name">${tx(D.ser[sid])}${epSpan(sid)}</span>` : tx(D.ser[sid])));
   if (VIEW === 'films') films.forEach(w => box.appendChild(filmPanel(w)));
   else if (VIEW === 'tv') {
-    box.insertAdjacentHTML('beforeend', tvList(sid));
+    box.insertAdjacentHTML('beforeend', seasonThemes(sid) + tvList(sid));
     if (films.length) box.appendChild(pointer(`The ${films.length > 1 ? 'movies\' cue sheets are' : 'movie\'s cue sheet is'} on the <a href="${pageHref('films')}#sec-${sid}">Movie Cue Sheets &amp; BGM Lists</a> page.`, 'to-films-' + sid));
   } else {
     const list = D.bgm.find(b => b.id === sid); if (list) box.appendChild(bgmFlat(list, box.parentNode));
@@ -1274,7 +1757,7 @@ document.addEventListener('click', e => {
   const inPop = a.closest('#uses-pop'), from = inPop && usesPop.owner || a.closest('#pop-dlg') && popDlg.owner || a;   // a link in the uses box (or a heading's lightbox): the row of its button
   // a link in a column heading's box (the CD key): back to the table's first row, with no box reopened
   const head = from.classList.contains('tip-btn') && from.closest('table')?.querySelector('tbody tr[id]');
-  const row = head || from.closest('tbody[id^="al-"], tr[id], details.epi, .page-pointer'), tr = head || from.closest('tr');
+  const row = head || from.closest('tbody[id^="al-"], tr[id], details.epi, .page-pointer, .theme-note, details[id^="song-"]'), tr = head || from.closest('tr');
   history.replaceState({...history.state, anchor: row?.id, row: row?.tBodies || !row?.rows ? -1 : [...row.rows].indexOf(tr),
     uses: !!inPop && !head, y: scrollY, depth}, '');
 }, true);
@@ -1335,7 +1818,15 @@ document.addEventListener('click', e => {
 /* back to the row a link left from: its uses list open again if the link was in it */
 const reopenUses = el => { const b = history.state?.uses && el?.querySelector('.du-toggle'); if (b) setTimeout(() => openUses(b), 800); };   // after the scroll to the row settles
 
-if (VIEW === 'albums') {
+if (VIEW === 'songs') {
+  // back from another page: the song row the link was in (its uses list open again if the link was in it); otherwise the
+  // song the address names (#song-moonlight-legend)
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (backTo && revealSong(backTo)) reopenUses(document.getElementById(backTo));
+  else if (id) revealSong(id);
+  addEventListener('hashchange', () => revealSong(decodeURIComponent(location.hash.slice(1))));
+  showBack();
+} else if (VIEW === 'albums') {
   // the box set opens by default; a link to a disc or track (#al-7-22) opens straight to it
   document.getElementById('al-MMB')?.setAttribute('open', '');
   // back from the other page: the track the link was in, with its uses list open again if the link was in it;
@@ -1413,7 +1904,7 @@ document.querySelector('details.sec').open = true;   // the movies page starts a
 { const id = decodeURIComponent(location.hash.slice(1));
   const ptr = backTo && document.getElementById(backTo);
   if (backTo && ROW_PANEL[backTo]) { reveal(backTo, true); reopenUses(document.getElementById(backTo)); }
-  else if (ptr?.classList.contains('page-pointer')) {   // back from a season's link to another page: that link line again
+  else if (ptr?.matches('.page-pointer, .theme-note')) {   // back from a season's link to another page (or a theme's album track): that line again
     const sec = ptr.closest('details.sec'); sec.open = true; sec.querySelector('.flat')?.build();
     goTo(ptr, 'center', 1800);
   }
