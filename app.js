@@ -1620,15 +1620,15 @@ function renderSongs(){
   // the character songs among them (whose they are is in each one's note)
   group('songs-insert', ['挿入歌', 'Sounyuuka', 'Insert Songs'], byHeard(rest.filter(g => !filmOnly(g))));
   group('songs-films', ['劇場版・スペシャルの歌', 'Gekijouban・Supesharu no Uta', 'Movie & Special Songs'], byHeard(rest.filter(filmOnly)));
-  // the other songs the films and the special use, listed in the other groups: a link to each, with where it plays
+  // at the end of the films' group, the other songs the films and specials use (listed in the other groups): a link to each, with where it plays
   const filmName = w => FILMS[w.id]?.short || 'SuperS special';
   const alsoIn = byHeard([...themeIds.map(songById).filter(g => g && songUsed(g)), ...rest.filter(g => !filmOnly(g))]
     .filter(g => usesOf(g).some(c => !c.theme && c.w.type !== 'tv')))
     .map(g => { const ws = [...new Set(usesOf(g).filter(c => !c.theme && c.w.type !== 'tv').sort((a, b) => before(heard(a), heard(b))).map(c => c.w))];
       return `<li><a class="go song-link" href="#song-${esc(g.id)}" title="Show the song">${en(esc(songTitle(g)))}</a> <span class="sg-also-w">${en('(' + esc(ws.map(filmName).join(', ')) + ')')}</span></li>`; });
   const films = document.getElementById('songs-films');
-  if (films && alsoIn.length) films.querySelector('.inner').insertAdjacentHTML('afterbegin',
-    `<div class="note sg-also">${en('Also in the movies and the special, listed with the TV songs:')}<ul>${alsoIn.join('')}</ul></div>`);
+  if (films && alsoIn.length) films.querySelector('.inner').insertAdjacentHTML('beforeend',
+    `<details class="sub sg-also" id="songs-also"><summary><span class="chev">▶</span><span class="sum-title">${en('Songs from the TV series that also play in the movies and specials')}</span></summary><ul class="note">${alsoIn.join('')}</ul></details>`);
 }
 /* open a song (#song-moonlight-legend), or a row in its tables (sg-moonlight-legend-3, sgu-..., sgx-...: back from another page) */
 function revealSong(id){
