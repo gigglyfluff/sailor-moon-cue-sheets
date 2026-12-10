@@ -55,6 +55,7 @@ CREATE TABLE bgm_cues (
   desc_ja TEXT, desc_ro TEXT, desc_en TEXT,
   cd TEXT,                                     -- source CD as printed (disc-track-piece)
   cd_fix TEXT, cd_fix_url TEXT, cd_fix_note TEXT,          -- editor's CD correction (a note alone: about a CD entry that stands)
+  cd_fix_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
   code_name_ja TEXT, code_name_ro TEXT, code_name_en TEXT, -- a code printed with words (M-2 コーラスヌキ)
   code_fix TEXT, code_fix_url TEXT, code_fix_note TEXT,    -- editor's code correction
   desc_fix_printed TEXT, desc_fix_correct TEXT, desc_fix_url TEXT, desc_fix_note TEXT,
@@ -69,7 +70,10 @@ CREATE TABLE works (
   page_from INTEGER, page_to INTEGER,
   title_ja TEXT, title_ro TEXT, title_en TEXT,
   title_fix_printed TEXT, title_fix_correct TEXT, title_fix_url TEXT, title_fix_note TEXT,
-  label_ja TEXT, label_ro TEXT, label_en TEXT  -- a film's line above its table ('94 New Year ...)
+  label_ja TEXT, label_ro TEXT, label_en TEXT, -- a film's line above its table ('94 New Year ...)
+  aired_after INTEGER,                         -- a film or special: the last TV episode aired on or before its release (the R movie: 76),
+                                               -- so the songs page can order songs by when they were first heard
+  aired_after_check TEXT                       -- where the dates come from: kept for us, never exported to the site
 );
 -- a part of a cue sheet (TOP, A, B, ...), or a film's single table (Q)
 CREATE TABLE parts (
@@ -92,6 +96,7 @@ CREATE TABLE cue_rows (
   continues_row INTEGER NOT NULL DEFAULT 0,    -- 1: this credit belongs to the previous row's M number and description
   desc_fix_printed TEXT, desc_fix_correct TEXT, desc_fix_goto TEXT, desc_fix_url TEXT, desc_fix_note TEXT,
   desc_note TEXT, desc_note_url TEXT,          -- editor's note on the description ([Editor's note: ...])
+  desc_note_check TEXT, cd_fix_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
   time_fix_printed TEXT, time_fix_correct TEXT, time_fix_note TEXT,
   cd_fix TEXT, cd_fix_note TEXT                -- films: editor's CD correction (the printed cd stays in cd)
 );
@@ -102,6 +107,7 @@ CREATE TABLE credits (
   target TEXT,                                 -- the page anchor it links to (cue-M-206; cue-cd-6-1 for a BGM row with no code; q-MOVIE-R-6)
   corrected TEXT,                              -- editor's correction, if any
   note TEXT,                                   -- editor's note
+  note_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
   PRIMARY KEY (row_id, ord)
 );
 -- the booklet's notes and section headings
@@ -115,14 +121,15 @@ CREATE TABLE notes (
 -- and its ten discs (1-10, whose parent is MMB), and the other albums (R, S, SS, ST1, ST2, EX, 歌)
 CREATE TABLE albums (
   code TEXT PRIMARY KEY, ord INTEGER NOT NULL,
-  parent TEXT REFERENCES albums(code),         -- the box set a disc belongs to
+  parent TEXT REFERENCES albums(code),         -- the box set a disc belongs to, or SG (the singles, a group, not an album)
   disc INTEGER,                                -- its disc number in that set
   name_ja TEXT, name_en TEXT, catalog TEXT, vgmdb INTEGER, img TEXT,
   card TEXT,                                   -- a box-set disc's tray card: VGMdb's scan, kept in images/tray-cards
   thumb TEXT                                   -- the cover as shown while the album is closed, when it differs from img
                                                -- (box-set discs: the white notches beside the sleeve's tab filled in)
 );
--- the box-set discs' and the S album's full track lists (titles from their tray cards); for the other albums, only the tracks the booklet cites
+-- the box-set discs' and the S album's full track lists (titles from their tray cards), the singles' (from their back covers and
+-- lyric sheets, as scanned on threelights.net); for the other albums, only the tracks the booklet cites
 CREATE TABLE album_tracks (
   album TEXT NOT NULL REFERENCES albums(code), ord INTEGER NOT NULL,
   track TEXT NOT NULL,                         -- track number (歌: disc-track)
@@ -131,6 +138,10 @@ CREATE TABLE album_tracks (
   -- who sings or speaks, as the tray card or back card prints it, role words included (歌／DALI, 歌／橋本潮　コーラス／アップルパイ,
   -- 声の出演／…; 、 between names); romaji in Japanese order; English with the names as credited abroad (Vocals: DALI)
   artist_ja TEXT, artist_ro TEXT, artist_en TEXT,
+  -- the other credits the tray card or a single's lyric sheet prints (作詩／小田佳奈子　作曲／小諸鉄矢　編曲／池田大介, 使用楽曲「…」,
+  -- SE協力／…, a drama track's 脚本／… and 使用BGM「…」), without the vocals (artist_ja); a single's role words put first, as
+  -- 役／名 (it prints 武内直子作詩, 芹沢 類／作詩...); romaji and English joined with "; " (Lyrics: Kanako Oda; Music: ...)
+  credits_ja TEXT, credits_ro TEXT, credits_en TEXT,
   PRIMARY KEY (album, track)
 );
 -- the discs of a set kept as one album (歌, whose tracks are keyed disc-track): each disc's name, from its back card, and its
@@ -149,6 +160,7 @@ CREATE TABLE track_pieces (
   break TEXT,                                  -- what marks the start: silence, dip (a quiet moment), change (no gap)
   checked INTEGER NOT NULL DEFAULT 0,          -- 1 = confirmed by ear
   note TEXT,
+  note_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
   PRIMARY KEY (album, track, piece),
   FOREIGN KEY (album, track) REFERENCES album_tracks(album, track)
 );
@@ -160,6 +172,7 @@ CREATE TABLE piece_parts (
   code TEXT NOT NULL,                          -- the booklet's code (J-12B)
   start REAL NOT NULL, end REAL NOT NULL,      -- seconds from the start of the track
   note TEXT,
+  note_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
   mix TEXT,                                    -- crossfade, layered or joined
   PRIMARY KEY (album, track, piece, code),
   FOREIGN KEY (album, track, piece) REFERENCES track_pieces(album, track, piece)
@@ -197,6 +210,7 @@ CREATE TABLE tray_cards (
   printed TEXT NOT NULL,                       -- as printed: M129C, J11編集, M115+M118, M16ラジオトーン, M520別
   code TEXT,                                   -- the booklet's form of the code it names (M-129C, J-11), for joining
   note TEXT,                                   -- reading or source caveats
+  note_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
   PRIMARY KEY (disc, track, ord)
 );
 -- How pieces relate to each other, read one way: code is a <kind> of related (M-601A is M-601 without drums). Exported
@@ -213,7 +227,52 @@ CREATE TABLE piece_relations (
                                                -- variant, quotes (shares a theme or motif), same
   what TEXT,                                   -- the detail, in English: what is left out (drums), kept (organ), cut...
   basis TEXT NOT NULL,                         -- how we know: booklet, tray card, track titles, by ear, audio match
-  note TEXT
+  note TEXT,
+  note_check TEXT  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
+);
+CREATE TABLE songs (                           -- the songs page: every vocal song on the Memorial Song Box, and the
+  id TEXT PRIMARY KEY, ord INTEGER NOT NULL,   -- Sailor Moon songs the cue sheets use that it doesn't have (La Soldier)
+  title_ja TEXT, title_ro TEXT, title_en TEXT, note TEXT,
+  note_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
+  chars_ja TEXT, chars_ro TEXT, chars_en TEXT, -- a character song: whose (星野光), named in its note
+  image TEXT, image_alt TEXT                   -- a still from its opening or ending (images/song-shots/...), and what it shows
+);
+CREATE TABLE song_places (                     -- where a song starts: its vocal recordings on the song box (歌-1-1), or for a
+  song TEXT NOT NULL REFERENCES songs(id),     -- song not on it, its instrumental and music-box versions (8-26, 9-25).
+  place TEXT NOT NULL,                         -- Everything else (karaoke, other recordings, pieces using its melody) is
+  role TEXT NOT NULL,                          -- found through piece_relations. role: vocal, instrumental, music box
+  heading_en TEXT,                             -- a recording with a table of its own on the songs page: its heading (DALI version),
+  note TEXT,                                   -- and the note shown above that table. The versions made from it go in that table
+  PRIMARY KEY (song, place)
+);
+CREATE TABLE version_notes (                   -- the site's own note on a recording, in the songs page's Notes column
+  place TEXT PRIMARY KEY,                      -- (2-25: the DALI karaoke with a synth on the vocal line), by CD place
+  note_en TEXT NOT NULL
+);
+CREATE TABLE archived_links (                  -- a Wayback Machine copy of each outside source the notes link to (the *_url columns),
+  url TEXT PRIMARY KEY,                        -- so a source that goes away can still be read; the site adds an "archived" link after it
+  archive_url TEXT NOT NULL,                   -- https://web.archive.org/web/<timestamp>/<url>
+  archived_on TEXT NOT NULL                    -- the snapshot's date (YYYY-MM-DD)
+);
+CREATE TABLE song_uses (                       -- cue-sheet rows that play the song itself (sung, karaoke, its intro...),
+  row_id INTEGER NOT NULL REFERENCES cue_rows(id), song TEXT NOT NULL REFERENCES songs(id),   -- named in the description
+  place TEXT,                                  -- the recording it plays, where known (CODC227-1); NULL: the version isn't known
+  alt TEXT,                                    -- another recording it could be, when the episode plays only the part the two
+                                               -- share (a full size and its TV size): listed under place, with an asterisk
+  PRIMARY KEY (row_id, song)
+);
+CREATE TABLE theme_uses (                      -- a theme song that plays in every episode of a run (the openings and endings),
+  series TEXT NOT NULL REFERENCES series(id),  -- which the cue sheets never list: counted as one use per episode, shown as
+  role TEXT NOT NULL,                          -- one line. role: opening, ending. place: the CD place of the recording
+  place TEXT,                                  -- (an opening's TV size with sound effects, 2-2; an ending's TV size, 1-56)
+  first_ep INTEGER, last_ep INTEGER,           -- the episodes it plays in (the episode numbers); NULL: the whole season
+  song TEXT REFERENCES songs(id),              -- a version on no album (place NULL): its song
+  what_en TEXT, note_en TEXT,                  -- the songs page: the heading of its own section there (Konishi arrangement), a note
+  note_check TEXT,  -- how a note was checked (matched from the audio, confirmed by ear): kept for us, never exported to the site
+  credit_ja TEXT, credit_ro TEXT, credit_en TEXT,  -- its arranger, as a credit line (編曲／大槻啓之), where the album doesn't print it
+  also TEXT,                                   -- works with no episode number it also plays in, by id, comma-separated (TV-SP: the SuperS special)
+  listed INTEGER,                              -- 1: the cue sheet lists it already (episode 200's M14), so it's shown as the season's theme but not counted again
+  PRIMARY KEY (series, role, first_ep)
 );
 
 -- convenience views (read-only)
@@ -289,7 +348,7 @@ def do_import(conn):
         hx = w.get('hx') or {}
         pp = w.get('pp') or [None, None]
         ins('works', (w['id'], wi, w['type'], w.get('s'), w.get('n'), pp[0], pp[1], *split3(w.get('h')),
-           hx.get('p'), hx.get('c'), hx.get('u'), hx.get('n'), *split3(w.get('lab'))))
+           hx.get('p'), hx.get('c'), hx.get('u'), hx.get('n'), *split3(w.get('lab')), w.get('af'), None))
         for pi, p in enumerate(w['parts']):
             cur = ins('parts', None, (w['id'], pi, p['k'][0], p['k'][1], *split3(p.get('seg'))))
             part_id = cur.lastrowid
@@ -310,8 +369,8 @@ def do_import(conn):
     for i, (code, a) in sorted(enumerate(albums.items()), key=lambda x: 'p' in x[1][1]):
         ins('albums', (code, i, a.get('p'), a.get('d'), a['n'][0], a['n'][1], a.get('cat'), a.get('v'), a.get('img'), a.get('card'), a.get('th')))
         for k, (track, tr) in enumerate(a['t'].items()):
-            ar = (a.get('ar') or {}).get(track)
-            ins('album_tracks', (code, k, track, *tr, (a.get('l') or {}).get(track), *(ar if ar else [None] * 3)))
+            ar, cr = (a.get('ar') or {}).get(track), (a.get('cr') or {}).get(track)
+            ins('album_tracks', (code, k, track, *tr, (a.get('l') or {}).get(track), *(ar if ar else [None] * 3), *(cr if cr else [None] * 3)))
         for disc, (nj, ne, img) in (a.get('dn') or {}).items():
             ins('album_discs', (code, int(disc), nj, ne, img))
     for code, a in albums.items():
@@ -395,11 +454,35 @@ def build_data(conn):
                 if r['desc_note'] is not None: ro['dn'] = {'t': r['desc_note'], 'u': r['desc_note_url']}
                 if r['time_fix_printed'] is not None:
                     ro['tx'] = {'p': r['time_fix_printed'], 'c': r['time_fix_correct'], 'n': r['time_fix_note']}
+                us = rows(conn, 'SELECT song, place, alt FROM song_uses WHERE row_id=? ORDER BY song', r['id'])
+                if us: ro['sg'] = [u['song'] for u in us]   # the songs this row plays (songs page)
+                if any(u['place'] for u in us): ro['sgp'] = [u['place'] for u in us]   # and the recording each plays, where known
+                if any(u['alt'] for u in us): ro['sga'] = [u['alt'] for u in us]   # and another it could be (TV size or full size)
                 po['r'].append(ro)
             wo['parts'].append(po)
         if w['title_fix_printed'] is not None:
             wo['hx'] = {'p': w['title_fix_printed'], 'c': w['title_fix_correct'], 'u': w['title_fix_url'], 'n': w['title_fix_note']}
+        if w['aired_after'] is not None: wo['af'] = w['aired_after']   # a film or special: the episode it came out after
         d['works'].append(wo)
+    # the songs page: each song's titles, note and starting places [[place, role]]; its uses are the rows' sg above
+    d['songs'] = []
+    for g in rows(conn, 'SELECT * FROM songs ORDER BY ord'):
+        go = {'id': g['id'], 't': join3(g['title_ja'], g['title_ro'], g['title_en'])}
+        put(go, 'n', g['note'])
+        if g['image']: go['img'] = [g['image'], g['image_alt']]   # a still from the show, at the top of its panel
+        if g['chars_en']: go['c'] = join3(g['chars_ja'], g['chars_ro'], g['chars_en'])
+        go['p'] = [[x['place'], x['role'], *([x['heading_en'], x['note']] if x['heading_en'] else [])] for x in rows(conn, 'SELECT * FROM song_places WHERE song=? ORDER BY rowid', g['id'])]
+        d['songs'].append(go)
+    d['vnotes'] = {x['place']: x['note_en'] for x in rows(conn, 'SELECT * FROM version_notes ORDER BY place')}
+    # Wayback Machine copies of outside sources, keyed by the source address
+    d['arch'] = {x['url']: [x['archive_url'], x['archived_on']] for x in rows(conn, 'SELECT * FROM archived_links ORDER BY url')}
+    # theme songs heard in every episode of a season (the openings), which the cue sheets don't list
+    d['themes'] = [{'s': t['series'], 'r': t['role'], **({'p': t['place']} if t['place'] else {'g': t['song']}),
+                    **({'w': t['what_en']} if t['what_en'] else {}), **({'x': t['note_en']} if t['note_en'] else {}),
+                    **({'c': [t['credit_ja'], t['credit_ro'], t['credit_en']]} if t['credit_ja'] else {}),
+                    **({'a': t['first_ep'], 'b': t['last_ep']} if t['first_ep'] else {}),
+                    **({'o': t['also'].split(',')} if t['also'] else {}), **({'l': 1} if t['listed'] else {})}
+                   for t in rows(conn, "SELECT t.* FROM theme_uses t JOIN series s ON s.id=t.series ORDER BY s.ord, t.role='ending', t.first_ep")]
     for n in rows(conn, 'SELECT * FROM notes ORDER BY ord'):
         no = {'p': n['page']}
         put(no, 'c', n['category_id']); put(no, 'w', n['work_id']); put(no, 's', n['section'])
@@ -441,6 +524,9 @@ def build_albums(conn):
         ar = {t['track']: [t['artist_ja'], t['artist_ro'], t['artist_en']]
               for t in rows(conn, 'SELECT * FROM album_tracks WHERE album=? ORDER BY ord', a['code']) if t['artist_ja']}
         if ar: o['ar'] = ar
+        cr = {t['track']: [t['credits_ja'], t['credits_ro'], t['credits_en']]
+              for t in rows(conn, 'SELECT * FROM album_tracks WHERE album=? ORDER BY ord', a['code']) if t['credits_ja']}
+        if cr: o['cr'] = cr
         dn = {str(d['disc']): [d['name_ja'], d['name_en'], d['img']]
               for d in rows(conn, 'SELECT * FROM album_discs WHERE album=? ORDER BY disc', a['code'])}
         if dn: o['dn'] = dn
@@ -479,7 +565,7 @@ def render(conn):
 
 # research tables: kept in db/*.csv as the source of truth (library_matches never reaches the site); "import" (which rebuilds from data.js)
 # reloads them from db/*.csv so they survive
-RESEARCH = ['library_matches', 'tray_cards', 'piece_relations']
+RESEARCH = ['library_matches', 'tray_cards', 'piece_relations', 'songs', 'song_places', 'song_uses', 'theme_uses', 'version_notes', 'archived_links']
 TABLES = ['series', 'bgm_lists', 'bgm_categories', 'bgm_cues', 'works', 'parts', 'cue_rows', 'credits', 'notes',
           'albums', 'album_tracks', 'album_discs', 'track_pieces', 'piece_parts', 'piece_sources'] + RESEARCH
 

@@ -406,6 +406,33 @@ window.MMB_ALBUMS =
     "Vocals: Misae Takamatsu (Sakura Sakura)"
    ]
   },
+  "cr": {
+   "1": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／池田大介",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "56": [
+    "作詩／津島義昭　作曲・編曲／さとうかずお",
+    "Sakushi: Tsushima Yoshiaki; Sakkyoku, henkyoku: Satou Kazuo",
+    "Lyrics: Yoshiaki Tsushima; Music and arrangement: Kazuo Sato"
+   ],
+   "57": [
+    "使用楽曲「ムーンライト伝説」作曲／小諸鉄矢",
+    "Shiyou gakkyoku \"Muunraito Densetsu\"; Sakkyoku: Komoro Tetsuya",
+    "Uses \"Moonlight Legend\"; Music: Tetsuya Komoro"
+   ],
+   "58": [
+    "作曲／小諸鉄矢",
+    "Sakkyoku: Komoro Tetsuya",
+    "Music: Tetsuya Komoro"
+   ],
+   "59": [
+    "作曲／小諸鉄矢",
+    "Sakkyoku: Komoro Tetsuya",
+    "Music: Tetsuya Komoro"
+   ]
+  },
   "s": {
    "57": [
     [
@@ -646,6 +673,58 @@ window.MMB_ALBUMS =
     "歌／橋本潮　コーラス／アップルパイ",
     "Uta: Hashimoto Ushio; Koorasu: Appuru Pai",
     "Vocals: Ushio Hashimoto; Chorus: Apple Pie"
+   ]
+  },
+  "cr": {
+   "2": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／池田大介",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "6": [
+    "作曲・編曲／村上 聖",
+    "Sakkyoku, henkyoku: Murakami Kiyoshi",
+    "Music and arrangement: Kiyoshi Murakami"
+   ],
+   "11": [
+    "作曲・編曲／さとうかずお",
+    "Sakkyoku, henkyoku: Satou Kazuo",
+    "Music and arrangement: Kazuo Sato"
+   ],
+   "15": [
+    "作曲／橋爪麻希子・さとうかずお　編曲／さとうかずお",
+    "Sakkyoku: Hashizume Makiko, Satou Kazuo; Henkyoku: Satou Kazuo",
+    "Music: Makiko Hashizume, Kazuo Sato; Arrangement: Kazuo Sato"
+   ],
+   "23": [
+    "使用楽曲「HEART MOVING」作曲／さとうかずお",
+    "Shiyou gakkyoku \"HEART MOVING\"; Sakkyoku: Satou Kazuo",
+    "Uses \"HEART MOVING\"; Music: Kazuo Sato"
+   ],
+   "25": [
+    "作曲／小諸鉄矢　編曲／池田大介",
+    "Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "26": [
+    "作詩／武内直子　作曲・編曲／さとうかずお",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Satou Kazuo",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Kazuo Sato"
+   ],
+   "27": [
+    "使用楽曲「ムーンライト伝説」作曲／小諸鉄矢",
+    "Shiyou gakkyoku \"Muunraito Densetsu\"; Sakkyoku: Komoro Tetsuya",
+    "Uses \"Moonlight Legend\"; Music: Tetsuya Komoro"
+   ],
+   "28": [
+    "作曲・編曲／さとうかずお",
+    "Sakkyoku, henkyoku: Satou Kazuo",
+    "Music and arrangement: Kazuo Sato"
+   ],
+   "29": [
+    "作曲・編曲／さとうかずお",
+    "Sakkyoku, henkyoku: Satou Kazuo",
+    "Music and arrangement: Kazuo Sato"
    ]
   },
   "s": {
@@ -1027,6 +1106,43 @@ window.MMB_ALBUMS =
     "Vocals: Yoko Ishida"
    ]
   },
+  "cr": {
+   "1": [
+    "使用楽曲「ムーンライト伝説」作曲／小諸鉄矢",
+    "Shiyou gakkyoku \"Muunraito Densetsu\"; Sakkyoku: Komoro Tetsuya",
+    "Uses \"Moonlight Legend\"; Music: Tetsuya Komoro"
+   ],
+   "2": [
+    "作曲／永井 誠　編曲／京田誠一",
+    "Sakkyoku: Nagai Makoto; Henkyoku: Kyouda Seiichi",
+    "Music: Makoto Nagai; Arrangement: Seiichi Kyoda"
+   ],
+   "4": [
+    "作曲／山下恭文　編曲／さとうかずお",
+    "Sakkyoku: Yamashita Yasufumi; Henkyoku: Satou Kazuo",
+    "Music: Yasufumi Yamashita; Arrangement: Kazuo Sato"
+   ],
+   "10": [
+    "作曲／上野義雄　編曲／京田誠一",
+    "Sakkyoku: Ueno Yoshio; Henkyoku: Kyouda Seiichi",
+    "Music: Yoshio Ueno; Arrangement: Seiichi Kyoda"
+   ],
+   "13": [
+    "使用楽曲「乙女のポリシー」作曲／永井 誠",
+    "Shiyou gakkyoku \"Otome no Porishii\"; Sakkyoku: Nagai Makoto",
+    "Uses \"A Maiden's Policy\"; Music: Makoto Nagai"
+   ],
+   "18": [
+    "作詩／芹沢 類　作曲／永井 誠　編曲／京田誠一",
+    "Sakushi: Serizawa Rui; Sakkyoku: Nagai Makoto; Henkyoku: Kyouda Seiichi",
+    "Lyrics: Rui Serizawa; Music: Makoto Nagai; Arrangement: Seiichi Kyoda"
+   ],
+   "20": [
+    "作曲／永井 誠　編曲／高田 弘",
+    "Sakkyoku: Nagai Makoto; Henkyoku: Takada Hiroshi",
+    "Music: Makoto Nagai; Arrangement: Hiroshi Takada"
+   ]
+  },
   "s": {
    "1": [
     [
@@ -1344,21 +1460,21 @@ window.MMB_ALBUMS =
     "1": [
      "J11編集",
      "J-11",
-     "an edit (編集) of J-11; the booklet places J-11 itself at 1-28"
+     "an edit (編集) of J-11; the Memorial Music Box booklet places J-11 itself at 1-28"
     ]
    },
    "11": {
     "1": [
      "J10編集",
      "J-10",
-     "an edit (編集) of J-10; the booklet places J-10 itself at 1-2"
+     "an edit (編集) of J-10; the Memorial Music Box booklet places J-10 itself at 1-2"
     ]
    },
    "19": {
     "1": [
      "M110編集",
      "M-110",
-     "an edit (編集) of M-110, with the chorus: its first 20 seconds or so (3-15, 1:06 to 1:26), then its last few bars (2:27 to 2:31); the booklet places M-110 itself at 3-15-3. Found from the audio and confirmed by ear"
+     "an edit (編集) of M-110, with the chorus: its first 20 seconds or so (3-15, 1:06 to 1:26), then its last few bars (2:27 to 2:31); the Memorial Music Box booklet places M-110 itself at 3-15-3."
     ]
    }
   }
@@ -1526,6 +1642,33 @@ window.MMB_ALBUMS =
     "歌／三石琴乃、富沢美智恵、久川綾、篠原恵美、深見梨加",
     "Uta: Mitsuishi Kotono, Tomizawa Michie, Hisakawa Aya, Shinohara Emi, Fukami Rika",
     "Vocals: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
+   ]
+  },
+  "cr": {
+   "2": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／林 有三",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ],
+   "11": [
+    "使用楽曲「ムーンライト伝説」作曲／小諸鉄矢",
+    "Shiyou gakkyoku \"Muunraito Densetsu\"; Sakkyoku: Komoro Tetsuya",
+    "Uses \"Moonlight Legend\"; Music: Tetsuya Komoro"
+   ],
+   "15": [
+    "使用楽曲／「タキシード・ミラージュ」作曲／小坂明子",
+    "Shiyou gakkyoku \"Takishiido Miraaju\"; Sakkyoku: Kosaka Akiko",
+    "Uses \"Tuxedo Mirage\"; Music: Akiko Kosaka"
+   ],
+   "16": [
+    "作曲／小坂明子　編曲／林 有三",
+    "Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "22": [
+    "作詩／武内直子　作曲／小坂明子　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
    ]
   },
   "s": {
@@ -2046,6 +2189,38 @@ window.MMB_ALBUMS =
     "Vocals: Miwako Fujitani"
    ]
   },
+  "cr": {
+   "2": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／林 有三",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ],
+   "15": [
+    "使用楽曲「私たちになりたくて」作曲／井上 望",
+    "Shiyou gakkyoku \"Watashi-tachi ni Naritakute\"; Sakkyoku: Inoue Nozomi",
+    "Uses \"Wanting to Be Like Us\"; Music: Nozomi Inoue"
+   ],
+   "16": [
+    "作詩／秋元 康　作曲／井上 望　編曲／岩崎文紀",
+    "Sakushi: Akimoto Yasushi; Sakkyoku: Inoue Nozomi; Henkyoku: Iwasaki Yasunori",
+    "Lyrics: Yasushi Akimoto; Music: Nozomi Inoue; Arrangement: Yasunori Iwasaki"
+   ],
+   "19": [
+    "使用楽曲「私たちになりたくて」作曲／井上 望",
+    "Shiyou gakkyoku \"Watashi-tachi ni Naritakute\"; Sakkyoku: Inoue Nozomi",
+    "Uses \"Wanting to Be Like Us\"; Music: Nozomi Inoue"
+   ],
+   "22": [
+    "使用楽曲「私たちになりたくて」作曲／井上 望",
+    "Shiyou gakkyoku \"Watashi-tachi ni Naritakute\"; Sakkyoku: Inoue Nozomi",
+    "Uses \"Wanting to Be Like Us\"; Music: Nozomi Inoue"
+   ],
+   "24": [
+    "作曲／水野雅夫　編曲／兼崎順一",
+    "Sakkyoku: Mizuno Masao; Henkyoku: Kanezaki Jun'ichi",
+    "Music: Masao Mizuno; Arrangement: Junichi Kanezaki"
+   ]
+  },
   "s": {
    "1": [
     [
@@ -2447,8 +2622,8 @@ window.MMB_ALBUMS =
    ],
    "9": [
     "プリンセスのために……",
-    "Purinsesu no Tame ni......",
-    "For the Princess......"
+    "Purinsesu no Tame ni...",
+    "For the Princess..."
    ],
    "10": [
     "エターナルの愛",
@@ -2527,6 +2702,68 @@ window.MMB_ALBUMS =
     "歌／花沢加絵",
     "Uta: Hanazawa Kae",
     "Vocals: Kae Hanazawa"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作曲・編曲／亀山耕一郎",
+    "Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Music and arrangement: Koichiro Kameyama"
+   ],
+   "2": [
+    "作詩／武内直子　作曲／荒木将器　編曲／HΛL",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Araki Masaki; Henkyoku: HΛL",
+    "Lyrics: Naoko Takeuchi; Music: Masaki Araki; Arrangement: HΛL"
+   ],
+   "4": [
+    "使用楽曲「セーラースターソング」作曲／荒木将器　「風も空もきっと…」作曲／上田知華",
+    "Shiyou gakkyoku \"Seeraa Sutaa Songu\"; Sakkyoku: Araki Masaki; Shiyou gakkyoku \"Kaze mo Sora mo Kitto...\"; Sakkyoku: Ueda Chika",
+    "Uses \"Sailor Star Song\"; Music: Masaki Araki; Uses \"The Wind and the Sky, Surely...\"; Music: Chika Ueda"
+   ],
+   "9": [
+    "使用楽曲「セーラースターソング」作曲／荒木将器",
+    "Shiyou gakkyoku \"Seeraa Sutaa Songu\"; Sakkyoku: Araki Masaki",
+    "Uses \"Sailor Star Song\"; Music: Masaki Araki"
+   ],
+   "10": [
+    "使用楽曲「セーラースターソング」作曲／荒木将器",
+    "Shiyou gakkyoku \"Seeraa Sutaa Songu\"; Sakkyoku: Araki Masaki",
+    "Uses \"Sailor Star Song\"; Music: Masaki Araki"
+   ],
+   "11": [
+    "使用楽曲「セーラースターソング」作曲／荒木将器",
+    "Shiyou gakkyoku \"Seeraa Sutaa Songu\"; Sakkyoku: Araki Masaki",
+    "Uses \"Sailor Star Song\"; Music: Masaki Araki"
+   ],
+   "12": [
+    "使用楽曲「セーラースターソング」作曲／荒木将器",
+    "Shiyou gakkyoku \"Seeraa Sutaa Songu\"; Sakkyoku: Araki Masaki",
+    "Uses \"Sailor Star Song\"; Music: Masaki Araki"
+   ],
+   "14": [
+    "作曲・編曲／亀山耕一郎",
+    "Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Music and arrangement: Koichiro Kameyama"
+   ],
+   "16": [
+    "作曲・編曲／出口雅生",
+    "Sakkyoku, henkyoku: Deguchi Masao",
+    "Music and arrangement: Masao Deguchi"
+   ],
+   "17": [
+    "作曲／一ノ瀬 響",
+    "Sakkyoku: Ichinose Kyou",
+    "Music: Kyo Ichinose"
+   ],
+   "18": [
+    "作曲・編曲／亀山耕一郎",
+    "Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Music and arrangement: Koichiro Kameyama"
+   ],
+   "19": [
+    "作曲／鈴木キサブロー　編曲／大谷和夫",
+    "Sakkyoku: Suzuki Kisaburoo; Henkyoku: Ootani Kazuo",
+    "Music: Kisaburo Suzuki; Arrangement: Kazuo Otani"
    ]
   },
   "s": {
@@ -2731,8 +2968,8 @@ window.MMB_ALBUMS =
    ],
    "2": [
     "あの方はどこに……",
-    "Ano Kata wa Doko ni......",
-    "Where Is That Person......"
+    "Ano Kata wa Doko ni...",
+    "Where Is That Person..."
    ],
    "3": [
     "星野、大気、夜天",
@@ -2876,6 +3113,48 @@ window.MMB_ALBUMS =
    "23": 124.84,
    "24": 241.947,
    "25": 211.384
+  },
+  "cr": {
+   "6": [
+    "作曲・編曲／亀山耕一郎",
+    "Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Music and arrangement: Koichiro Kameyama"
+   ],
+   "8": [
+    "作曲・編曲／亀山耕一郎",
+    "Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Music and arrangement: Koichiro Kameyama"
+   ],
+   "15": [
+    "作曲／有澤孝紀　編曲／Allie Watz、鈴木浩之",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Suzuki Hiroyuki",
+    "Music: Takanori Arisawa; Arrangement: Allie Watz, Hiroyuki Suzuki"
+   ],
+   "16": [
+    "作曲・編曲／金住重里",
+    "Sakkyoku, henkyoku: Kanezumi Shigesato",
+    "Music and arrangement: Shigesato Kanezumi"
+   ],
+   "19": [
+    "作曲／有澤孝紀　編曲／亀山耕一郎",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Kameyama Kouichirou",
+    "Music: Takanori Arisawa; Arrangement: Koichiro Kameyama"
+   ],
+   "23": [
+    "使用楽曲「風も空もきっと…」作曲／上田知華",
+    "Shiyou gakkyoku \"Kaze mo Sora mo Kitto...\"; Sakkyoku: Ueda Chika",
+    "Uses \"The Wind and the Sky, Surely...\"; Music: Chika Ueda"
+   ],
+   "24": [
+    "作曲／有澤孝紀　編曲／Allie Watz、梶 亮",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Kaji Ryou",
+    "Music: Takanori Arisawa; Arrangement: Allie Watz, Ryo Kaji"
+   ],
+   "25": [
+    "作曲／荒木将器　編曲／天野正道",
+    "Sakkyoku: Araki Masaki; Henkyoku: Amano Masamichi",
+    "Music: Masaki Araki; Arrangement: Masamichi Amano"
+   ]
   },
   "s": {
    "2": [
@@ -3279,6 +3558,73 @@ window.MMB_ALBUMS =
     "Vocals: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
    ]
   },
+  "cr": {
+   "2": [
+    "作曲／小諸鉄矢　編曲／池田大介",
+    "Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "17": [
+    "作曲／小坂明子　編曲／林 有三",
+    "Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "18": [
+    "使用楽曲「Moon Revenge」作曲／小坂明子",
+    "Shiyou gakkyoku \"Moon Revenge\"; Sakkyoku: Kosaka Akiko",
+    "Uses \"Moon Revenge\"; Music: Akiko Kosaka"
+   ],
+   "19": [
+    "作詩／冬杜花代子　作曲／小坂明子　編曲／林 有三",
+    "Sakushi: Fuyumori Kayoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kayoko Fuyumori; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "20": [
+    "作詩／武内直子　作曲・編曲／永井 誠",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Nagai Makoto",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Makoto Nagai"
+   ],
+   "22": [
+    "作曲／山下恭文　編曲／さとうかずお",
+    "Sakkyoku: Yamashita Yasufumi; Henkyoku: Satou Kazuo",
+    "Music: Yasufumi Yamashita; Arrangement: Kazuo Sato"
+   ],
+   "23": [
+    "作曲・編曲／さとうかずお",
+    "Sakkyoku, henkyoku: Satou Kazuo",
+    "Music and arrangement: Kazuo Sato"
+   ],
+   "24": [
+    "作曲／有澤孝紀　作曲・編曲／有澤孝紀・猪股義周",
+    "Sakkyoku: Arisawa Takanori; Sakkyoku, henkyoku: Arisawa Takanori, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Music and arrangement: Takanori Arisawa, Yoshichika Inomata"
+   ],
+   "25": [
+    "作曲／池 毅　編曲／亀山耕一郎",
+    "Sakkyoku: Ike Takeshi; Henkyoku: Kameyama Kouichirou",
+    "Music: Takeshi Ike; Arrangement: Koichiro Kameyama"
+   ],
+   "26": [
+    "作曲／有澤孝紀　編曲／有澤孝紀・猪股義周",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Arisawa Takanori, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Arrangement: Takanori Arisawa, Yoshichika Inomata"
+   ],
+   "27": [
+    "作曲／有澤孝紀　編曲／有澤孝紀・猪股義周",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Arisawa Takanori, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Arrangement: Takanori Arisawa, Yoshichika Inomata"
+   ],
+   "28": [
+    "作曲／小諸鉄矢",
+    "Sakkyoku: Komoro Tetsuya",
+    "Music: Tetsuya Komoro"
+   ],
+   "30": [
+    "SE協力／スワラプロダクション",
+    "SE kyouryoku: Suwara Purodakushon",
+    "Sound effects courtesy of: Swara Production"
+   ]
+  },
   "s": {
    "3": [
     [
@@ -3434,6 +3780,20 @@ window.MMB_ALBUMS =
      42.3,
      "silence",
      0
+    ]
+   ],
+   "28": [
+    [
+     0.0,
+     42.7,
+     null,
+     1
+    ],
+    [
+     42.7,
+     64.74,
+     "silence",
+     1
     ]
    ]
   }
@@ -3638,6 +3998,63 @@ window.MMB_ALBUMS =
     "歌／朝川ひろこ",
     "Uta: Asakawa Hiroko",
     "Vocals: Hiroko Asakawa"
+   ]
+  },
+  "cr": {
+   "2": [
+    "作曲／小諸鉄矢　編曲／林 有三",
+    "Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ],
+   "18": [
+    "作詩／佐藤ありす　作曲／池 毅　編曲／戸塚 修",
+    "Sakushi: Satou Arisu; Sakkyoku: Ike Takeshi; Henkyoku: Totsuka Osamu",
+    "Lyrics: Arisu Sato; Music: Takeshi Ike; Arrangement: Osamu Totsuka"
+   ],
+   "20": [
+    "作曲／小坂明子　編曲／戸塚 修",
+    "Sakkyoku: Kosaka Akiko; Henkyoku: Totsuka Osamu",
+    "Music: Akiko Kosaka; Arrangement: Osamu Totsuka"
+   ],
+   "21": [
+    "作曲／池 毅　編曲／戸塚 修",
+    "Sakkyoku: Ike Takeshi; Henkyoku: Totsuka Osamu",
+    "Music: Takeshi Ike; Arrangement: Osamu Totsuka"
+   ],
+   "22": [
+    "作曲／有澤孝紀　編曲／亀山耕一郎",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Kameyama Kouichirou",
+    "Music: Takanori Arisawa; Arrangement: Koichiro Kameyama"
+   ],
+   "23": [
+    "作曲／有澤孝紀　編曲／有澤孝紀・猪股義周",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Arisawa Takanori, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Arrangement: Takanori Arisawa, Yoshichika Inomata"
+   ],
+   "24": [
+    "作曲／池 毅　編曲／亀山耕一郎",
+    "Sakkyoku: Ike Takeshi; Henkyoku: Kameyama Kouichirou",
+    "Music: Takeshi Ike; Arrangement: Koichiro Kameyama"
+   ],
+   "25": [
+    "作曲／有澤孝紀　編曲／有澤孝紀・猪股義周",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Arisawa Takanori, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Arrangement: Takanori Arisawa, Yoshichika Inomata"
+   ],
+   "26": [
+    "作曲／有澤孝紀　編曲／有澤孝紀・猪股義周",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Arisawa Takanori, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Arrangement: Takanori Arisawa, Yoshichika Inomata"
+   ],
+   "27": [
+    "作曲／有澤孝紀　編曲／Allie Watz、梶 亮",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Kaji Ryou",
+    "Music: Takanori Arisawa; Arrangement: Allie Watz, Ryo Kaji"
+   ],
+   "30": [
+    "SE協力／スワラプロダクション",
+    "SE kyouryoku: Suwara Purodakushon",
+    "Sound effects courtesy of: Swara Production"
    ]
   },
   "s": {
@@ -3897,7 +4314,7 @@ window.MMB_ALBUMS =
     "1": [
      "M413―4種",
      "M-413",
-     "the four solo make-up versions of M-413; the booklet mentions them only in its p.121 note (※M-413―4種)"
+     "the four solo make-up versions of M-413; the Memorial Music Box booklet mentions them only in its p.121 note (※M-413―4種)"
     ]
    }
   }
@@ -4145,6 +4562,53 @@ window.MMB_ALBUMS =
     "歌／Meu",
     "Uta: Meu",
     "Vocals: Meu"
+   ]
+  },
+  "cr": {
+   "1": [
+    "使用楽曲「三時の妖精」作詩／佐藤ありす",
+    "Shiyou gakkyoku \"Sanji no Yousei\"; Sakushi: Satou Arisu",
+    "Uses \"The Three O'Clock Fairy\"; Lyrics: Arisu Sato"
+   ],
+   "2": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／林 有三",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ],
+   "5": [
+    "使用楽曲「三時の妖精」作詩／佐藤ありす",
+    "Shiyou gakkyoku \"Sanji no Yousei\"; Sakushi: Satou Arisu",
+    "Uses \"The Three O'Clock Fairy\"; Lyrics: Arisu Sato"
+   ],
+   "10": [
+    "使用楽曲「三時の妖精」作詩／佐藤ありす",
+    "Shiyou gakkyoku \"Sanji no Yousei\"; Sakushi: Satou Arisu",
+    "Uses \"The Three O'Clock Fairy\"; Lyrics: Arisu Sato"
+   ],
+   "20": [
+    "作詩／佐藤ありす　作曲／鈴木キサブロー　編曲／戸塚 修",
+    "Sakushi: Satou Arisu; Sakkyoku: Suzuki Kisaburoo; Henkyoku: Totsuka Osamu",
+    "Lyrics: Arisu Sato; Music: Kisaburo Suzuki; Arrangement: Osamu Totsuka"
+   ],
+   "27": [
+    "使用楽曲「\"らしく\"いきましょ」作曲／水野雅夫",
+    "Shiyou gakkyoku \"\"Rashiku\" Ikimasho\"; Sakkyoku: Mizuno Masao",
+    "Uses \"I'll Go As Myself\"; Music: Masao Mizuno"
+   ],
+   "28": [
+    "作詩／武内直子　作曲／水野雅夫　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Mizuno Masao; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Masao Mizuno; Arrangement: Yuzo Hayashi"
+   ],
+   "31": [
+    "作曲／鈴木キサブロー　編曲／戸塚 修",
+    "Sakkyoku: Suzuki Kisaburoo; Henkyoku: Totsuka Osamu",
+    "Music: Kisaburo Suzuki; Arrangement: Osamu Totsuka"
+   ],
+   "33": [
+    "作曲／有澤孝紀　編曲／Allie Watz、猪股義周",
+    "Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Inomata Yoshichika",
+    "Music: Takanori Arisawa; Arrangement: Allie Watz, Yoshichika Inomata"
    ]
   },
   "s": {
@@ -4596,8 +5060,8 @@ window.MMB_ALBUMS =
    ],
    "1-10": [
     "風も空もきっと…",
-    "Kaze mo Sora mo Kitto…",
-    "The Wind and the Sky, Surely…"
+    "Kaze mo Sora mo Kitto...",
+    "The Wind and the Sky, Surely..."
    ],
    "1-11": [
     "ムーンライト伝説（オリジナルカラオケ）",
@@ -4641,8 +5105,8 @@ window.MMB_ALBUMS =
    ],
    "1-19": [
     "風も空もきっと…（オリジナルカラオケ）",
-    "Kaze mo Sora mo Kitto… (Orijinaru Karaoke)",
-    "The Wind and the Sky, Surely… (Original Karaoke)"
+    "Kaze mo Sora mo Kitto... (Orijinaru Karaoke)",
+    "The Wind and the Sky, Surely... (Original Karaoke)"
    ],
    "2-1": [
     "合コトバはムーン・プリズム・パワー・メイクアップ！",
@@ -4691,8 +5155,8 @@ window.MMB_ALBUMS =
    ],
    "2-10": [
     "Someday… Somebody…",
-    "Someday… Somebody…",
-    "Someday… Somebody…"
+    "Someday... Somebody...",
+    "Someday... Somebody..."
    ],
    "2-11": [
     "永遠のメロディ",
@@ -4711,8 +5175,8 @@ window.MMB_ALBUMS =
    ],
    "2-14": [
     "時を超えて…",
-    "Toki wo Koete…",
-    "Cross Over Time…"
+    "Toki wo Koete...",
+    "Cross Over Time..."
    ],
    "2-15": [
     "YOU'RE JUST MY LOVE",
@@ -5081,8 +5545,8 @@ window.MMB_ALBUMS =
    ],
    "6-12": [
     "Someday… Somebody…（オリジナルカラオケ）",
-    "Someday… Somebody… (Orijinaru Karaoke)",
-    "Someday… Somebody… (Original Karaoke)"
+    "Someday... Somebody... (Orijinaru Karaoke)",
+    "Someday... Somebody... (Original Karaoke)"
    ],
    "6-13": [
     "永遠のメロディ（オリジナルカラオケ）",
@@ -5759,6 +6223,18 @@ window.MMB_ALBUMS =
     "Vocals: Misae Takamatsu (Sakura Sakura)"
    ]
   },
+  "cr": {
+   "1": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／池田大介",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "11": [
+    "作詩／津島義昭　作曲／さとうかずお　編曲／さとうかずお",
+    "Sakushi: Tsushima Yoshiaki; Sakkyoku: Satou Kazuo; Henkyoku: Satou Kazuo",
+    "Lyrics: Yoshiaki Tsushima; Music: Kazuo Sato; Arrangement: Kazuo Sato"
+   ]
+  },
   "s": {
    "2": [
     [
@@ -6325,6 +6801,18 @@ window.MMB_ALBUMS =
     "Vocals: Yoko Ishida"
    ]
   },
+  "cr": {
+   "1": [
+    "作詩／芹澤 類　作曲／永井 誠　編曲／京田誠一",
+    "Sakushi: Serizawa Rui; Sakkyoku: Nagai Makoto; Henkyoku: Kyouda Seiichi",
+    "Lyrics: Rui Serizawa; Music: Makoto Nagai; Arrangement: Seiichi Kyoda"
+   ],
+   "10": [
+    "作詩／白峰美津子　作曲／上野義雄　編曲／京田誠一",
+    "Sakushi: Shiramine Mitsuko; Sakkyoku: Ueno Yoshio; Henkyoku: Kyouda Seiichi",
+    "Lyrics: Mitsuko Shiramine; Music: Yoshio Ueno; Arrangement: Seiichi Kyoda"
+   ]
+  },
   "s": {
    "2": [
     [
@@ -6650,8 +7138,8 @@ window.MMB_ALBUMS =
    ],
    "13": [
     "生命燃やして……",
-    "Inochi Moyashite......",
-    "Burning Life......"
+    "Inochi Moyashite...",
+    "Burning Life..."
    ],
    "14": [
     "復活のセレナーデ",
@@ -6691,6 +7179,18 @@ window.MMB_ALBUMS =
     "歌／三石琴乃（セーラームーン）＆セーラー戦士：久川綾（セーラーマーキュリー）、富沢美智恵（セーラーマーズ）、篠原恵美（セーラージュピター）、深見梨加（セーラーヴィーナス）",
     "Uta: Mitsuishi Kotono (Seeraa Muun) & Seeraa Senshi: Hisakawa Aya (Seeraa Maakyurii), Tomizawa Michie (Seeraa Maazu), Shinohara Emi (Seeraa Jupitaa), Fukami Rika (Seeraa Viinasu)",
     "Vocals: Kotono Mitsuishi (Sailor Moon) & the Sailor Guardians: Aya Hisakawa (Sailor Mercury), Michie Tomizawa (Sailor Mars), Emi Shinohara (Sailor Jupiter), Rica Fukami (Sailor Venus)"
+   ]
+  },
+  "cr": {
+   "2": [
+    "作詩／冬杜花代子　作曲／小坂明子　編曲／林有三",
+    "Sakushi: Fuyumori Kayoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kayoko Fuyumori; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "15": [
+    "作詩／武内直子　作曲／永井誠　編曲／林有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Nagai Makoto; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Makoto Nagai; Arrangement: Yuzo Hayashi"
    ]
   },
   "s": {
@@ -6933,8 +7433,8 @@ window.MMB_ALBUMS =
   "t": {
    "1": [
     "聖杯、救世主(メシア)……神秘なる世界",
-    "Seihai, Kyuuseishu (Meshia)...... Shinpi naru Sekai",
-    "The Holy Grail, the Messiah...... A Mysterious World"
+    "Seihai, Kyuuseishu (Meshia)... Shinpi naru Sekai",
+    "The Holy Grail, the Messiah... A Mysterious World"
    ],
    "2": [
     "サブタイトル",
@@ -6978,8 +7478,8 @@ window.MMB_ALBUMS =
    ],
    "10": [
     "戦士の宿命……",
-    "Senshi no Shukumei......",
-    "The Guardians' Fate......"
+    "Senshi no Shukumei...",
+    "The Guardians' Fate..."
    ],
    "11": [
     "変身(メイクアップ)！セーラー戦士",
@@ -7399,6 +7899,18 @@ window.MMB_ALBUMS =
     "歌／朝川ひろこ",
     "Uta: Asakawa Hiroko",
     "Vocals: Hiroko Asakawa"
+   ]
+  },
+  "cr": {
+   "11": [
+    "作詩／佐藤ありす　作曲／池 毅　編曲／戸塚 修",
+    "Sakushi: Satou Arisu; Sakkyoku: Ike Takeshi; Henkyoku: Totsuka Osamu",
+    "Lyrics: Arisu Sato; Music: Takeshi Ike; Arrangement: Osamu Totsuka"
+   ],
+   "12": [
+    "作詩／武内直子　作曲／小坂明子　編曲／戸塚 修",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Kosaka Akiko; Henkyoku: Totsuka Osamu",
+    "Lyrics: Naoko Takeuchi; Music: Akiko Kosaka; Arrangement: Osamu Totsuka"
    ]
   },
   "s": {
@@ -7836,6 +8348,18 @@ window.MMB_ALBUMS =
     "歌／Meu",
     "Uta: Meu",
     "Vocals: Meu"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／林 有三",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ],
+   "17": [
+    "作詩／武内直子　作曲／水野雅夫　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Mizuno Masao; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Masao Mizuno; Arrangement: Yuzo Hayashi"
    ]
   },
   "s": {
@@ -8305,6 +8829,28 @@ window.MMB_ALBUMS =
     "Vocals: Pretty Cast"
    ]
   },
+  "cr": {
+   "1": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／林有三",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ],
+   "6": [
+    "作詩／武内直子　作曲／水野雅夫　編曲／林有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Mizuno Masao; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Masao Mizuno; Arrangement: Yuzo Hayashi"
+   ],
+   "8": [
+    "使用楽曲「三時の妖精」　作詩／佐藤ありす",
+    "Shiyou gakkyoku \"Sanji no Yousei\"; Sakushi: Satou Arisu",
+    "Uses \"The Three O'Clock Fairy\"; Lyrics: Arisu Sato"
+   ],
+   "16": [
+    "作詩／佐藤ありす　作曲／鈴木キサブロー　編曲／戸塚修",
+    "Sakushi: Satou Arisu; Sakkyoku: Suzuki Kisaburoo; Henkyoku: Totsuka Osamu",
+    "Lyrics: Arisu Sato; Music: Kisaburo Suzuki; Arrangement: Osamu Totsuka"
+   ]
+  },
   "s": {
    "3": [
     [
@@ -8575,8 +9121,8 @@ window.MMB_ALBUMS =
    ],
    "10": [
     "プリンセスのために……",
-    "Purinsesu no Tame ni......",
-    "For the Princess......"
+    "Purinsesu no Tame ni...",
+    "For the Princess..."
    ],
    "11": [
     "エターナルの愛",
@@ -8643,6 +9189,18 @@ window.MMB_ALBUMS =
     "歌／観月ありさ",
     "Uta: Mizuki Arisa",
     "Vocals: Arisa Mizuki"
+   ]
+  },
+  "cr": {
+   "2": [
+    "作詩／武内直子　作曲／荒木将器　編曲／HΛL",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Araki Masaki; Henkyoku: HΛL",
+    "Lyrics: Naoko Takeuchi; Music: Masaki Araki; Arrangement: HΛL"
+   ],
+   "16": [
+    "作詩・作曲／上田知華　編曲／大槻啓之",
+    "Sakushi, sakkyoku: Ueda Chika; Henkyoku: Ootsuki Hiroyuki",
+    "Lyrics and music: Chika Ueda; Arrangement: Hiroyuki Otsuki"
    ]
   },
   "s": {
@@ -8886,8 +9444,8 @@ window.MMB_ALBUMS =
   "t": {
    "1": [
     "衛との別れ、そして……",
-    "Mamoru to no Wakare, Soshite......",
-    "Parting with Mamoru, and Then......"
+    "Mamoru to no Wakare, Soshite...",
+    "Parting with Mamoru, and Then..."
    ],
    "2": [
     "ボクたちの歌をきいて",
@@ -8896,8 +9454,8 @@ window.MMB_ALBUMS =
    ],
    "3": [
     "あの方はどこに……",
-    "Ano Kata wa Doko ni......",
-    "Where Is That Person......"
+    "Ano Kata wa Doko ni...",
+    "Where Is That Person..."
    ],
    "4": [
     "星野、大気、夜天",
@@ -9012,6 +9570,23 @@ window.MMB_ALBUMS =
    "19": 40.412,
    "20": 122.959,
    "21": 17.111
+  },
+  "cr": {
+   "16": [
+    "作曲／上田知華　編曲／有澤孝紀",
+    "Sakkyoku: Ueda Chika; Henkyoku: Arisawa Takanori",
+    "Music: Chika Ueda; Arrangement: Takanori Arisawa"
+   ],
+   "17": [
+    "作曲／荒木将器　編曲／有澤孝紀",
+    "Sakkyoku: Araki Masaki; Henkyoku: Arisawa Takanori",
+    "Music: Masaki Araki; Arrangement: Takanori Arisawa"
+   ],
+   "21": [
+    "作曲／荒木将器　編曲／有澤孝紀",
+    "Sakkyoku: Araki Masaki; Henkyoku: Arisawa Takanori",
+    "Music: Masaki Araki; Arrangement: Takanori Arisawa"
+   ]
   },
   "s": {
    "1": [
@@ -9443,6 +10018,18 @@ window.MMB_ALBUMS =
     "Vocals: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
    ]
   },
+  "cr": {
+   "1": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／池田大介",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "26": [
+    "作詩／武内直子　作曲／小坂明子　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ]
+  },
   "s": {
    "4": [
     [
@@ -9553,7 +10140,7 @@ window.MMB_ALBUMS =
      0.0,
      92.7,
      null,
-     0
+     1
     ],
     [
      92.7,
@@ -9928,6 +10515,1473 @@ window.MMB_ALBUMS =
    "26": {
     "1": "4-22"
    }
+  }
+ },
+ "SG": {
+  "n": [
+   "シングル",
+   "Singles"
+  ],
+  "t": {}
+ },
+ "CODC8995": {
+  "n": [
+   "ムーンライト伝説／HEART MOVING",
+   "Moonlight Legend / HEART MOVING"
+  ],
+  "p": "SG",
+  "d": 1,
+  "cat": "CODC-8995",
+  "img": "images/album-covers/single-codc-8995.jpg",
+  "t": {
+   "1": [
+    "ムーンライト伝説",
+    "Muunraito Densetsu",
+    "Moonlight Legend"
+   ],
+   "2": [
+    "HEART MOVING",
+    "HEART MOVING",
+    "HEART MOVING"
+   ],
+   "3": [
+    "ムーンライト伝説（オリジナル・カラオケ）",
+    "Muunraito Densetsu (Orijinaru Karaoke)",
+    "Moonlight Legend (Original Karaoke)"
+   ],
+   "4": [
+    "HEART MOVING（オリジナル・カラオケ）",
+    "HEART MOVING (Orijinaru Karaoke)",
+    "HEART MOVING (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／DALI",
+    "Uta: DALI",
+    "Vocals: DALI"
+   ],
+   "2": [
+    "歌／高松美砂絵（さくらさくら）",
+    "Uta: Takamatsu Misae (Sakura Sakura)",
+    "Vocals: Misae Takamatsu (Sakura Sakura)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／池田大介",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Ikeda Daisuke",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Daisuke Ikeda"
+   ],
+   "2": [
+    "作詩／津島義昭　作・編曲／さとうかずお",
+    "Sakushi: Tsushima Yoshiaki; Sakkyoku, henkyoku: Satou Kazuo",
+    "Lyrics: Yoshiaki Tsushima; Music and arrangement: Kazuo Sato"
+   ]
+  }
+ },
+ "CODC110": {
+  "n": [
+   "プリンセス・ムーン／タキシード・ナイト",
+   "Princess Moon / Tuxedo Knight"
+  ],
+  "p": "SG",
+  "d": 2,
+  "cat": "CODC-110",
+  "img": "images/album-covers/single-codc-110.jpg",
+  "t": {
+   "1": [
+    "プリンセス・ムーン",
+    "Purinsesu Muun",
+    "Princess Moon"
+   ],
+   "2": [
+    "タキシード・ナイト",
+    "Takishiido Naito",
+    "Tuxedo Knight"
+   ],
+   "3": [
+    "プリンセス・ムーン（オリジナル・カラオケ）",
+    "Purinsesu Muun (Orijinaru Karaoke)",
+    "Princess Moon (Original Karaoke)"
+   ],
+   "4": [
+    "タキシード・ナイト（オリジナル・カラオケ）",
+    "Takishiido Naito (Orijinaru Karaoke)",
+    "Tuxedo Knight (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／橋本 潮　コーラス／アップルパイ",
+    "Uta: Hashimoto Ushio; Koorasu: Appuru Pai",
+    "Vocals: Ushio Hashimoto; Chorus: Apple Pie"
+   ],
+   "2": [
+    "歌／アップルパイ",
+    "Uta: Appuru Pai",
+    "Vocals: Apple Pie"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／武内直子　作曲・編曲／さとうかずお",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Satou Kazuo",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Kazuo Sato"
+   ],
+   "2": [
+    "作詩／武内直子　作曲／山下恭文　編曲／さとうかずお",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Yamashita Yasufumi; Henkyoku: Satou Kazuo",
+    "Lyrics: Naoko Takeuchi; Music: Yasufumi Yamashita; Arrangement: Kazuo Sato"
+   ]
+  }
+ },
+ "CODC160": {
+  "n": [
+   "乙女のポリシー／好きと言って",
+   "A Maiden's Policy / Say You Love Me"
+  ],
+  "p": "SG",
+  "d": 3,
+  "cat": "CODC-160",
+  "img": "images/album-covers/single-codc-160.jpg",
+  "t": {
+   "1": [
+    "乙女のポリシー",
+    "Otome no Porishii",
+    "A Maiden's Policy"
+   ],
+   "2": [
+    "好きと言って",
+    "Suki to Itte",
+    "Say You Love Me"
+   ],
+   "3": [
+    "乙女のポリシー（オリジナル・カラオケ）",
+    "Otome no Porishii (Orijinaru Karaoke)",
+    "A Maiden's Policy (Original Karaoke)"
+   ],
+   "4": [
+    "好きと言って（オリジナル・カラオケ）",
+    "Suki to Itte (Orijinaru Karaoke)",
+    "Say You Love Me (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／石田よう子",
+    "Uta: Ishida Youko",
+    "Vocals: Yoko Ishida"
+   ],
+   "2": [
+    "歌／石田よう子",
+    "Uta: Ishida Youko",
+    "Vocals: Yoko Ishida"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／芹沢 類　作曲／永井 誠　編曲／京田誠一",
+    "Sakushi: Serizawa Rui; Sakkyoku: Nagai Makoto; Henkyoku: Kyouda Seiichi",
+    "Lyrics: Rui Serizawa; Music: Makoto Nagai; Arrangement: Seiichi Kyoda"
+   ],
+   "2": [
+    "作詩／白峰美津子　作曲／上野義雄　編曲／京田誠一",
+    "Sakushi: Shiramine Mitsuko; Sakkyoku: Ueno Yoshio; Henkyoku: Kyouda Seiichi",
+    "Lyrics: Mitsuko Shiramine; Music: Yoshio Ueno; Arrangement: Seiichi Kyoda"
+   ]
+  }
+ },
+ "CODC227": {
+  "n": [
+   "ラ・ソウルジャー（La Soldier）／セーラーWar!",
+   "La Soldier / Sailor War!"
+  ],
+  "p": "SG",
+  "d": 4,
+  "cat": "CODC-227",
+  "img": "images/album-covers/single-codc-227.jpg",
+  "t": {
+   "1": [
+    "ラ・ソウルジャー",
+    "Ra Sourujaa",
+    "La Soldier"
+   ],
+   "2": [
+    "セーラーWar!",
+    "Seeraa War!",
+    "Sailor War!"
+   ],
+   "3": [
+    "ラ・ソウルジャー（オリジナル・カラオケ）",
+    "Ra Sourujaa (Orijinaru Karaoke)",
+    "La Soldier (Original Karaoke)"
+   ],
+   "4": [
+    "セーラーWar!（オリジナル・カラオケ）",
+    "Seeraa War! (Orijinaru Karaoke)",
+    "Sailor War! (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／桜っ子クラブさくら組",
+    "Uta: Sakurakko Kurabu Sakura-gumi",
+    "Vocals: Sakurakko Club Sakura-gumi"
+   ],
+   "2": [
+    "歌／桜っ子クラブさくら組",
+    "Uta: Sakurakko Kurabu Sakura-gumi",
+    "Vocals: Sakurakko Club Sakura-gumi"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／冬杜花代子　作曲／小坂明子　編曲／林 有三",
+    "Sakushi: Fuyumori Kayoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kayoko Fuyumori; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "2": [
+    "作詩／冬杜花代子　作曲／つのごうじ　編曲／林 有三",
+    "Sakushi: Fuyumori Kayoko; Sakkyoku: Tsuno Gouji; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kayoko Fuyumori; Music: Goji Tsuno; Arrangement: Yuzo Hayashi"
+   ]
+  }
+ },
+ "FMDC505": {
+  "n": [
+   "Moon Revenge／I am セーラームーン",
+   "Moon Revenge / I am Sailor Moon"
+  ],
+  "p": "SG",
+  "d": 5,
+  "cat": "FMDC-505",
+  "img": "images/album-covers/single-fmdc-505.jpg",
+  "t": {
+   "1": [
+    "Moon Revenge",
+    "Moon Revenge",
+    "Moon Revenge"
+   ],
+   "2": [
+    "I am セーラームーン",
+    "I am Seeraa Muun",
+    "I am Sailor Moon"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／三石琴乃、久川 綾、富沢美智恵、篠原恵美、深見梨加",
+    "Uta: Mitsuishi Kotono, Hisakawa Aya, Tomizawa Michie, Shinohara Emi, Fukami Rika",
+    "Vocals: Kotono Mitsuishi, Aya Hisakawa, Michie Tomizawa, Emi Shinohara, Rica Fukami"
+   ],
+   "2": [
+    "歌／三石琴乃、久川 綾、富沢美智恵、篠原恵美、深見梨加",
+    "Uta: Mitsuishi Kotono, Hisakawa Aya, Tomizawa Michie, Shinohara Emi, Fukami Rika",
+    "Vocals: Kotono Mitsuishi, Aya Hisakawa, Michie Tomizawa, Emi Shinohara, Rica Fukami"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／冬杜花代子　作曲／小坂明子　編曲／林 有三",
+    "Sakushi: Fuyumori Kayoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kayoko Fuyumori; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "2": [
+    "作詩／武内直子　作曲／永井 誠　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Nagai Makoto; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Makoto Nagai; Arrangement: Yuzo Hayashi"
+   ]
+  }
+ },
+ "CODC395": {
+  "n": [
+   "タキシード・ミラージュ／愛の戦士",
+   "Tuxedo Mirage / Guardian of Love"
+  ],
+  "p": "SG",
+  "d": 6,
+  "cat": "CODC-395",
+  "img": "images/album-covers/single-codc-395.jpg",
+  "t": {
+   "1": [
+    "タキシード・ミラージュ",
+    "Takishiido Miraaju",
+    "Tuxedo Mirage"
+   ],
+   "2": [
+    "愛の戦士",
+    "Ai no Senshi",
+    "Guardian of Love"
+   ],
+   "3": [
+    "タキシード・ミラージュ（オリジナル・カラオケ）",
+    "Takishiido Miraaju (Orijinaru Karaoke)",
+    "Tuxedo Mirage (Original Karaoke)"
+   ],
+   "4": [
+    "愛の戦士（オリジナル・カラオケ）",
+    "Ai no Senshi (Orijinaru Karaoke)",
+    "Guardian of Love (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／三石琴乃、富沢美智恵、久川 綾、篠原恵美、深見梨加",
+    "Uta: Mitsuishi Kotono, Tomizawa Michie, Hisakawa Aya, Shinohara Emi, Fukami Rika",
+    "Vocals: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
+   ],
+   "2": [
+    "歌／石田よう子",
+    "Uta: Ishida Youko",
+    "Vocals: Yoko Ishida"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／武内直子　作曲／小坂明子　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Kosaka Akiko; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Akiko Kosaka; Arrangement: Yuzo Hayashi"
+   ],
+   "2": [
+    "作詩／芹沢 類　作・編曲／樫原伸彦",
+    "Sakushi: Serizawa Rui; Sakkyoku, henkyoku: Kashiwara Nobuhiko",
+    "Lyrics: Rui Serizawa; Music and arrangement: Nobuhiko Kashiwara"
+   ]
+  }
+ },
+ "FMDC515": {
+  "n": [
+   "Moonlight Destiny／セーラーチームのテーマ",
+   "Moonlight Destiny / Sailor Team's Theme"
+  ],
+  "p": "SG",
+  "d": 7,
+  "cat": "FMDC-515",
+  "img": "images/album-covers/single-fmdc-515.jpg",
+  "t": {
+   "1": [
+    "Moonlight Destiny",
+    "Moonlight Destiny",
+    "Moonlight Destiny"
+   ],
+   "2": [
+    "セーラーチームのテーマ",
+    "Seeraa Chiimu no Teema",
+    "Sailor Team's Theme"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／朝川ひろこ",
+    "Uta: Asakawa Hiroko",
+    "Vocals: Hiroko Asakawa"
+   ],
+   "2": [
+    "歌／朝川ひろこ",
+    "Uta: Asakawa Hiroko",
+    "Vocals: Hiroko Asakawa"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／佐藤ありす　作曲／池 毅　編曲／戸塚 修",
+    "Sakushi: Satou Arisu; Sakkyoku: Ike Takeshi; Henkyoku: Totsuka Osamu",
+    "Lyrics: Arisu Sato; Music: Takeshi Ike; Arrangement: Osamu Totsuka"
+   ],
+   "2": [
+    "作詩／武内直子　作曲／小坂明子　編曲／戸塚 修",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Kosaka Akiko; Henkyoku: Totsuka Osamu",
+    "Lyrics: Naoko Takeuchi; Music: Akiko Kosaka; Arrangement: Osamu Totsuka"
+   ]
+  }
+ },
+ "CODA620": {
+  "n": [
+   "私たちになりたくて",
+   "Wanting to Be Like Us"
+  ],
+  "p": "SG",
+  "d": 8,
+  "cat": "CODA-620",
+  "img": "images/album-covers/single-coda-620.jpg",
+  "t": {
+   "1": [
+    "私たちになりたくて",
+    "Watashi-tachi ni Naritakute",
+    "Wanting to Be Like Us"
+   ],
+   "2": [
+    "オリジナル・カラオケ",
+    "Orijinaru Karaoke",
+    "Original Karaoke"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／藤谷美和子",
+    "Uta: Fujitani Miwako",
+    "Vocals: Miwako Fujitani"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／秋元康　作曲／井上望　編曲／岩崎文紀",
+    "Sakushi: Akimoto Yasushi; Sakkyoku: Inoue Nozomi; Henkyoku: Iwasaki Yasunori",
+    "Lyrics: Yasushi Akimoto; Music: Nozomi Inoue; Arrangement: Yasunori Iwasaki"
+   ]
+  }
+ },
+ "CODC698": {
+  "n": [
+   "\"らしく\"いきましょ／ムーンライト伝説",
+   "I'll Go As Myself / Moonlight Legend"
+  ],
+  "p": "SG",
+  "d": 9,
+  "cat": "CODC-698",
+  "img": "images/album-covers/single-codc-698.jpg",
+  "t": {
+   "1": [
+    "\"らしく\"いきましょ",
+    "\"Rashiku\" Ikimasho",
+    "I'll Go As Myself"
+   ],
+   "2": [
+    "ムーンライト伝説",
+    "Muunraito Densetsu",
+    "Moonlight Legend"
+   ],
+   "3": [
+    "\"らしく\"いきましょ（オリジナル・カラオケ）",
+    "\"Rashiku\" Ikimasho (Orijinaru Karaoke)",
+    "I'll Go As Myself (Original Karaoke)"
+   ],
+   "4": [
+    "ムーンライト伝説（オリジナル・カラオケ）",
+    "Muunraito Densetsu (Orijinaru Karaoke)",
+    "Moonlight Legend (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／Meu",
+    "Uta: Meu",
+    "Vocals: Meu"
+   ],
+   "2": [
+    "歌／ムーンリップス",
+    "Uta: Muun Rippusu",
+    "Vocals: Moon Lips"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／武内直子　作曲／水野雅夫　編曲／林 有三",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Mizuno Masao; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Naoko Takeuchi; Music: Masao Mizuno; Arrangement: Yuzo Hayashi"
+   ],
+   "2": [
+    "作詩／小田佳奈子　作曲／小諸鉄矢　編曲／林 有三",
+    "Sakushi: Oda Kanako; Sakkyoku: Komoro Tetsuya; Henkyoku: Hayashi Yuuzou",
+    "Lyrics: Kanako Oda; Music: Tetsuya Komoro; Arrangement: Yuzo Hayashi"
+   ]
+  }
+ },
+ "CODC767": {
+  "n": [
+   "Morning Moonで会いましょう／三時の妖精",
+   "Let's Meet at Morning Moon / The Three O'Clock Fairy"
+  ],
+  "p": "SG",
+  "d": 10,
+  "cat": "CODC-767",
+  "img": "images/album-covers/single-codc-767.jpg",
+  "t": {
+   "1": [
+    "Morning Moonで会いましょう",
+    "Morning Moon de Aimashou",
+    "Let's Meet at Morning Moon"
+   ],
+   "2": [
+    "三時の妖精",
+    "Sanji no Yousei",
+    "The Three O'Clock Fairy"
+   ],
+   "3": [
+    "Morning Moonで会いましょう（オリジナル・カラオケ）",
+    "Morning Moon de Aimashou (Orijinaru Karaoke)",
+    "Let's Meet at Morning Moon (Original Karaoke)"
+   ],
+   "4": [
+    "三時の妖精（オリジナル・カラオケ）",
+    "Sanji no Yousei (Orijinaru Karaoke)",
+    "The Three O'Clock Fairy (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／プリティ キャスト",
+    "Uta: Puriti Kyasuto",
+    "Vocals: Pretty Cast"
+   ],
+   "2": [
+    "歌／プリティ キャスト、森の木児童合唱団",
+    "Uta: Puriti Kyasuto, Mori no Ki Jidou Gasshoudan",
+    "Vocals: Pretty Cast, Mori no Ki Children's Choir"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／佐藤ありす　作曲／鈴木キサブロー　編曲／戸塚 修",
+    "Sakushi: Satou Arisu; Sakkyoku: Suzuki Kisaburoo; Henkyoku: Totsuka Osamu",
+    "Lyrics: Arisu Sato; Music: Kisaburo Suzuki; Arrangement: Osamu Totsuka"
+   ],
+   "2": [
+    "作詩／佐藤ありす　作曲・編曲／有澤孝紀",
+    "Sakushi: Satou Arisu; Sakkyoku, henkyoku: Arisawa Takanori",
+    "Lyrics: Arisu Sato; Music and arrangement: Takanori Arisawa"
+   ]
+  }
+ },
+ "CODA913": {
+  "n": [
+   "風も空もきっと…",
+   "The Wind and the Sky, Surely..."
+  ],
+  "p": "SG",
+  "d": 11,
+  "cat": "CODA-913",
+  "img": "images/album-covers/single-coda-913.jpg",
+  "t": {
+   "1": [
+    "風も空もきっと…",
+    "Kaze mo Sora mo Kitto...",
+    "The Wind and the Sky, Surely..."
+   ],
+   "2": [
+    "風も空もきっと…（オリジナル・カラオケ）",
+    "Kaze mo Sora mo Kitto... (Orijinaru Karaoke)",
+    "The Wind and the Sky, Surely... (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／観月ありさ",
+    "Uta: Mizuki Arisa",
+    "Vocals: Arisa Mizuki"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩・作曲／上田知華　編曲／大槻啓之",
+    "Sakushi, sakkyoku: Ueda Chika; Henkyoku: Ootsuki Hiroyuki",
+    "Lyrics and music: Chika Ueda; Arrangement: Hiroyuki Otsuki"
+   ]
+  }
+ },
+ "CODC914": {
+  "n": [
+   "セーラースターソング／もっとすてきな朝がくるよ",
+   "Sailor Star Song / A More Beautiful Morning Will Come"
+  ],
+  "p": "SG",
+  "d": 12,
+  "cat": "CODC-914",
+  "img": "images/album-covers/single-codc-914.jpg",
+  "t": {
+   "1": [
+    "セーラースターソング",
+    "Seeraa Sutaa Songu",
+    "Sailor Star Song"
+   ],
+   "2": [
+    "もっとすてきな朝がくるよ",
+    "Motto Suteki na Asa ga Kuru yo",
+    "A More Beautiful Morning Will Come"
+   ],
+   "3": [
+    "セーラースターソング（オリジナル・カラオケ）",
+    "Seeraa Sutaa Songu (Orijinaru Karaoke)",
+    "Sailor Star Song (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／花沢加絵",
+    "Uta: Hanazawa Kae",
+    "Vocals: Kae Hanazawa"
+   ],
+   "2": [
+    "歌／花沢加絵",
+    "Uta: Hanazawa Kae",
+    "Vocals: Kae Hanazawa"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／武内直子　作曲／荒木将器　編曲／HΛL",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Araki Masaki; Henkyoku: HΛL",
+    "Lyrics: Naoko Takeuchi; Music: Masaki Araki; Arrangement: HΛL"
+   ],
+   "2": [
+    "作詩／中田有博　作曲／清岡千穂　編曲／HΛL",
+    "Sakushi: Nakata Arihiro; Sakkyoku: Kiyooka Chiho; Henkyoku: HΛL",
+    "Lyrics: Arihiro Nakata; Music: Chiho Kiyooka; Arrangement: HΛL"
+   ]
+  }
+ },
+ "CODC984": {
+  "n": [
+   "流れ星へ／とどかぬ想い -my friend's love-",
+   "To the Shooting Star / Unreachable Feelings -my friend's love-"
+  ],
+  "p": "SG",
+  "d": 13,
+  "cat": "CODC-984",
+  "img": "images/album-covers/single-codc-984.jpg",
+  "t": {
+   "1": [
+    "流れ星へ",
+    "Nagareboshi e",
+    "To the Shooting Star"
+   ],
+   "2": [
+    "とどかぬ想い -my friend's love-",
+    "Todokanu Omoi -my friend's love-",
+    "Unreachable Feelings -my friend's love-"
+   ],
+   "3": [
+    "流れ星へ（オリジナル・カラオケ）",
+    "Nagareboshi e (Orijinaru Karaoke)",
+    "To the Shooting Star (Original Karaoke)"
+   ],
+   "4": [
+    "とどかぬ想い -my friend's love-（オリジナル・カラオケ）",
+    "Todokanu Omoi -my friend's love- (Orijinaru Karaoke)",
+    "Unreachable Feelings -my friend's love- (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "歌／新山志保、津野田なるみ、坂本千夏",
+    "Uta: Niiyama Shiho, Tsunoda Narumi, Sakamoto Chika",
+    "Vocals: Shiho Niiyama, Narumi Tsunoda, Chika Sakamoto"
+   ],
+   "2": [
+    "歌／新山志保、津野田なるみ、坂本千夏",
+    "Uta: Niiyama Shiho, Tsunoda Narumi, Sakamoto Chika",
+    "Vocals: Shiho Niiyama, Narumi Tsunoda, Chika Sakamoto"
+   ]
+  },
+  "cr": {
+   "1": [
+    "作詩／武内直子　作曲／鈴木キサブロー　編曲／大谷和夫",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Suzuki Kisaburoo; Henkyoku: Ootani Kazuo",
+    "Lyrics: Naoko Takeuchi; Music: Kisaburo Suzuki; Arrangement: Kazuo Otani"
+   ],
+   "2": [
+    "作詩／武内直子　作曲・編曲／有澤孝紀",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Arisawa Takanori",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Takanori Arisawa"
+   ]
+  }
+ },
+ "CODC1049": {
+  "n": [
+   "銀河一身分違いな片想い",
+   "The Most Mismatched Unrequited Love in the Galaxy"
+  ],
+  "p": "SG",
+  "d": 14,
+  "cat": "CODC-1049",
+  "img": "images/album-covers/single-codc-1049.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "銀河一身分違いな片想い",
+    "Ginga Ichi Mibun Chigai na Kataomoi",
+    "The Most Mismatched Unrequited Love in the Galaxy"
+   ],
+   "4": [
+    "銀河一身分違いな片想い（オリジナル・カラオケ）",
+    "Ginga Ichi Mibun Chigai na Kataomoi (Orijinaru Karaoke)",
+    "The Most Mismatched Unrequited Love in the Galaxy (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／星野 光（新山志保）",
+    "Koe no shutsuen: Kou Seiya (Niiyama Shiho)",
+    "Voices: Seiya Kou (Shiho Niiyama)"
+   ],
+   "2": [
+    "ナレーション／星野 光（新山志保）",
+    "Nareeshon: Kou Seiya (Niiyama Shiho)",
+    "Narration: Seiya Kou (Shiho Niiyama)"
+   ],
+   "3": [
+    "歌／新山志保",
+    "Uta: Niiyama Shiho",
+    "Vocals: Shiho Niiyama"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本・構成／田神 悠　使用BGM「銀河一身分違いな片想い」～インストヴァージョン～（作・編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Ginga Ichi Mibun Chigai na Kataomoi\" ~Insuto Vaajon~ (Sakkyoku, henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"The Most Mismatched Unrequited Love in the Galaxy\" ~Instrumental Version~ (Music and arrangement: Koichiro Kameyama)"
+   ],
+   "2": [
+    "脚本・構成／田神 悠　使用BGM「銀河一身分違いな片想い」～オルゴールヴァージョン～（作・編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Ginga Ichi Mibun Chigai na Kataomoi\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"The Most Mismatched Unrequited Love in the Galaxy\" ~Music Box Version~ (Music and arrangement: Koichiro Kameyama)"
+   ],
+   "3": [
+    "作詩／武内直子　作・編曲／亀山耕一郎",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Koichiro Kameyama"
+   ]
+  }
+ },
+ "CODC1050": {
+  "n": [
+   "力を合わせて",
+   "Joining Forces"
+  ],
+  "p": "SG",
+  "d": 15,
+  "cat": "CODC-1050",
+  "img": "images/album-covers/single-codc-1050.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "力を合わせて",
+    "Chikara wo Awasete",
+    "Joining Forces"
+   ],
+   "4": [
+    "力を合わせて（オリジナル・カラオケ）",
+    "Chikara wo Awasete (Orijinaru Karaoke)",
+    "Joining Forces (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／大気 光（津野田なるみ）",
+    "Koe no shutsuen: Kou Taiki (Tsunoda Narumi)",
+    "Voices: Taiki Kou (Narumi Tsunoda)"
+   ],
+   "2": [
+    "ナレーション／大気 光（津野田なるみ）",
+    "Nareeshon: Kou Taiki (Tsunoda Narumi)",
+    "Narration: Taiki Kou (Narumi Tsunoda)"
+   ],
+   "3": [
+    "歌／津野田なるみ",
+    "Uta: Tsunoda Narumi",
+    "Vocals: Narumi Tsunoda"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本・構成／田神 悠　使用BGM「力を合わせて」～インストヴァージョン～（作・編曲／一ノ瀬 響）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Chikara wo Awasete\" ~Insuto Vaajon~ (Sakkyoku, henkyoku: Ichinose Kyou)",
+    "Script and structure: Yu Tagami; BGM: \"Joining Forces\" ~Instrumental Version~ (Music and arrangement: Kyo Ichinose)"
+   ],
+   "2": [
+    "脚本・構成／田神 悠　使用BGM「力を合わせて」～オルゴールヴァージョン～（作・編曲／一ノ瀬 響）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Chikara wo Awasete\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Ichinose Kyou)",
+    "Script and structure: Yu Tagami; BGM: \"Joining Forces\" ~Music Box Version~ (Music and arrangement: Kyo Ichinose)"
+   ],
+   "3": [
+    "作詩／武内直子　作・編曲／一ノ瀬 響",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Ichinose Kyou",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Kyo Ichinose"
+   ]
+  }
+ },
+ "CODC1051": {
+  "n": [
+   "真夜中ひとり",
+   "Alone at Midnight"
+  ],
+  "p": "SG",
+  "d": 16,
+  "cat": "CODC-1051",
+  "img": "images/album-covers/single-codc-1051.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "真夜中ひとり",
+    "Mayonaka Hitori",
+    "Alone at Midnight"
+   ],
+   "4": [
+    "真夜中ひとり（オリジナル・カラオケ）",
+    "Mayonaka Hitori (Orijinaru Karaoke)",
+    "Alone at Midnight (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／夜天 光（坂本千夏）",
+    "Koe no shutsuen: Kou Yaten (Sakamoto Chika)",
+    "Voices: Yaten Kou (Chika Sakamoto)"
+   ],
+   "2": [
+    "ナレーション／夜天 光（坂本千夏）",
+    "Nareeshon: Kou Yaten (Sakamoto Chika)",
+    "Narration: Yaten Kou (Chika Sakamoto)"
+   ],
+   "3": [
+    "歌／坂本千夏",
+    "Uta: Sakamoto Chika",
+    "Vocals: Chika Sakamoto"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本・構成／田神 悠　使用BGM「真夜中ひとり」～インストヴァージョン～（作・編曲／出口雅生）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Mayonaka Hitori\" ~Insuto Vaajon~ (Sakkyoku, henkyoku: Deguchi Masao)",
+    "Script and structure: Yu Tagami; BGM: \"Alone at Midnight\" ~Instrumental Version~ (Music and arrangement: Masao Deguchi)"
+   ],
+   "2": [
+    "脚本・構成／田神 悠　使用BGM「真夜中ひとり」～オルゴールヴァージョン～（作・編曲／出口雅生）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Mayonaka Hitori\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Deguchi Masao)",
+    "Script and structure: Yu Tagami; BGM: \"Alone at Midnight\" ~Music Box Version~ (Music and arrangement: Masao Deguchi)"
+   ],
+   "3": [
+    "作詩／武内直子　作・編曲／出口雅生",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Deguchi Masao",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Masao Deguchi"
+   ]
+  }
+ },
+ "CODC1052": {
+  "n": [
+   "ゴールデンクイーン・ギャラクシア",
+   "Golden Queen Galaxia"
+  ],
+  "p": "SG",
+  "d": 17,
+  "cat": "CODC-1052",
+  "img": "images/album-covers/single-codc-1052.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "ゴールデンクイーン・ギャラクシア",
+    "Gooruden Kuiin Gyarakushia",
+    "Golden Queen Galaxia"
+   ],
+   "4": [
+    "ゴールデンクイーン・ギャラクシア（オリジナル・カラオケ）",
+    "Gooruden Kuiin Gyarakushia (Orijinaru Karaoke)",
+    "Golden Queen Galaxia (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／ギャラクシア（堀江美都子）",
+    "Koe no shutsuen: Gyarakushia (Horie Mitsuko)",
+    "Voices: Galaxia (Mitsuko Horie)"
+   ],
+   "2": [
+    "ナレーション／ギャラクシア（堀江美都子）",
+    "Nareeshon: Gyarakushia (Horie Mitsuko)",
+    "Narration: Galaxia (Mitsuko Horie)"
+   ],
+   "3": [
+    "歌／堀江美都子",
+    "Uta: Horie Mitsuko",
+    "Vocals: Mitsuko Horie"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本・構成／田神 悠　使用BGM「ゴールデンクイーン・ギャラクシア」～インストヴァージョン～（作・編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Gooruden Kuiin Gyarakushia\" ~Insuto Vaajon~ (Sakkyoku, henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"Golden Queen Galaxia\" ~Instrumental Version~ (Music and arrangement: Koichiro Kameyama)"
+   ],
+   "2": [
+    "脚本・構成／田神 悠　使用BGM「ゴールデンクイーン・ギャラクシア」～オルゴールヴァージョン～（作・編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Gooruden Kuiin Gyarakushia\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"Golden Queen Galaxia\" ~Music Box Version~ (Music and arrangement: Koichiro Kameyama)"
+   ],
+   "3": [
+    "作詩／武内直子　作・編曲／亀山耕一郎",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Koichiro Kameyama"
+   ]
+  }
+ },
+ "CODC1059": {
+  "n": [
+   "セーラームーン・クリスマス",
+   "Sailor Moon Christmas"
+  ],
+  "p": "SG",
+  "d": 18,
+  "cat": "CODC-1059",
+  "img": "images/album-covers/single-codc-1059.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "セーラームーン・クリスマス",
+    "Seeraa Muun Kurisumasu",
+    "Sailor Moon Christmas"
+   ],
+   "4": [
+    "セーラームーン・クリスマス（オリジナル・カラオケ）",
+    "Seeraa Muun Kurisumasu (Orijinaru Karaoke)",
+    "Sailor Moon Christmas (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／三石琴乃、富沢美智恵、久川 綾、篠原恵美、深見梨加",
+    "Koe no shutsuen: Mitsuishi Kotono, Tomizawa Michie, Hisakawa Aya, Shinohara Emi, Fukami Rika",
+    "Voices: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
+   ],
+   "2": [
+    "ナレーション／三石琴乃、富沢美智恵、久川 綾、篠原恵美、深見梨加",
+    "Nareeshon: Mitsuishi Kotono, Tomizawa Michie, Hisakawa Aya, Shinohara Emi, Fukami Rika",
+    "Narration: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
+   ],
+   "3": [
+    "歌／三石琴乃、富沢美智恵、久川 綾、篠原恵美、深見梨加",
+    "Uta: Mitsuishi Kotono, Tomizawa Michie, Hisakawa Aya, Shinohara Emi, Fukami Rika",
+    "Vocals: Kotono Mitsuishi, Michie Tomizawa, Aya Hisakawa, Emi Shinohara, Rica Fukami"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本・構成／田神 悠　使用BGM「セーラームーン・クリスマス」～インストヴァージョン～（作曲／有澤孝紀　編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Seeraa Muun Kurisumasu\" ~Insuto Vaajon~ (Sakkyoku: Arisawa Takanori; Henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"Sailor Moon Christmas\" ~Instrumental Version~ (Music: Takanori Arisawa; Arrangement: Koichiro Kameyama)"
+   ],
+   "2": [
+    "脚本・構成／田神 悠　使用BGM「セーラームーン・クリスマス」～オルゴールヴァージョン～（作曲／有澤孝紀　編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Seeraa Muun Kurisumasu\" ~Orugooru Vaajon~ (Sakkyoku: Arisawa Takanori; Henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"Sailor Moon Christmas\" ~Music Box Version~ (Music: Takanori Arisawa; Arrangement: Koichiro Kameyama)"
+   ],
+   "3": [
+    "作詩／武内直子　作曲／有澤孝紀　編曲／亀山耕一郎",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Arisawa Takanori; Henkyoku: Kameyama Kouichirou",
+    "Lyrics: Naoko Takeuchi; Music: Takanori Arisawa; Arrangement: Koichiro Kameyama"
+   ],
+   "4": [
+    "作詩／武内直子　作曲／有澤孝紀　編曲／亀山耕一郎",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Arisawa Takanori; Henkyoku: Kameyama Kouichirou",
+    "Lyrics: Naoko Takeuchi; Music: Takanori Arisawa; Arrangement: Koichiro Kameyama"
+   ]
+  }
+ },
+ "CODC1073": {
+  "n": [
+   "戦士の想い",
+   "A Guardian's Feelings"
+  ],
+  "p": "SG",
+  "d": 19,
+  "cat": "CODC-1073",
+  "img": "images/album-covers/single-codc-1073.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "戦士の想い",
+    "Senshi no Omoi",
+    "A Guardian's Feelings"
+   ],
+   "4": [
+    "戦士の想い（オリジナル・カラオケ）",
+    "Senshi no Omoi (Orijinaru Karaoke)",
+    "A Guardian's Feelings (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／海王みちる（勝生真沙子）",
+    "Koe no shutsuen: Kaiou Michiru (Katsuki Masako)",
+    "Voices: Michiru Kaioh (Masako Katsuki)"
+   ],
+   "2": [
+    "ナレーション／海王みちる（勝生真沙子）",
+    "Nareeshon: Kaiou Michiru (Katsuki Masako)",
+    "Narration: Michiru Kaioh (Masako Katsuki)"
+   ],
+   "3": [
+    "歌／勝生真沙子",
+    "Uta: Katsuki Masako",
+    "Vocals: Masako Katsuki"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本・構成／田神 悠　使用BGM「戦士の想い」～インストヴァージョン～（作曲／池 毅　編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Senshi no Omoi\" ~Insuto Vaajon~ (Sakkyoku: Ike Takeshi; Henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"A Guardian's Feelings\" ~Instrumental Version~ (Music: Takeshi Ike; Arrangement: Koichiro Kameyama)"
+   ],
+   "2": [
+    "脚本・構成／田神 悠　使用BGM「戦士の想い」～オルゴールヴァージョン～（作曲／池 毅　編曲／亀山耕一郎）",
+    "Kyakuhon, kousei: Tagami Yuu; Shiyou BGM \"Senshi no Omoi\" ~Orugooru Vaajon~ (Sakkyoku: Ike Takeshi; Henkyoku: Kameyama Kouichirou)",
+    "Script and structure: Yu Tagami; BGM: \"A Guardian's Feelings\" ~Music Box Version~ (Music: Takeshi Ike; Arrangement: Koichiro Kameyama)"
+   ],
+   "3": [
+    "作詩／武内直子　作曲／池 毅　編曲／亀山耕一郎",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Ike Takeshi; Henkyoku: Kameyama Kouichirou",
+    "Lyrics: Naoko Takeuchi; Music: Takeshi Ike; Arrangement: Koichiro Kameyama"
+   ]
+  }
+ },
+ "CODC1082": {
+  "n": [
+   "愛をしんじてる",
+   "I Believe in Love"
+  ],
+  "p": "SG",
+  "d": 20,
+  "cat": "CODC-1082",
+  "img": "images/album-covers/single-codc-1082.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "愛をしんじてる",
+    "Ai wo Shinjiteru",
+    "I Believe in Love"
+   ],
+   "4": [
+    "愛をしんじてる（オリジナル・カラオケ）",
+    "Ai wo Shinjiteru (Orijinaru Karaoke)",
+    "I Believe in Love (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／エターナルセーラームーン：月野うさぎ（三石琴乃）",
+    "Koe no shutsuen: Etaanaru Seeraa Muun Tsukino Usagi (Mitsuishi Kotono)",
+    "Voices: Eternal Sailor Moon, Usagi Tsukino (Kotono Mitsuishi)"
+   ],
+   "2": [
+    "ナレーション／エターナルセーラームーン：月野うさぎ（三石琴乃）",
+    "Nareeshon: Etaanaru Seeraa Muun Tsukino Usagi (Mitsuishi Kotono)",
+    "Narration: Eternal Sailor Moon, Usagi Tsukino (Kotono Mitsuishi)"
+   ],
+   "3": [
+    "歌／エターナルセーラームーン：月野うさぎ（三石琴乃）",
+    "Uta: Etaanaru Seeraa Muun Tsukino Usagi (Mitsuishi Kotono)",
+    "Vocals: Eternal Sailor Moon, Usagi Tsukino (Kotono Mitsuishi)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本／武内直子　構成／三ツ浦 孝　使用BGM「愛をしんじてる」～インストヴァージョン～（作曲／有澤孝紀　編曲／Allie Watz、梶 亮）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Mitsuura Takashi; Shiyou BGM \"Ai wo Shinjiteru\" ~Insuto Vaajon~ (Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Kaji Ryou)",
+    "Script: Naoko Takeuchi; Structure: Takashi Mitsuura; BGM: \"I Believe in Love\" ~Instrumental Version~ (Music: Takanori Arisawa; Arrangement: Allie Watz, Ryo Kaji)"
+   ],
+   "2": [
+    "脚本・構成／三ツ浦 孝　使用BGM「愛をしんじてる」～オルゴールヴァージョン～（作・編曲／有澤孝紀）",
+    "Kyakuhon, kousei: Mitsuura Takashi; Shiyou BGM \"Ai wo Shinjiteru\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Arisawa Takanori)",
+    "Script and structure: Takashi Mitsuura; BGM: \"I Believe in Love\" ~Music Box Version~ (Music and arrangement: Takanori Arisawa)"
+   ],
+   "3": [
+    "作詩／武内直子　作曲／有澤孝紀　編曲／Allie Watz、梶 亮",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Kaji Ryou",
+    "Lyrics: Naoko Takeuchi; Music: Takanori Arisawa; Arrangement: Allie Watz, Ryo Kaji"
+   ]
+  }
+ },
+ "CODC1083": {
+  "n": [
+   "あしたもまた自転車",
+   "Bicycle Again Tomorrow"
+  ],
+  "p": "SG",
+  "d": 21,
+  "cat": "CODC-1083",
+  "img": "images/album-covers/single-codc-1083.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "あしたもまた自転車",
+    "Ashita mo Mata Jitensha",
+    "Bicycle Again Tomorrow"
+   ],
+   "4": [
+    "あしたもまた自転車（オリジナル・カラオケ）",
+    "Ashita mo Mata Jitensha (Orijinaru Karaoke)",
+    "Bicycle Again Tomorrow (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／セーラーマーキュリー：水野亜美（久川 綾）",
+    "Koe no shutsuen: Seeraa Maakyurii Mizuno Ami (Hisakawa Aya)",
+    "Voices: Sailor Mercury, Ami Mizuno (Aya Hisakawa)"
+   ],
+   "2": [
+    "ナレーション／セーラーマーキュリー：水野亜美（久川 綾）",
+    "Nareeshon: Seeraa Maakyurii Mizuno Ami (Hisakawa Aya)",
+    "Narration: Sailor Mercury, Ami Mizuno (Aya Hisakawa)"
+   ],
+   "3": [
+    "歌／セーラーマーキュリー：水野亜美（久川 綾）",
+    "Uta: Seeraa Maakyurii Mizuno Ami (Hisakawa Aya)",
+    "Vocals: Sailor Mercury, Ami Mizuno (Aya Hisakawa)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本／武内直子　構成／大門 豊　使用BGM「あしたもまた自転車」～インストヴァージョン～（作曲／有澤孝紀　編曲／Allie Watz、猪股義周）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Daimon Yutaka; Shiyou BGM \"Ashita mo Mata Jitensha\" ~Insuto Vaajon~ (Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Inomata Yoshichika)",
+    "Script: Naoko Takeuchi; Structure: Yutaka Daimon; BGM: \"Bicycle Again Tomorrow\" ~Instrumental Version~ (Music: Takanori Arisawa; Arrangement: Allie Watz, Yoshichika Inomata)"
+   ],
+   "2": [
+    "脚本／武内直子　構成／田神 悠　使用BGM「あしたもまた自転車」～オルゴールヴァージョン～（作・編曲／有澤孝紀）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Tagami Yuu; Shiyou BGM \"Ashita mo Mata Jitensha\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Arisawa Takanori)",
+    "Script: Naoko Takeuchi; Structure: Yu Tagami; BGM: \"Bicycle Again Tomorrow\" ~Music Box Version~ (Music and arrangement: Takanori Arisawa)"
+   ],
+   "3": [
+    "作詩／武内直子　作曲／有澤孝紀　編曲／Allie Watz、猪股義周",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Inomata Yoshichika",
+    "Lyrics: Naoko Takeuchi; Music: Takanori Arisawa; Arrangement: Allie Watz, Yoshichika Inomata"
+   ]
+  }
+ },
+ "CODC1084": {
+  "n": [
+   "炎の狙撃者（FLAME SNIPER）",
+   "Flame Sniper"
+  ],
+  "p": "SG",
+  "d": 22,
+  "cat": "CODC-1084",
+  "img": "images/album-covers/single-codc-1084.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "炎の狙撃者（FLAME SNIPER）",
+    "Honoo no Sogekisha (FLAME SNIPER)",
+    "Flame Sniper"
+   ],
+   "4": [
+    "炎の狙撃者（FLAME SNIPER）（オリジナル・カラオケ）",
+    "Honoo no Sogekisha (FLAME SNIPER) (Orijinaru Karaoke)",
+    "Flame Sniper (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／セーラーマーズ：火野レイ（富沢美智恵）",
+    "Koe no shutsuen: Seeraa Maazu Hino Rei (Tomizawa Michie)",
+    "Voices: Sailor Mars, Rei Hino (Michie Tomizawa)"
+   ],
+   "2": [
+    "ナレーション／セーラーマーズ：火野レイ（富沢美智恵）",
+    "Nareeshon: Seeraa Maazu Hino Rei (Tomizawa Michie)",
+    "Narration: Sailor Mars, Rei Hino (Michie Tomizawa)"
+   ],
+   "3": [
+    "歌／セーラーマーズ：火野レイ（富沢美智恵）",
+    "Uta: Seeraa Maazu Hino Rei (Tomizawa Michie)",
+    "Vocals: Sailor Mars, Rei Hino (Michie Tomizawa)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本／武内直子　構成／田神 悠　使用BGM「炎の狙撃者（FLAME SNIPER）」～インストヴァージョン～（作曲／有澤孝紀　編曲／Allie Watz、鈴木浩之）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Tagami Yuu; Shiyou BGM \"Honoo no Sogekisha (FLAME SNIPER)\" ~Insuto Vaajon~ (Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Suzuki Hiroyuki)",
+    "Script: Naoko Takeuchi; Structure: Yu Tagami; BGM: \"Flame Sniper\" ~Instrumental Version~ (Music: Takanori Arisawa; Arrangement: Allie Watz, Hiroyuki Suzuki)"
+   ],
+   "2": [
+    "脚本／武内直子　構成／田神 悠　使用BGM「炎の狙撃者（FLAME SNIPER）」～オルゴールヴァージョン～（作・編曲／有澤孝紀）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Tagami Yuu; Shiyou BGM \"Honoo no Sogekisha (FLAME SNIPER)\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Arisawa Takanori)",
+    "Script: Naoko Takeuchi; Structure: Yu Tagami; BGM: \"Flame Sniper\" ~Music Box Version~ (Music and arrangement: Takanori Arisawa)"
+   ],
+   "3": [
+    "作詩／武内直子　作曲／有澤孝紀　編曲／Allie Watz、鈴木浩之",
+    "Sakushi: Takeuchi Naoko; Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Suzuki Hiroyuki",
+    "Lyrics: Naoko Takeuchi; Music: Takanori Arisawa; Arrangement: Allie Watz, Hiroyuki Suzuki"
+   ]
+  }
+ },
+ "CODC1085": {
+  "n": [
+   "We believe you",
+   "We believe you"
+  ],
+  "p": "SG",
+  "d": 23,
+  "cat": "CODC-1085",
+  "img": "images/album-covers/single-codc-1085.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "We believe you",
+    "We believe you",
+    "We believe you"
+   ],
+   "4": [
+    "We believe you（オリジナル・カラオケ）",
+    "We believe you (Orijinaru Karaoke)",
+    "We believe you (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／セーラージュピター：木野まこと（篠原恵美）",
+    "Koe no shutsuen: Seeraa Jupitaa Kino Makoto (Shinohara Emi)",
+    "Voices: Sailor Jupiter, Makoto Kino (Emi Shinohara)"
+   ],
+   "2": [
+    "ナレーション／セーラージュピター：木野まこと（篠原恵美）",
+    "Nareeshon: Seeraa Jupitaa Kino Makoto (Shinohara Emi)",
+    "Narration: Sailor Jupiter, Makoto Kino (Emi Shinohara)"
+   ],
+   "3": [
+    "歌／セーラージュピター：木野まこと（篠原恵美）",
+    "Uta: Seeraa Jupitaa Kino Makoto (Shinohara Emi)",
+    "Vocals: Sailor Jupiter, Makoto Kino (Emi Shinohara)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本／武内直子　構成／三ツ浦 孝　使用BGM「We believe you」～インストヴァージョン～（作・編曲／金住重里）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Mitsuura Takashi; Shiyou BGM \"We believe you\" ~Insuto Vaajon~ (Sakkyoku, henkyoku: Kanezumi Shigesato)",
+    "Script: Naoko Takeuchi; Structure: Takashi Mitsuura; BGM: \"We believe you\" ~Instrumental Version~ (Music and arrangement: Shigesato Kanezumi)"
+   ],
+   "2": [
+    "脚本／武内直子　構成／三ツ浦 孝　使用BGM「We believe you」～オルゴールヴァージョン～（作・編曲／金住重里）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Mitsuura Takashi; Shiyou BGM \"We believe you\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Kanezumi Shigesato)",
+    "Script: Naoko Takeuchi; Structure: Takashi Mitsuura; BGM: \"We believe you\" ~Music Box Version~ (Music and arrangement: Shigesato Kanezumi)"
+   ],
+   "3": [
+    "作詩／武内直子　作・編曲／金住重里",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Kanezumi Shigesato",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Shigesato Kanezumi"
+   ]
+  }
+ },
+ "CODC1086": {
+  "n": [
+   "愛の女神のHow to love",
+   "The Goddess of Love's How to Love"
+  ],
+  "p": "SG",
+  "d": 24,
+  "cat": "CODC-1086",
+  "img": "images/album-covers/single-codc-1086.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "愛の女神のHow to love",
+    "Ai no Megami no How to love",
+    "The Goddess of Love's How to Love"
+   ],
+   "4": [
+    "愛の女神のHow to love（オリジナル・カラオケ）",
+    "Ai no Megami no How to love (Orijinaru Karaoke)",
+    "The Goddess of Love's How to Love (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／セーラーヴィーナス：愛野美奈子（深見梨加）",
+    "Koe no shutsuen: Seeraa Viinasu Aino Minako (Fukami Rika)",
+    "Voices: Sailor Venus, Minako Aino (Rica Fukami)"
+   ],
+   "2": [
+    "ナレーション／セーラーヴィーナス：愛野美奈子（深見梨加）",
+    "Nareeshon: Seeraa Viinasu Aino Minako (Fukami Rika)",
+    "Narration: Sailor Venus, Minako Aino (Rica Fukami)"
+   ],
+   "3": [
+    "歌／セーラーヴィーナス：愛野美奈子（深見梨加）",
+    "Uta: Seeraa Viinasu Aino Minako (Fukami Rika)",
+    "Vocals: Sailor Venus, Minako Aino (Rica Fukami)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本／武内直子　構成／三ツ浦 孝　使用BGM「愛の女神のHow to love」～インストヴァージョン～（作・編曲／亀山耕一郎）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Mitsuura Takashi; Shiyou BGM \"Ai no Megami no How to love\" ~Insuto Vaajon~ (Sakkyoku, henkyoku: Kameyama Kouichirou)",
+    "Script: Naoko Takeuchi; Structure: Takashi Mitsuura; BGM: \"The Goddess of Love's How to Love\" ~Instrumental Version~ (Music and arrangement: Koichiro Kameyama)"
+   ],
+   "2": [
+    "脚本／武内直子　構成／三ツ浦 孝　使用BGM「愛の女神のHow to love」～オルゴールヴァージョン～（作・編曲／亀山耕一郎）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Mitsuura Takashi; Shiyou BGM \"Ai no Megami no How to love\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Kameyama Kouichirou)",
+    "Script: Naoko Takeuchi; Structure: Takashi Mitsuura; BGM: \"The Goddess of Love's How to Love\" ~Music Box Version~ (Music and arrangement: Koichiro Kameyama)"
+   ],
+   "3": [
+    "作詩／武内直子　作・編曲／亀山耕一郎",
+    "Sakushi: Takeuchi Naoko; Sakkyoku, henkyoku: Kameyama Kouichirou",
+    "Lyrics: Naoko Takeuchi; Music and arrangement: Koichiro Kameyama"
+   ]
+  }
+ },
+ "CODC1087": {
+  "n": [
+   "バイバイって言った",
+   "I Said Bye-Bye"
+  ],
+  "p": "SG",
+  "d": 25,
+  "cat": "CODC-1087",
+  "img": "images/album-covers/single-codc-1087.jpg",
+  "t": {
+   "1": [
+    "プロローグ",
+    "Puroroogu",
+    "Prologue"
+   ],
+   "2": [
+    "ポエム",
+    "Poemu",
+    "Poem"
+   ],
+   "3": [
+    "バイバイって言った",
+    "Bai Bai tte Itta",
+    "I Said Bye-Bye"
+   ],
+   "4": [
+    "バイバイって言った（オリジナル・カラオケ）",
+    "Bai Bai tte Itta (Orijinaru Karaoke)",
+    "I Said Bye-Bye (Original Karaoke)"
+   ]
+  },
+  "ar": {
+   "1": [
+    "声の出演／セーラーちびムーン：ちびうさ（荒木香恵）",
+    "Koe no shutsuen: Seeraa Chibi Muun Chibiusa (Araki Kae)",
+    "Voices: Sailor Chibi Moon, Chibiusa (Kae Araki)"
+   ],
+   "2": [
+    "ナレーション／セーラーちびムーン：ちびうさ（荒木香恵）",
+    "Nareeshon: Seeraa Chibi Muun Chibiusa (Araki Kae)",
+    "Narration: Sailor Chibi Moon, Chibiusa (Kae Araki)"
+   ],
+   "3": [
+    "歌／セーラーちびムーン：ちびうさ（荒木香恵）",
+    "Uta: Seeraa Chibi Muun Chibiusa (Araki Kae)",
+    "Vocals: Sailor Chibi Moon, Chibiusa (Kae Araki)"
+   ]
+  },
+  "cr": {
+   "1": [
+    "脚本／武内直子　構成／田神 悠　使用BGM「バイバイって言った」～インストヴァージョン～（作曲／有澤孝紀　編曲／Allie Watz、猪股義周）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Tagami Yuu; Shiyou BGM \"Bai Bai tte Itta\" ~Insuto Vaajon~ (Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Inomata Yoshichika)",
+    "Script: Naoko Takeuchi; Structure: Yu Tagami; BGM: \"I Said Bye-Bye\" ~Instrumental Version~ (Music: Takanori Arisawa; Arrangement: Allie Watz, Yoshichika Inomata)"
+   ],
+   "2": [
+    "脚本／武内直子　構成／田神 悠　使用BGM「バイバイって言った」～オルゴールヴァージョン～（作曲・編曲／有澤孝紀）",
+    "Kyakuhon: Takeuchi Naoko; Kousei: Tagami Yuu; Shiyou BGM \"Bai Bai tte Itta\" ~Orugooru Vaajon~ (Sakkyoku, henkyoku: Arisawa Takanori)",
+    "Script: Naoko Takeuchi; Structure: Yu Tagami; BGM: \"I Said Bye-Bye\" ~Music Box Version~ (Music and arrangement: Takanori Arisawa)"
+   ],
+   "3": [
+    "作詩／三ツ浦 孝　作曲／有澤孝紀　編曲／Allie Watz、猪股義周",
+    "Sakushi: Mitsuura Takashi; Sakkyoku: Arisawa Takanori; Henkyoku: Allie Watz, Inomata Yoshichika",
+    "Lyrics: Takashi Mitsuura; Music: Takanori Arisawa; Arrangement: Allie Watz, Yoshichika Inomata"
+   ]
   }
  }
 };

@@ -54,8 +54,8 @@ id,clip,clip_seconds,work_id,part,ord,m,confidence,identified_as,note,status
 53,Library Pieces - SMS 110 - The Talisman Draw Near (Haruka and Michiru holding hands).mp3,110.2,TV-110,A,2,2',strong,\N,\N,unverified
 54,Library Pieces - SMS 111 - Crisis Makeup!.mp3,13.4,\N,\N,\N,\N,no row,\N,"Episode 111 has no ライブラリー row; probably a song, an ""original"" cue, or a mislabelled clip.",unverified
 55,Library Pieces - SMS 113 - The Outers Meet with Mamoru.mp3,41.6,\N,\N,\N,\N,no row,\N,"Episode 113 has no ライブラリー row; probably a song, an ""original"" cue, or a mislabelled clip.",unverified
-56,Library Pieces - SMS 114 - Blue Crisis Love.mp3,21.3,TV-114,A,2,3,plausible,\N,\N,unverified
-57,Library Pieces - SMS 114 - Utahime's...Song.mp3,9.9,TV-114,A,2,3,plausible,\N,\N,unverified
+56,Library Pieces - SMS 114 - Blue Crisis Love.mp3,21.3,TV-114,A,2,3,plausible,"""Elite"" by Tom Blades (Atmosphere, Move It), per Galaxybluestar, SailormoonForum post #45: https://www.sailormoonforum.com/index.php?threads/library-music-unearthed.16391/post-608744","The user matched it to A M3 by ear (2026-12-03); it comes in as the I am Sailor Moon karaoke (A M2) ends. In the story it is Jinta Araki's song; the episode plays only the instrumental intro (A M3), cuts to the subtitle, then returns for the instrumental ending (A M5, ""same piece as M3, outro""), as if he has just finished singing. No vocals are heard.",confirmed by ear
+57,Library Pieces - SMS 114 - Utahime's...Song.mp3,9.9,TV-114,A,2,3,plausible,\N,"The user says it sounds like a vocal warm-up scale, not the Blue Crisis Love outro (A M5) or intro (A M3, which is the Blue Crisis Love clip) (2026-12-03). Not yet placed: may be singing in the scene rather than a cue.",ruled out by ear
 58,Library Pieces - SMS 115 - Yuu Kazama (Quiet).mp3,33.2,TV-115,B,2,13,strong,\N,\N,unverified
 59,Library Pieces - SMS 116 - The Toy Store.mp3,61.2,TV-116,A,1,2,strong,\N,\N,unverified
 60,Library Pieces - SMS 117 - Go for Number One.mp3,47.7,TV-117,A,3,3',plausible,\N,\N,unverified
