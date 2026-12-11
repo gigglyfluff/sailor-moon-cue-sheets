@@ -60,7 +60,7 @@ const UI = {
   epHead: [{h: ['M','M','M'], c: 'num'}, {h: ['曲の内容','Kyoku no naiyou','Scene / music']}, {h: ['クレジット','Kurejitto','Credit'], c: 'code'}, {h: ['秒','Byou','Sec.'], c: 'tm'}],
   bgmHead: [{h: ['M-NO.','M-NO.','M-NO.'], c: 'code'}, {h: ['TIME','TIME','Time'], c: 'tm', t: TIME_TIP}, {h: ['内容','Naiyou','Description']}, {h: ['収録CD','Shuuroku CD','CD'], c: 'num', pop: 'cdkey'}],
   qHead: [{h: ['NO.','NO.','No.'], c: 'num'}, {h: ['M-NO.','M-NO.','M-NO.'], c: 'code'}, {h: ['TIME','TIME','Time'], c: 'tm', t: TIME_TIP}, {h: ['内容','Naiyou','Description']}, {h: ['収録CD','Shuuroku CD','CD'], c: 'num', pop: 'cdkey'}],
-  albums: 'Albums', albumsMast: 'Sailor Moon Albums, Annotated', songs: 'Songs', songsMast: 'Sailor Moon Songs, Annotated', cuesNav: 'TV BGM Lists', tvNav: 'TV Cue Sheets', filmsNav: 'Movie Cue Sheets & BGM Lists',   // the bar's links to the pages
+  albums: 'Albums', albumsMast: 'Sailor Moon Cue Sheets › Albums', songs: 'Songs', songsMast: 'Sailor Moon Cue Sheets › Songs', cuesNav: 'TV BGM Lists', tvNav: 'TV Cue Sheets', filmsNav: 'Movie Cue Sheets & BGM Lists',   // the bar's links to the pages
 };
 /* the editor's columns, after the book's own: not in the booklet */
 const ED_HEAD = {
@@ -158,7 +158,7 @@ const ED_NOTES = [
   'The BGM Lists and Cue Sheets are transcribed as printed in the Sailor Moon Memorial Music Box booklet. Many thanks to <a href="https://sailormusic.net/guide-to-sailor-moon-music-cues/" target="_blank" rel="noopener">sailormusic.net</a> for providing the scans of the booklet!<ul class="ed-sub"><li>Columns that are not in the booklet have been added in some places (shaded green, under an “Added by this site” heading):<ul class="ed-sub"><li>Notes, with corrections and their sources</li><li>CD / Track, showing which disc and track each piece is on, with any corrections applied (the cover links to the album and the track number to the track, on the Albums page)</li><li>Uses, listing every episode and film that uses a piece</li><li>Related, linking each piece to its other versions (full, karaoke and instrumental versions, edits, other recordings) and to the songs whose melodies it uses</li></ul></li><li>半 in the original means "and a half": 28"半 is 28.5 seconds. When the 日本語 button is off, times are shown as decimals.</li></ul>',
   'English episode titles are Viz Media\'s official translations, as listed on <a href="https://www.hulu.com/series/sailor-moon-4e1c9108-f973-48fb-8824-a69280ca0438" target="_blank" rel="noopener">Hulu</a>.',
   'Thanks to <a href="https://vgmdb.net/" target="_blank" rel="noopener">VGMdb</a> for providing high-quality scans of the album covers, booklets, and tray cards. Our Japanese album and track names are transcribed directly from those scans.',
-  'Thanks to <a href="https://threelights.net/gallery/index.php?cat=11" target="_blank" rel="noopener">threelights.net</a> for its scans of the original 3-inch singles. Their covers, track names and credits (the lyric sheets\' 作詩, 作曲 and 編曲 lines) are transcribed from those scans.',
+  'Thanks to <a href="https://threelights.net/gallery/index.php?cat=11" target="_blank" rel="noopener">threelights.net</a> for its scans of the original 3-inch singles. The La Soldier single\'s cover, track names and credits (the lyric sheet\'s 作詩, 作曲 and 編曲 lines) are transcribed from those scans.',
   'Thanks to <a href="https://sailormooncenter.net/3/music_files/" target="_blank" rel="noopener">Sailor Moon Center</a> for its scans of the music collections. The songs\' credits on those albums are transcribed from them.',
   'Some of the English and romaji track titles reference the ones on <a href="https://sailormusic.net/anime/memorial-music-box/" target="_blank" rel="noopener">sailormusic.net</a> and <a href="https://vgmdb.net/album/26875" target="_blank" rel="noopener">VGMdb</a>, edited to match this site\'s style.',
   'If you spot an error, please <a href="https://github.com/gigglyfluff/sailor-moon-cue-sheets/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> to report it (you\'ll need a free GitHub account).'];
@@ -413,18 +413,17 @@ const codeName = code => {
 /* a related piece's link: on the albums page its album track (in the page), else its BGM-list row, else its album track
    on the albums page; and its label (a CD place adds the track's title) */
 /* the album names a Related tag uses to tell two same-titled pieces apart (Music Box, Song Box, SuperS...) */
-const ALBUM_EN = {'歌': 'Song Box', MC: 'Sailor Moon', R: 'R', RM: 'R Movie', S: 'S', SM: 'S Movie', SS: 'SuperS',
-  SSM: 'SuperS Movie', ST1: 'Sailor Stars 1', ST2: 'Sailor Stars 2', EX: 'Sailor Moon EX'};
+const ALBUM_EN = {'歌': 'Song Box', MC: 'Sailor Moon', R: 'R', S: 'S', SS: 'SuperS', ST1: 'Sailor Stars 1', ST2: 'Sailor Stars 2', EX: 'Sailor Moon EX'};
 /* the album a CD place is on, in English: Music Box, Song Box, SuperS, Sailor Moon EX... */
 function albumName(place){
   const o = parseCd(String(place).replace(/[a-z]$/, ''));
   return !o ? '' : /^\d+$/.test(o.code) ? 'Music Box' : ALBUM_EN[o.code] || '';
 }
-/* a CD place as this site writes it: the booklet's codes for the TV albums (R-8-3, SS-12, ST1-1, EX-9-1), plus codes
-   of its own for the albums the booklet has no code for: SM for the first Music Collection, and 🎬 for the movies'
-   (R 🎬-15). The data keeps its own album keys (MC, RM, SM, SSM), which also name the albums page's anchors. */
-const SHOWN_CODE = {MC: 'SM', RM: 'R\u00a0🎬', SM: 'S\u00a0🎬', SSM: 'SS\u00a0🎬'};   // a no-break space: R 🎬 never splits over two lines
-const shownPlace = place => String(place).replace(/^(MC|RM|SSM|SM)(?=-)/, c => SHOWN_CODE[c])
+/* a CD place as this site writes it: the booklet's codes for the TV albums (R-8-3, SS-12, ST1-1, EX-9-1), SM for the
+   first Music Collection (the booklet's code for it, S, is also the S Music Collection's; the data keeps its own key,
+   MC, which also names the albums page's anchor), and a single's catalog number */
+const SHOWN_CODE = {MC: 'SM'};
+const shownPlace = place => String(place).replace(/^MC(?=-)/, c => SHOWN_CODE[c])
   .replace(/^(CODC|CODA|FMDC)(\d+)-/, '$1-$2 · ');   // a single: its catalog number, then the track (CODC-8995 · 1)
 /* the two box sets are named, whichever languages are on: Music · 5-21-2, Song · 3-10 */
 function placeLabel(place){
@@ -768,22 +767,23 @@ const CD_KEY = [
    n: `The Memorial Music Box booklet accidentally uses the same code, 'S', for both Sailor Moon and Sailor Moon S.<br>Here, we're using the code 'SM' for the Sailor Moon Music Collection.`},
   {b: ['S', ['S音楽集', 'S Ongakushuu', 'S Music Collection']], site: ['S']},
   {b: ['SS', ['Supers音楽集', 'Supers Ongakushuu', 'SuperS Music Collection']], site: ['SS']},
-  {b: ['EX', ['エキストラヴァージョン', 'Ekisutora vaajon', 'Extra Version']], site: ['EX'], n: 'Sailor Moon Music Collection Extra Version'},
+  {b: ['EX', ['エキストラヴァージョン', 'Ekisutora vaajon', 'Extra Version']], site: ['EX']},
   {b: ['ST1', ['セーラースターズ・ミュージックコレクション1', 'Seeraa Sutaazu Myuujikku Korekushon 1', 'Sailor Stars Music Collection 1']], site: ['ST1']},
   {b: ['ST2', ['セーラースターズ・ミュージックコレクション2', 'Seeraa Sutaazu Myuujikku Korekushon 2', 'Sailor Stars Music Collection 2']], site: ['ST2']},
   {b: ['歌', ['メモリアルソングBOX', 'Memoriaru Songu BOX', 'Memorial Song Box']], site: ['歌'], n: 'The Memorial Music Box booklet\'s 歌 means "song".'},
-  {site: ['RM'], n: 'R Movie Music Collection.<br>The Memorial Music Box booklet has no code for it.'},
-  {site: ['SM'], n: 'S Movie Music Collection.<br>The Memorial Music Box booklet has no code for it.'},
-  {site: ['SSM'], n: 'SuperS Movie Music Collection.<br>The Memorial Music Box booklet has no code for it.'},
 ];
-/* an album's code alone, as this site writes it: R, SM, R 🎬, and the box sets as Music and Song */
+/* an album's code alone, as this site writes it: R, SM, and the box sets as Music and Song */
 const codeLabel = c => esc({'1': 'Music', '歌': 'Song'}[c] || SHOWN_CODE[c] || c);
+/* the key's album, by its full title, linked to it on the albums page as the season themes link their tracks: a CD
+   icon, then the title (the disc code 1 stands for the box set) */
+const keyAlbum = c => { const code = c === '1' ? 'MMB' : c, al = ALBUMS[code];
+  return al ? `<a class="go ref-link" href="${pageHref('albums')}#al-${esc(code)}" title="Show on the albums page"><span class="ref-go">${CD_ICON}</span><span>${tx(al.n)}</span></a>` : ''; };
 const CD_KEY_TITLE = ['※収録CD表示凡例', '※Shuuroku CD hyouji hanrei', '※Key to the CD references'];   // its heading, in the box's title bar
 const cdKeyTable = () => tableTag('cdkey') + '<thead>'
   + headRow([{en: 'Code', c: 'code'}, {en: 'Stands for'}, {en: 'Our code', c: 'ed'}, {en: 'Notes', c: 'ed'}]) + '</thead><tbody>'
   + CD_KEY.map(k => `<tr>${k.b ? `<td class="code" translate="no">${esc(k.b[0])}</td><td>${stack(k.b[1])}</td>` : '<td class="code"><span class="blank"></span></td><td><span class="blank"></span></td>'}`
-    + `<td class="ed" translate="no"><a class="go" href="${pageHref('albums')}#al-${esc(k.site[0])}" title="Show on the albums page">${codeLabel(k.site[0])}</a></td>`
-    + `<td class="ed notes">${k.n ? en(k.n) : ''}</td></tr>`).join('')
+    + `<td class="ed" translate="no">${k.site[0] ? `<a class="go" href="${pageHref('albums')}#al-${esc(k.site[0])}" title="Show on the albums page">${codeLabel(k.site[0])}</a>` : ''}</td>`
+    + `<td class="ed notes">${keyAlbum(k.site[0])}${k.n ? `<div>${en(k.n)}</div>` : ''}</td></tr>`).join('')
   + '</tbody></table>';
 /* the boxes a column heading's ? opens with more than a few lines in them (headRow's col.pop): a title and a body,
    shown in a lightbox (popDlg below) */
@@ -1251,7 +1251,7 @@ function twinTag(place){
     + (id ? `<a class="go" href="#${esc(id)}">${label}</a>` : label) + '</span>';
 }
 /* the Same as column's other entries: pieces found to be the same recording on another album (data.js rel, kind
-   same, read both ways), each linked to its track: 歌-3-10 for RM-15 */
+   same, read both ways), each linked to its track: 歌-1-4 for R-1 */
 function sameRecordings(place){
   return (REL[place] || []).filter(x => x.kind === 'same').map(x => {
     const o = parseCd(x.other), al = o && ALBUMS[o.code], id = o && al?.t[o.key] && trackId(o.code, o.key);
@@ -1273,12 +1273,16 @@ const albumComplete = al => !!al.l && Object.keys(al.t).every(k => al.l[k]);
 /* every album at the top level, in order. A set (the box set, the song box) shows its cover and links at the top of its
    panel and its discs nested inside it as albums of their own; the song box's discs are cut from its one track list */
 function renderAlbums(){
+  // what the page covers, and where to find the rest
+  app.insertAdjacentHTML('beforeend', `<p class="note page-note">${en('This page covers the Sailor Moon Memorial Music and Song Boxes, the Music Collection CDs referenced in the Cue Sheets and BGM Lists, and one single (La Soldier) that\'s missing from the other albums. Pretty much all of the music that was used in the 90s anime and movies is represented here.')}</p>`
+    + `<p class="note page-note">${en(`Many other CDs and singles have been released over the years: compilations, character/image songs, piano arrangements, Christmas albums, etc. You can find info on most of those at ${ext('https://sailormusic.net/anime/', 'sailormusic.net', 'The Sailor Moon anime\'s albums and singles on sailormusic.net')} and ${ext('https://vgmdb.net/product/1233', 'VGMdb', 'The Sailor Moon franchise on VGMdb')}.`)}</p>`);
   const pieces = albumPieces();
   const panel = (id, al, parent, title, code = id, pc = pieces[code]) => {
     ALBUM_PANEL[id] = parent;
     const n = Object.keys(al.t).length;
     return subDetails('al-' + id, albumSummary(al, title, `${n} ${n === 1 ? 'track' : 'tracks'}`), '',
-      () => (al.p || al.dn || albumComplete(al) ? '' : `<p class="note">${en('Only the tracks the Memorial Music Box booklet cites are listed.')}</p>`)
+      // a single always lists all its tracks
+      () => (al.p || al.dn || albumComplete(al) || /^(CODC|CODA|FMDC)/.test(code) ? '' : `<p class="note">${en('Only the tracks the Memorial Music Box booklet cites are listed.')}</p>`)
         + albumTable(code, al, pc));
   };
   const set = (code, al, discs, unit = 'discs') => {
@@ -1294,9 +1298,6 @@ function renderAlbums(){
     const al = ALBUMS[k];
     if (k === 'MMB') set(k, al, Object.keys(ALBUMS).filter(c => ALBUMS[c].p === 'MMB').sort((a, b) => ALBUMS[a].d - ALBUMS[b].d)
       .map(c => [c, ALBUMS[c], discTitle(ALBUMS[c].d, ALBUMS[c].n)]));
-    // the singles: one group, each single inside it under its own name and catalog number
-    else if (k === 'SG') set(k, al, Object.keys(ALBUMS).filter(c => ALBUMS[c].p === 'SG').sort((a, b) => ALBUMS[a].d - ALBUMS[b].d)
-      .map(c => [c, ALBUMS[c], tx([`${ALBUMS[c].n[0]}　${ALBUMS[c].cat}`, `${ALBUMS[c].n[1]} (${ALBUMS[c].cat})`])]), 'singles');
     else if (al.dn) set(k, al, Object.entries(al.dn).map(([n, name]) =>
       [`${k}-${n}`, {t: ofDisc(al.t, n), l: ofDisc(al.l, n), ar: ofDisc(al.ar, n), cr: ofDisc(al.cr, n), img: name[2], dn: al.dn}, discTitle(n, name), k, ofDisc(pieces[k], n)]));
     else app.appendChild(panel(k, al, '', tx(al.n)));

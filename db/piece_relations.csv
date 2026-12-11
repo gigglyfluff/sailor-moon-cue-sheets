@@ -166,15 +166,8 @@ id,code,related,kind,what,basis,note,note_check
 165,MC-11,歌-1-2,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.998",Checked from the audio 2026-11-19.
 166,R-1,歌-1-4,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.993",Checked from the audio 2026-11-19.
 167,R-10,歌-3-1,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.986",Checked from the audio 2026-11-19.
-168,RM-2,歌-3-9,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.991",Checked from the audio 2026-11-19.
-169,RM-15,歌-3-10,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.987",Checked from the audio 2026-11-19.
-170,SM-11,歌-3-11,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.996",Checked from the audio 2026-11-19.
-171,SM-12,歌-3-12,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.995",Checked from the audio 2026-11-19.
 172,SS-1,歌-1-5,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.999",Checked from the audio 2026-11-19.
 173,SS-17,歌-1-8,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.977",Checked from the audio 2026-11-19.
-174,SSM-1,歌-1-5,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.992",Checked from the audio 2026-11-19.
-175,SSM-6,歌-1-8,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.987",Checked from the audio 2026-11-19.
-176,SSM-16,歌-3-13,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.992",Checked from the audio 2026-11-19.
 177,ST1-2,歌-1-9,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.990",Checked from the audio 2026-11-19.
 178,ST1-16,歌-1-10,same,\N,audio match,"the same recording: lined up in 10-second windows, they match at a median correlation of 0.993",Checked from the audio 2026-11-19.
 179,1-1,歌-1-1,size,TV size,track titles,the track title and the credited singer and arranger,\N
@@ -228,79 +221,6 @@ id,code,related,kind,what,basis,note,note_check
 227,6-4-3,歌-1-10,uses,\N,tray card,"the tray card prints 使用楽曲「風も空もきっと…」 (song used) for the track; it is in M606 (6-4-2) and M607 (6-4-3), not M604",Confirmed by ear 2026-11-23.
 228,6-12-3,歌-1-9,uses,\N,tray card,"the tray card prints 使用楽曲「セーラースターソング」 (song used) for the track; it is in M601 (6-12-1) and M601A (6-12-3), not M655 or M655B",Confirmed by ear 2026-11-23.
 229,10-10-3,歌-3-14,uses,\N,tray card,"the tray card prints 使用楽曲「三時の妖精」 (song used) for the track; it is in M532 (10-10-2) and M532B (10-10-3), not M531",Confirmed by ear 2026-11-23.
-230,CODC8995-1,歌-1-1,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-231,CODC8995-2,歌-1-2,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-232,CODC8995-3,歌-1-11,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-233,CODC8995-4,歌-1-12,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-234,CODC110-1,歌-1-3,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-235,CODC110-2,歌-2-5,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-236,CODC110-3,歌-1-13,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-237,CODC110-4,歌-2-16,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-238,CODC160-1,歌-1-4,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-239,CODC160-2,歌-3-1,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-240,CODC160-3,歌-1-14,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-241,CODC160-4,歌-3-15,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-242,FMDC505-1,歌-3-9,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-243,FMDC505-2,歌-3-10,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-244,CODC395-1,歌-1-6,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-245,CODC395-2,歌-3-8,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-246,CODC395-3,歌-1-15,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-247,CODC395-4,歌-3-16,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-248,FMDC515-1,歌-3-11,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-249,FMDC515-2,歌-3-12,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-250,CODA620-1,歌-1-7,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-251,CODA620-2,歌-1-16,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-252,CODC698-1,歌-1-8,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-253,CODC698-2,歌-1-5,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-254,CODC698-3,歌-1-17,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-255,CODC698-4,9-2,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-256,CODC767-1,歌-3-13,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-257,CODC767-2,歌-3-14,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-258,CODC767-3,歌-6-5,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-259,CODC767-4,歌-6-6,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-260,CODA913-1,歌-1-10,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-261,CODA913-2,歌-1-19,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-262,CODC914-1,歌-1-9,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-263,CODC914-2,歌-4-16,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-264,CODC914-3,歌-1-18,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-265,CODC984-1,歌-4-3,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-266,CODC984-2,歌-4-4,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-267,CODC1049-1,歌-5-5,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-268,CODC1049-2,歌-5-6,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-269,CODC1049-3,歌-4-5,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-270,CODC1050-1,歌-5-7,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-271,CODC1050-2,歌-5-8,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-272,CODC1050-3,歌-4-6,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-273,CODC1051-1,歌-5-9,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-274,CODC1051-2,歌-5-10,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-275,CODC1051-3,歌-4-7,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-276,CODC1052-1,歌-5-3,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-277,CODC1052-2,歌-5-4,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-278,CODC1052-3,歌-4-2,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-279,CODC1073-1,歌-5-11,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-280,CODC1073-2,歌-5-12,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-281,CODC1073-3,歌-4-9,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-282,CODC1082-1,歌-5-27,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-283,CODC1082-2,歌-5-28,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-284,CODC1082-3,歌-4-15,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-285,CODC1083-1,歌-5-21,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-286,CODC1083-2,歌-5-22,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-287,CODC1083-3,歌-4-12,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-288,CODC1084-1,歌-5-19,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-289,CODC1084-2,歌-5-20,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-290,CODC1084-3,歌-4-11,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-291,CODC1085-1,歌-5-23,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-292,CODC1085-2,歌-5-24,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-293,CODC1085-3,歌-4-13,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-294,CODC1086-1,歌-5-25,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-295,CODC1086-2,歌-5-26,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-296,CODC1086-3,歌-4-14,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-297,CODC1087-1,歌-5-17,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-298,CODC1087-2,歌-5-18,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-299,CODC1087-3,歌-4-10,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-300,CODC1059-1,歌-5-1,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-301,CODC1059-2,歌-5-2,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
-302,CODC1059-3,歌-4-1,same,\N,track titles,"the same song, singers and arrangement as printed on the single's back cover and lyric sheet",Not compared from the audio.
 303,CODC227-3,CODC227-1,karaoke,\N,track titles,the single's karaoke of La Soldier,\N
 304,歌-5-2,歌-4-1,music box,under the narration,tray card,the single's credits (CODC-1059) name the music box version of this song as the poem's BGM,\N
 305,歌-5-4,歌-4-2,music box,under the narration,tray card,the single's credits (CODC-1052) name the music box version of this song as the poem's BGM,\N
