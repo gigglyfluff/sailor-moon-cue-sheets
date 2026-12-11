@@ -168,7 +168,8 @@ const ED_NOTES = [
 /* the episode's page on Toei Animation's site: each season is its own series there, numbered from 1 */
 const TOEI_SERIES = {SM: 'sailor_moon', R: 'sailor_moon_r', S: 'sailor_moon_s', SS: 'sailor_moon_ss', ST: 'sailor_stars'};
 const toeiLink = w => { const first = Math.min(...D.works.filter(x => x.type === 'tv' && x.s === w.s).map(x => x.n));
-  return `<a href="https://lineup.toei-anim.co.jp/ja/tv/${TOEI_SERIES[w.s]}/episode/${w.n - first + 1}/" target="_blank" rel="noopener">Toei Animation's site</a>`; };
+  const url = `https://lineup.toei-anim.co.jp/ja/tv/${TOEI_SERIES[w.s]}/episode/${w.n - first + 1}/`;
+  return `<a href="${url}" target="_blank" rel="noopener">Toei Animation's site</a>${archived(url)}`; };
 /* each note takes the episode and its Toei link (TOEI). asPrinted: the booklet's title kept in the list, beside the
    official one on Toei's site (as Toei writes it), and what differs */
 const bookTitle = w => w.h[0].replace(/^第\d+話\s*/, '');
@@ -838,7 +839,8 @@ function tvList(sid){
   dlg.id = 'notesDlg'; dlg.className = 'notes-dlg'; dlg.setAttribute('aria-labelledby', 'notesDlgH');
   const parts = [];
   const noteSec = (id, title, render) => parts.push({id, title, html: render()});
-  noteSec('ed-notes', en('About This Site'), () => noteList(ED_NOTES));
+  // each credited source with a Wayback Machine copy gets its "(archived)" link
+  noteSec('ed-notes', en('About This Site'), () => noteList(ED_NOTES.map(t => t.replace(/<a href="([^"]+)"[^>]*>.*?<\/a>/g, (m, url) => m + archived(url)))));
   noteSec('glossary', en('Glossary'), glossary);
   // p.124's note on where the TV cue sheets come from heads the TV cue sheets page instead
   const tvNote = bookNotes.find(n => n.p === 124);
