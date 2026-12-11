@@ -101,7 +101,12 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
    is left out; tri() turns either back into a triple. */
 const tri = a => Array.isArray(a) ? a : [a ?? '', a ?? '', a ?? ''];
 /* an outside link; a source with a Wayback Machine copy (data.js arch) gets a small "archived" link after it, in case it goes away */
-const archived = url => { const a = D.arch?.[url]; return a ? ` <a class="arch" href="${esc(a[0])}" target="_blank" rel="noopener" title="${esc(`Archived copy (Wayback Machine, ${a[1]})`)}">(archived)</a>` : ''; };
+/* a source's Wayback Machine copy: a clock with an arrow running back around it (turning backwards on hover), the
+   size of the CD icon; the date and what it is in the tooltip */
+const ARCH_ICON = '<svg class="arch-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#eef0f5"/><g class="arch-arrow"><path d="M7.5 19.79A9 9 0 1 0 3 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+  + '<path d="M.6 10.9h4.8L3 14.6z" fill="currentColor"/></g><path d="M12 7v5l3.4 2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const archived = url => { const a = D.arch?.[url], t = a && `Archived copy (Wayback Machine, ${a[1]})`;
+  return a ? ` <a class="arch" href="${esc(a[0])}" target="_blank" rel="noopener" title="${esc(t)}" aria-label="${esc(t)}">${ARCH_ICON}</a>` : ''; };
 const ext = (url, text, note) => `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(note)}">${text}</a>${archived(url)}`;
 /* a link when there is a source address, plain text when there isn't */
 const extOr = (url, text, note) => url ? ext(url, text, note) : text;
@@ -272,8 +277,8 @@ function headRow(h, group = true){
   // t: a string, or lines: a string, [key, text] for a key line (its key in bold), {ja} for Japanese shown only when Japanese is on, or {en} for its English, hidden when Japanese is on without English; each on a line of its own
   const lines = t => [].concat(t).map(l => l.ja ? `<span class="tip-line tip-ja" lang="ja" translate="no">${esc(l.ja)}</span>` : l.en ? `<span class="tip-line tip-en">${esc(l.en)}</span>` : Array.isArray(l) ? `<span class="tip-line"><b>${esc(l[0])}</b> ${esc(l[1])}</span>` : `<span class="tip-line">${esc(l)}</span>`).join('');
   // col.pop: a ? whose box holds a larger piece of the page, built when opened (POP_HTML: the CD column's key table)
-  const popBtn = name => `<span class="tip"><button type="button" class="tip-i tip-btn" aria-haspopup="dialog" aria-label="About this column" title="About this column" data-pop="${name}">?</button></span>`;
-  const tip = t => `<span class="tip"><button type="button" class="tip-i tip-btn" aria-expanded="false" aria-label="About this column" title="About this column">?</button>`
+  const popBtn = name => `<span class="tip"><button type="button" class="tip-i tip-btn" aria-haspopup="dialog" aria-label="About this column" title="${esc(tri(POP_HTML[name].title)[2].replace(/^※/, ''))}: click to open" data-pop="${name}">?</button></span>`;
+  const tip = t => `<span class="tip"><button type="button" class="tip-i tip-btn" aria-expanded="false" aria-label="About this column">?</button>`
     + `<span class="tip-src" hidden>${lines(t)}</span></span>`;
   // a booklet heading with a ?: its language lines in one box (th-h), so the ? sits after the last line showing
   // col.sub: a small note under the heading (a cue sheet's Notes: "Added by this site")
@@ -839,7 +844,7 @@ function tvList(sid){
   dlg.id = 'notesDlg'; dlg.className = 'notes-dlg'; dlg.setAttribute('aria-labelledby', 'notesDlgH');
   const parts = [];
   const noteSec = (id, title, render) => parts.push({id, title, html: render()});
-  // each credited source with a Wayback Machine copy gets its "(archived)" link
+  // each credited source with a Wayback Machine copy gets its archived-copy link (the clock icon)
   noteSec('ed-notes', en('About This Site'), () => noteList(ED_NOTES.map(t => t.replace(/<a href="([^"]+)"[^>]*>.*?<\/a>/g, (m, url) => m + archived(url)))));
   noteSec('glossary', en('Glossary'), glossary);
   // p.124's note on where the TV cue sheets come from heads the TV cue sheets page instead
@@ -1785,7 +1790,7 @@ usesPop.setAttribute('role', 'dialog');
 document.body.appendChild(usesPop);
 const closeUses = () => {
   if (usesPop.hidden) return;
-  usesPop.hidden = true; usesPop.owner?.setAttribute('aria-expanded', 'false'); usesPop.owner = null;
+  usesPop.hidden = true; usesPop.owner?.setAttribute('aria-expanded', 'false'); usesPop.owner = null; usesPop.byHover = false;
 };
 const openUses = b => {
   closeUses();
@@ -1799,7 +1804,24 @@ const openUses = b => {
   const left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8));
   usesPop.style.left = left + scrollX + 'px'; usesPop.style.top = r.bottom + scrollY + 4 + 'px';
 };
-const toggleUses = b => (usesPop.owner === b ? closeUses() : openUses(b));
+// a click on a ? whose notes the pointer opened keeps them open
+const toggleUses = b => (usesPop.owner !== b ? openUses(b) : usesPop.byHover ? (usesPop.byHover = false) : closeUses());
+/* a column heading's ? shows its notes on hover too, after the hover hints' short pause; they go when the pointer
+   leaves both the ? and the box (a moment's grace to cross the gap), unless a click kept them open */
+if (matchMedia('(hover: hover)').matches) {
+  let openTimer = 0, closeTimer = 0;
+  document.addEventListener('mouseover', e => {
+    const b = e.target.closest('.tip-btn');
+    if (b && !b.dataset.pop) {
+      clearTimeout(closeTimer);
+      if (usesPop.owner !== b) { clearTimeout(openTimer); openTimer = setTimeout(() => { openUses(b); usesPop.byHover = true; }, 200); }
+      return;
+    }
+    clearTimeout(openTimer);
+    if (e.target.closest('#uses-pop')) { clearTimeout(closeTimer); return; }
+    if (usesPop.byHover) { clearTimeout(closeTimer); closeTimer = setTimeout(() => { if (usesPop.byHover) closeUses(); }, 250); }
+  });
+}
 /* a column heading's larger box (the CD key): a lightbox in the middle of the window, over a dimmed page, like the
    Notes dialog; it closes with its Close button, a click on the dimmed page or Escape */
 const popDlg = document.createElement('dialog');
@@ -1916,3 +1938,35 @@ document.querySelector('details.sec').open = true;   // the movies page starts a
 showBack();
 }
 })();
+
+/* hover hints: the site's own tooltip for every title attribute, after a short pause instead of the browser's long
+   one. While it shows, the element's title waits in data-tip, so the browser's own doesn't appear as well; inside an
+   open dialog (the top layer) it goes into the dialog, so it isn't hidden behind it. Not on touch screens. */
+if (matchMedia('(hover: hover)').matches) {
+  const hint = document.createElement('div');
+  hint.className = 'hover-tip'; hint.setAttribute('role', 'tooltip'); hint.hidden = true;
+  let owner = null, timer = 0;
+  const hide = () => {
+    clearTimeout(timer); hint.hidden = true;
+    if (owner) { if (owner.dataset.tip !== undefined) { owner.title = owner.dataset.tip; delete owner.dataset.tip; } owner = null; }
+  };
+  const place = () => {
+    const r = owner.getBoundingClientRect(), w = hint.offsetWidth, h = hint.offsetHeight;
+    const left = Math.max(6, Math.min(r.left, innerWidth - w - 6));
+    const top = r.bottom + 6 + h <= innerHeight ? r.bottom + 6 : r.top - 6 - h;   // below, or above when it would run off the screen
+    hint.style.left = left + 'px'; hint.style.top = Math.max(6, top) + 'px';
+  };
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest?.('[title], [data-tip]');
+    if (el === owner) return;
+    hide();
+    if (!el || !el.getAttribute('title')) return;
+    owner = el; el.dataset.tip = el.title; el.removeAttribute('title');
+    timer = setTimeout(() => {
+      (el.closest('dialog[open]') || document.body).appendChild(hint);
+      hint.textContent = el.dataset.tip; hint.hidden = false; place();
+    }, 200);
+  });
+  ['scroll', 'mousedown', 'keydown'].forEach(t => addEventListener(t, hide, true));
+  document.addEventListener('mouseleave', hide);
+}
