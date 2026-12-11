@@ -263,7 +263,14 @@ table.bk:not([data-kind=album]) :is(td,th):not(.ed):has(+ .ed){border-right:1px 
 td.notes b{color:var(--muted)}
 td.notes p{margin:0 0 .45em;overflow-wrap:anywhere} td.notes p:last-child{margin-bottom:0}
 .was{color:var(--muted)}
-a.arch{color:var(--muted);font-size:.85em;white-space:nowrap}   /* the Wayback Machine copy of a source link */
+a.arch{color:var(--muted);white-space:nowrap}   /* the Wayback Machine copy of a source link: the clock icon */
+.arch-i{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;overflow:visible}
+a.arch:hover{color:var(--accent)}
+/* on hover the arrow turns slowly backwards around the clock (not for visitors who ask for less motion) */
+.arch-arrow{transform-box:view-box;transform-origin:12px 12px}
+a.arch:hover .arch-arrow{animation:arch-back 3s linear infinite}
+@keyframes arch-back{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion: reduce){a.arch:hover .arch-arrow{animation:none}}
 .sl{display:inline-block;transform:skewX(-14deg)}   /* a half-width ! in Japanese text, slanted as the booklet prints it */
 .trk{display:flex;gap:.55em;align-items:flex-start}   /* the cover, and beside it the place above the title */
 .trk>a{flex:none}
@@ -459,3 +466,7 @@ body.l-en:not(.l-ja):not(.l-ro) :is(td.ref, .uses-pop) .cv:is(.ce, .cj.or-en, .c
 .theme-note .artist{display:inline;margin:0}
 details.sg-also>summary{font-family:var(--body);font-size:var(--s-1);font-weight:400;color:var(--muted)}   /* the films' "also play in" list: a small toggle under the songs, its title in line with theirs */
 details.sg-also>ul{margin:0 0 .5em 29px}   /* the list under its title (summary padding 4px + chevron 13px + gap 12px) */
+/* the site's hover hint (a title attribute's text), quicker than the browser's own */
+.hover-tip{position:fixed;z-index:1000;max-width:min(26em, calc(100vw - 12px));padding:.3em .6em;border:1px solid var(--tableborder);border-radius:6px;
+  background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--s-1);line-height:1.4;box-shadow:0 4px 14px rgb(0 0 0 / .18);pointer-events:none}
+.hover-tip[hidden]{display:none}
