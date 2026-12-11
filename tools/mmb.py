@@ -118,10 +118,11 @@ CREATE TABLE notes (
   text_ja TEXT, text_ro TEXT, text_en TEXT
 );
 -- every album the booklet's CD column cites, by its code in the p.104 key (not from the booklet): the box set (MMB)
--- and its ten discs (1-10, whose parent is MMB), and the other albums (R, S, SS, ST1, ST2, EX, 歌)
+-- and its ten discs (1-10, whose parent is MMB), the other albums with music the anime uses that the box sets don't have
+-- (R, S, SS, ST1, EX), the others its p.104 key lists (MC, ST2), the Song Box (歌) and the La Soldier single (CODC227)
 CREATE TABLE albums (
   code TEXT PRIMARY KEY, ord INTEGER NOT NULL,
-  parent TEXT REFERENCES albums(code),         -- the box set a disc belongs to, or SG (the singles, a group, not an album)
+  parent TEXT REFERENCES albums(code),         -- the box set a disc belongs to
   disc INTEGER,                                -- its disc number in that set
   name_ja TEXT, name_en TEXT, catalog TEXT, vgmdb INTEGER, img TEXT,
   card TEXT,                                   -- a box-set disc's tray card: VGMdb's scan, kept in images/tray-cards
@@ -491,9 +492,9 @@ def build_data(conn):
     return d
 
 ALBUMS_HEAD = ("/* Every album the booklet's CD column cites, keyed by its code in the p.104 key (MMB, the box set, is the site's own), and the\n"
-               "   other original BGM albums (MC, RM, SM, SSM). Not from the booklet.\n"
+               "   La Soldier single (CODC227). Only CDs the booklet names, plus a single with a recording the anime uses that the box sets don't have. Not from the booklet.\n"
                "   The box set (MMB) and its discs 1-10 (p = parent, d = disc number; disc names from each disc's cover, covers from\n"
-               "   VGMdb's booklet-front scans); the original CD releases MC, R, RM, S, SM, SS, SSM, ST1, ST2, EX (covers and tray cards from VGMdb's\n"
+               "   VGMdb's booklet-front scans); the original CD releases MC, R, S, SS, ST1, ST2, EX (covers and tray cards from VGMdb's\n"
                "   scans) and 歌 (keyed by disc-track; titles from each disc's back card, lengths from MP3s). Every track of every album\n"
                "   is listed. th = the cover shown while the album is closed, when it differs from img. dn = the discs of 歌 {disc: [name Japanese, English, booklet front]}.\n"
                "   n = name [Japanese, English], cat = catalog number, v = VGMdb album number, card = the album's tray card (VGMdb's scan,\n"

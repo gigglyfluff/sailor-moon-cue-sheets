@@ -62,6 +62,9 @@ body.l-ja .te{color:var(--muted);font-size:.92em}
 
 /* masthead */
 .mast{display:grid;gap:14px;justify-items:start;margin-bottom:20px}
+/* a page's intro paragraphs (albums, songs): close under the title, with room before the first section */
+.mast + p.page-note{margin-top:-6px}
+p.page-note:not(:has(+ p.page-note)){margin-bottom:18px}
 .plate{font-family:var(--display);font-weight:800;font-size:var(--s3);line-height:1.25;text-wrap:balance;
   padding:.2em 0;text-align:left}
 .btn, .lt span{font:inherit;font-size:var(--s-1);border:1px solid var(--tableborder);background:var(--paper);color:var(--ink);
