@@ -24,7 +24,19 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}   /* stop iOS Safari enlarging long-text cells on wide pages: every size comes from the cascade */
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--s0);line-height:1.55;
   margin:0;padding-inline:max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));padding-block:var(--barh, 52px) 64px}   /* no default margin; room at the top for the fixed bar (--barh: its height, set by the script); on a phone held sideways, clear of the notch (the page reaches the screen's edges: viewport-fit=cover) */
-.wrap{max-width:var(--page);margin-inline:auto;display:grid;gap:4px;padding-top:24px}
+/* the page's background: moons, stars and winged bunnies, tiled at half size (sharp on high-density screens), under
+   a veil of the paper colour at 80%; the content sits on a panel straight under the top bar that hides 95% of the
+   pattern: 75% over the veil's 80% (each lets through a share of what the one below it lets through) */
+body{background:linear-gradient(rgb(251 250 253 / .8), rgb(251 250 253 / .8)) fixed,
+  #b4a8d6 url(images/background/moons-tile.webp) 0 0 / 512px 512px repeat fixed}
+.wrap{max-width:var(--page);margin-inline:auto;display:grid;gap:4px;padding:24px clamp(14px, 3vw, 32px) 48px;
+  background:rgb(251 250 253 / .75);   /* --paper's colour */
+  border-radius:0 0 14px 14px;box-shadow:0 4px 24px rgb(60 40 110 / .18)}   /* a soft purple shadow, lifting it off the pattern */
+/* the page title and the series titles (with their logos) look like stickers: a thick white outline with a soft
+   purple shadow under it */
+.mast .plate, details.sec[id^="sec-"]>summary{text-shadow:2.0px 0px 0 #fff, 1.85px 0.77px 0 #fff, 1.41px 1.41px 0 #fff, 0.77px 1.85px 0 #fff, 0px 2.0px 0 #fff, -0.77px 1.85px 0 #fff, -1.41px 1.41px 0 #fff, -1.85px 0.77px 0 #fff, -2.0px 0px 0 #fff, -1.85px -0.77px 0 #fff, -1.41px -1.41px 0 #fff, -0.77px -1.85px 0 #fff, 0px -2.0px 0 #fff, 0.77px -1.85px 0 #fff, 1.41px -1.41px 0 #fff, 1.85px -0.77px 0 #fff, 1.5px 2.5px 3px rgb(60 40 110 / .35)}
+details.sec[id^="sec-"]>summary img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.5px 2.5px 1.5px rgb(60 40 110 / .35))}   /* each shadow copies everything before it: four make a 2px outline all round; the last is the titles' shadow (a
+   filter's blur is half a text-shadow's) */
 /* grid children may shrink below their content: a wide table overflows its box and widens the page, which scrolls sideways
    as a whole (the top bar stays put), rather than each table scrolling inside its own box */
 .wrap>*, .sec-body>*, .inner>*, .cats>*, .eplist>*, .epbody>*{min-width:0}
@@ -40,7 +52,10 @@ body.l-ro:not(.l-ja):not(.l-en) .tx:not(:has(>.ro, >.or-ro))>.en{display:inline}
 /* several on: each later line sits under the first, quieter */
 body.l-ja.l-ro .tx>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx>.ro+.en, body.l-ja.l-en .tx>.ja~.en, body.l-ro.l-en .tx>.ja.or-ro+.en{display:block;font-size:.86em;font-weight:400;color:var(--muted);margin-top:.15em;line-height:1.35}
 /* .full (notes, running text): every line full-size; .inl (buttons, counts): all on one line, with / between */
-body.l-ja.l-ro .tx.full>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx.full>.ro+.en, body.l-ja.l-en .tx.full>.ja~.en, body.l-ro.l-en .tx.full>.ja.or-ro+.en{font-size:1em;line-height:inherit}
+body.l-ja.l-ro .tx.full>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx.full>.ro+.en, body.l-ja.l-en .tx.full>.ja~.en, body.l-ro.l-en .tx.full>.ja.or-ro+.en{font-size:1em;line-height:inherit;
+  margin-top:.9em;padding-top:.9em;
+  background:linear-gradient(color-mix(in srgb, var(--band) 40%, var(--paper)), color-mix(in srgb, var(--band) 40%, var(--paper))) top left / 6em 1px no-repeat}   /* each version set off by a short light-blue rule, with room either side */
+.tx .np{display:block} .tx .np+.np{margin-top:.5em}   /* a note's paragraph within a language's group (noteBlock) */
 body.l-ja.l-ro .tx.inl>.ja+.ro, body.l-en:is(.l-ja, .l-ro) .tx.inl>.ro+.en, body.l-ja.l-en .tx.inl>.ja~.en, body.l-ro.l-en .tx.inl>.ja.or-ro+.en{display:inline;font-size:inherit;color:inherit;font-weight:inherit;margin:0;line-height:inherit}
 body.l-ja.l-ro .tx.inl>.ja+.ro::before, body.l-en:is(.l-ja, .l-ro) .tx.inl>.ro+.en::before, body.l-ja.l-en .tx.inl>.ja~.en::before, body.l-ro.l-en .tx.inl>.ja.or-ro+.en::before{content:' / '}
 /* table cells: each enabled language on its own line in the same cell (Japanese, romaji, English) */
@@ -85,6 +100,7 @@ details.sec>summary img{height:44px;width:auto;flex:none}
 details>summary .chev{font-family:var(--body);font-size:var(--s-1);color:var(--accent);transition:transform .15s;display:inline-block;flex:none}
 details[open]>summary .chev{transform:rotate(90deg)}
 details.sub{border-radius:10px;background:var(--paper)}
+.wrap>details.sub, .wrap>details.sub details.sub, details.sec[id^="sec-"] .sec-body>details.sub[id^="film-"], details.sub[id^="film-"] details.sub{background:none}   /* the Albums and Songs pages' boxes (straight on the panel) and the movie page's: see-through, their tables still solid */
 details.sub>summary, .ep-head{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--head)}
 details.sub>summary{display:flex;gap:12px;align-items:center;padding:6px 14px 6px 4px}
 details.sub[id^="film-"]{margin-left:.985rem}
@@ -105,6 +121,7 @@ details.sub>.inner.discs{gap:2px;padding-right:0;padding-left:0;margin-left:25px
 /* BGM list layout */
 .bgm-head{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
 .bgm-head .sheets{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.bgm-head.later{margin-top:24px}   /* a drawing further down a list, before the part it heads */
 .bgm-head img{width:340px;max-width:100%;height:auto;filter:drop-shadow(0 6px 14px rgb(0 0 0 / .28))}
 .cats{display:grid;gap:10px}  /* one table per row */
 .cat{break-inside:avoid;margin-bottom:10px}
@@ -343,7 +360,6 @@ details.epi[open]>summary{background:var(--band);color:var(--band-ink);border:1p
   -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
   box-shadow:inset 0 1px 0 rgb(255 255 255 / .8), inset 0 -1px 0 rgb(110 60 110 / .18), 0 2px 8px rgb(60 20 40 / .10)}
 .bar-in{max-width:var(--page);margin-inline:auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.bar .grp{display:flex;gap:6px;align-items:center}
 /* compact while the where-you-are line shows: smaller buttons (their padding is in em, so it shrinks with them), less padding */
 .bar.compact{padding-block:4px}
 .bar.compact .bar-in{gap:4px 10px}
@@ -354,7 +370,7 @@ details.epi[open]>summary{background:var(--band);color:var(--band-ink);border:1p
   font-size:var(--s-1);line-height:1.5;color:var(--muted);white-space:nowrap}
 .crumbs[hidden]{display:none}
 .crumbs button{flex:0 3 auto;min-width:1.5em;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.35em;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.crumbs button:last-child{flex-shrink:1;color:var(--head);font-weight:700}
+.crumbs>button[data-i]:not(:has(~ button[data-i])){flex-shrink:1;color:var(--head);font-weight:700}   /* where you are now: the last level */
 .crumbs button:hover{color:var(--accent)}
 .crumbs button>span{overflow:hidden;text-overflow:ellipsis}
 .crumbs img{flex:none;height:1.6em;width:auto}   /* a season's logo, an album's cover */
@@ -368,14 +384,21 @@ details.epi[open]>summary{background:var(--band);color:var(--band-ink);border:1p
 .ph-row{display:flex}
 .ph-row>span{flex:none;padding:.2em .75em;font-size:.6875rem;line-height:1.5;font-weight:700;color:var(--band);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* language checkboxes, drawn as toggle pills */
-.langs{display:inline-flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+/* the language button (at the bar's right end) and the little box of choices it opens under it */
+.lang-wrap{position:relative;margin-left:auto}
+.lang-btn{display:inline-flex;align-items:center;gap:.4em}
+.lang-i{width:1.25em;height:1.25em;flex:none}
+.lang-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:grid;gap:6px;min-width:9em;padding:10px;
+  background:var(--paper);border:1px solid var(--tableborder);border-radius:10px;box-shadow:0 6px 20px rgb(60 40 110 / .22)}
+.lang-pop[hidden]{display:none}
+.lang-pop .lt span{flex:1}   /* each choice the box's full width */
 .lt{position:relative;display:inline-flex}
 .lt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .lt span{user-select:none}
 .lt span::before{content:"";display:inline-block;width:.6em;margin-right:.35em;text-align:center}
 .lt input:checked+span::before{content:"✓"}
 .lt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:520px){.langs{margin-left:0} .plate{font-size:var(--s2)}}
+@media (max-width:520px){.plate{font-size:var(--s2)}}
 
 /* the Notes dialog, opened from the bar */
 .notes-dlg{width:min(60em,calc(100vw - 24px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--tableborder);border-radius:12px;
@@ -446,6 +469,9 @@ td.xcol.cut:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .ref-go{flex:none;width:1.1em;color:var(--band)}
 .ref-i{display:block;width:1.1em;height:1.1em;transform:translateY(.18em)} .cd-i{overflow:visible}   /* a disc's outline isn't clipped at a fractional pixel */
 .ref-link:hover, .ref-link:hover *{color:var(--accent)}
+/* a split reference (a theme song: the CD to its album track, the text to the song): each half lights up on its own */
+.ref-link.split:hover, .ref-link.split:hover *{color:inherit} .ref-link.split>a{color:inherit;text-decoration:none}
+.ref-link.split>a:hover, .ref-link.split>a:hover *{color:var(--accent)} .ref-link.split>a:not(.ref-go):hover{text-decoration:underline}
 .refsep{color:var(--muted)}
 table.bk td.ref .refcode{white-space:nowrap}
 table.bk td.ref .refcode .src{display:inline;color:var(--muted)}
@@ -464,9 +490,21 @@ body.l-en:not(.l-ja):not(.l-ro) :is(td.ref, .uses-pop) .cv:is(.ce, .cj.or-en, .c
 .theme-note{display:grid;grid-template-columns:auto minmax(0,auto);column-gap:.6em;row-gap:.2em;justify-content:start;align-items:baseline}
 .theme-note .tn-l{grid-column:1} .theme-note .tn-w{color:var(--muted);font-size:.92em;white-space:normal} .theme-note .tn-p{grid-column:2;justify-self:start;white-space:nowrap}
 .theme-note .artist{display:inline;margin:0}
+@media (min-width:760px){.theme-note{grid-template-columns:auto auto} .theme-note :is(.tn-l, .tn-t), .theme-note .tn-t *{white-space:nowrap}}   /* each song on one line (each language's), except on a narrow screen */
 details.sg-also>summary{font-family:var(--body);font-size:var(--s-1);font-weight:400;color:var(--muted)}   /* the films' "also play in" list: a small toggle under the songs, its title in line with theirs */
 details.sg-also>ul{margin:0 0 .5em 29px}   /* the list under its title (summary padding 4px + chevron 13px + gap 12px) */
 /* the site's hover hint (a title attribute's text), quicker than the browser's own */
 .hover-tip{position:fixed;z-index:1000;max-width:min(26em, calc(100vw - 12px));padding:.3em .6em;border:1px solid var(--tableborder);border-radius:6px;
   background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--s-1);line-height:1.4;box-shadow:0 4px 14px rgb(0 0 0 / .18);pointer-events:none}
 .hover-tip[hidden]{display:none}
+
+/* Expand all / Collapse all: light-blue text with chevrons, above the first section and at the end of the where-you-are line */
+.all-tools{display:flex;gap:1.1em;align-items:center;justify-content:flex-end}
+.wrap>.all-tools{margin-bottom:2px;font-size:var(--s-1)}
+.all-btn{display:inline-flex;align-items:center;gap:.3em;padding:0;border:0;background:none;font:inherit;color:#4b93c4;cursor:pointer}
+.all-btn svg{width:1.15em;height:1.15em;flex:none}
+.all-btn:hover{color:var(--accent)}
+.crumbs .all-tools{flex:none;margin-left:auto;padding-left:1em}
+.crumbs .all-btn{flex:none;min-width:0;overflow:visible;color:#4b93c4;font-weight:400}
+.crumbs .all-btn:hover{color:var(--accent)}
+@media (max-width:600px){.crumbs .all-btn .lbl{display:none}}   /* on a phone, just the chevrons there (their names in the tooltip) */

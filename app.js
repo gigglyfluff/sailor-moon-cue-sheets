@@ -161,6 +161,7 @@ label('mastTitle', {albums: UI.albumsMast, songs: UI.songsMast, tv: UI.tvMast, f
 /* the intro line under the title; the notes are in the Editor's Notes panel under Notes */
 const ED_NOTES = [
   'The BGM Lists and Cue Sheets are transcribed as printed in the Sailor Moon Memorial Music Box booklet. Many thanks to <a href="https://sailormusic.net/guide-to-sailor-moon-music-cues/" target="_blank" rel="noopener">sailormusic.net</a> for providing the scans of the booklet!<ul class="ed-sub"><li>Columns that are not in the booklet have been added in some places (shaded green, under an “Added by this site” heading):<ul class="ed-sub"><li>Notes, with corrections and their sources</li><li>CD / Track, showing which disc and track each piece is on, with any corrections applied (the cover links to the album and the track number to the track, on the Albums page)</li><li>Uses, listing every episode and film that uses a piece</li><li>Related, linking each piece to its other versions (full, karaoke and instrumental versions, edits, other recordings) and to the songs whose melodies it uses</li></ul></li><li>半 in the original means "and a half": 28"半 is 28.5 seconds. When the 日本語 button is off, times are shown as decimals.</li></ul>',
+  'Japanese and romaji are available for most of the transcribed text; they can be toggled using the language button in the upper right. Some of our original comments are only available in English.',
   'English episode titles are Viz Media\'s official translations, as listed on <a href="https://www.hulu.com/series/sailor-moon-4e1c9108-f973-48fb-8824-a69280ca0438" target="_blank" rel="noopener">Hulu</a>.',
   'Thanks to <a href="https://vgmdb.net/" target="_blank" rel="noopener">VGMdb</a> for providing high-quality scans of the album covers, booklets, and tray cards. Our Japanese album and track names are transcribed directly from those scans.',
   'Thanks to <a href="https://threelights.net/gallery/index.php?cat=11" target="_blank" rel="noopener">threelights.net</a> for its scans of the original 3-inch singles. The La Soldier single\'s cover, track names and credits (the lyric sheet\'s 作詩, 作曲 and 編曲 lines) are transcribed from those scans.',
@@ -229,7 +230,10 @@ const GLOSSARY = [
 const glossary = () => `<table class="gloss"><thead><tr><th>${en('Term')}</th><th>${en('In the Memorial Music Box booklet')}</th><th>${en('Meaning')}</th></tr></thead><tbody>`
   + [...GLOSSARY].sort((x, y) => x[2].localeCompare(y[2], 'en', {sensitivity: 'base'})).map(([tj, , te, de]) => `<tr><th scope="row">${en(esc(te))}</th><td lang="ja" translate="no">${esc(tj)}</td><td>${en(esc(de[0].toUpperCase() + de.slice(1)))}</td></tr>`).join('')
   + '</tbody></table>';
-label('notesBtn', UI.notes); label('openAll', UI.openAll); label('closeAll', UI.closeAll);
+label('notesBtn', UI.notes);
+/* the Expand all / Collapse all pair: chevrons pointing apart (open) and together (close) */
+const ALL_TOOLS = [['open', UI.openAll, 'M7 9.5l5-5 5 5M7 14.5l5 5 5-5'], ['close', UI.closeAll, 'M7 4.5l5 5 5-5M7 19.5l5-5 5 5']]
+  .map(([k, t, d]) => `<button type="button" class="all-btn" data-all="${k}" title="${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">${en(esc(t))}</span></button>`).join('');
 
 /* ---------- builders ---------- */
 /* One cell, every enabled language stacked in it (Japanese, then romaji, then English).
@@ -618,7 +622,24 @@ const pageTag = (a, b) => `<div class="page">${b && b !== a ? 'pp. ' + a + '–'
 const headPart = x => [x[0].split('※')[0].trim(), x[1].split('※')[0].trim().replace(/\.$/, ''), x[2].split(' ※')[0].trim().replace(/\.$/, '')];
 const plainNotes = D.notes.filter(n => !n.h);
 const headings = D.notes.filter(n => n.h);
-function noteBlock(list){ return list.map(n => `<p class="note">${tx(n.x, null, 'full')}</p>`).join(''); }
+/* the booklet's notes under a table (or atop a page): one note as is; several grouped by language, all the Japanese
+   notes, then all the romaji, then all the English, each note its own paragraph within them */
+function noteBlock(list){
+  if (list.length < 2) return list.map(n => `<p class="note">${tx(n.x, null, 'full')}</p>`).join('');
+  const t = document.createElement('template');
+  const parts = list.map(n => {
+    t.innerHTML = tx(n.x, null, 'full');
+    const g = c => t.content.firstElementChild.querySelector(':scope>.' + c);
+    return {ja: g('ja'), ro: g('ro'), en: g('en')};
+  });
+  const latin = p => p.ja.classList.contains('or-ro');   // Japanese in Latin letters: it is its own romaji
+  const anyRo = parts.some(p => p.ro || latin(p));
+  // romaji on, for a note with none: its Japanese if that's in Latin letters, else its English stands in (as for one note)
+  const col = f => parts.map(p => `<span class="np">${f(p)}</span>`).join('');
+  return `<p class="note grouped"><span class="tx full"><span class="ja" lang="ja" translate="no">${col(p => p.ja.innerHTML)}</span>`
+    + (anyRo ? `<span class="ro" translate="no">${col(p => (p.ro || (latin(p) ? p.ja : p.en)).innerHTML)}</span>` : '')
+    + `<span class="en">${col(p => p.en.innerHTML)}</span></span></p>`;
+}
 const bookNotes = D.notes.filter(n => n.x[0].includes('※')).map(n => {
   const k = n.x[0].indexOf('※'); const r = n.x[1].indexOf('※'); const e = n.x[2].indexOf('※');
   return {...n, x: [n.x[0].slice(k), r >= 0 ? n.x[1].slice(r) : n.x[1], e >= 0 ? n.x[2].slice(e) : n.x[2]]};
@@ -640,11 +661,14 @@ function catHtml(c, heart = true){
 function renderBgm(s){
   let html = `<div class="bgm-head"><div class="sheets">`;
   if (s.img) html += `<img src="${s.img}" alt="${esc(s.alt)}" loading="lazy">`;
-  if (s.img2) html += `<img src="${s.img2}" alt="${esc(s.alt2)}" loading="lazy">`;
   html += '</div></div><div class="cats">';
-  let lastSession = null;
+  let lastSession = null, sessions = 0;
   s.cats.forEach(c => {
-    if (c.g && JSON.stringify(c.g) !== lastSession) { html += `<div class="session"><span>${stack(c.g)}</span></div>`; lastSession = JSON.stringify(c.g); }
+    if (c.g && JSON.stringify(c.g) !== lastSession) {
+      // a second drawing (Sailor Stars: the additions list's cover) heads the second recording session, the part it covers
+      if (++sessions === 2 && s.img2) html += `<div class="bgm-head later"><div class="sheets"><img src="${s.img2}" alt="${esc(s.alt2)}" loading="lazy"></div></div>`;
+      html += `<div class="session"><span>${stack(c.g)}</span></div>`; lastSession = JSON.stringify(c.g);
+    }
     html += catHtml(c);
   });
   html += '</div>';
@@ -1140,6 +1164,7 @@ document.addEventListener('keydown', e => {
   // a season's logo, or an album's thumbnail (which gets the albums' thin blue frame)
   const picture = sum => { const i = sum.querySelector('img.al-th, img:not(.al-full)');
     return i ? `<img src="${esc(i.getAttribute('src'))}" alt=""${sum.querySelector('.al-title') ? ' class="cover"' : ''}>` : ''; };
+  const tools = `<span class="all-tools">${ALL_TOOLS}</span>`;
   const TO_TOP = '<button type="button" class="to-top" data-top title="Back to the top" aria-label="Back to the top">'
     + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1z" fill="currentColor"/>'
     + '<path d="M18.2 3.2l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="currentColor"/></svg></button><span aria-hidden="true">›</span>';   // a crescent and a twinkle
@@ -1183,7 +1208,7 @@ document.addEventListener('keydown', e => {
       crumbs.hidden = !list.length;
       if (bar.classList.contains('compact') === crumbs.hidden) compact(!crumbs.hidden);
       crumbs.innerHTML = TO_TOP + list.map(([t, , img = ''], i) =>   // table headings have no picture
-         `<button type="button" data-i="${i}" title="Back to ${esc(t)}">${img}<span>${esc(t)}</span></button>`).join('<span aria-hidden="true">›</span>');
+         `<button type="button" data-i="${i}" title="Back to ${esc(t)}">${img}<span>${esc(t)}</span></button>`).join('<span aria-hidden="true">›</span>') + tools;
     }
     pinHeads(table);
   }
@@ -1670,20 +1695,30 @@ const singerCredit = g => { const p = g && keyPlace(g.p[0][0]), o = p && parseCd
 /* credits as one, in each language: a vocal credit, the tray card's other credits, an arranger from the theme data... */
 const joinCredits = (...cs) => { const l = cs.filter(Boolean).map(tri); return l.length ? [0, 1, 2].map(i => l.map(c => c[i]).join(i ? '; ' : '　')) : null; };
 /* the TV page's season: its opening and ending themes (which the cue sheets don't list), each linked to its album track */
+/* a song's version row on the songs page (sg-moonlight-legend-0: the DALI TV size, -1: the Moon Lips one…), by its album
+   place; the song itself when the place isn't one of its versions */
+function versionRow(sid, place){
+  const song = D.songs.find(x => x.id === sid), n = song ? songVersions(song).findIndex(v => keyPlace(v.key) === place) : -1;
+  return n >= 0 ? `sg-${sid}-${n}` : `song-${sid}`;
+}
 function seasonThemes(sid){
   // one grid for them all, so the songs line up whatever the labels' widths
   const items = (D.themes || []).filter(t => t.s === sid).map(t => {
     const label = `<span class="tn-l" title="${t.l ? 'The ending of this episode; its cue sheet lists it' : "Heard in every episode; the cue sheets don't list it"}">${en((t.r === 'opening' ? 'Opening theme' : 'Ending theme') + (t.a ? (t.a === t.b ? `, ep ${t.a}` : `, eps ${t.a}–${t.b}`) : '') + (t.a && t.o ? ' &amp; SP' : '') + ':')}</span>`;
     // a version on no album: the song, linked to the songs page, then what it is
     if (!t.p) { const g = D.songs.find(x => x.id === t.g), tt = tri(g.t), at = joinCredits(singerCredit(g), t.c);
-      return label + `<a class="go ref-link tn-t" href="${esc(SONGS_PAGE)}#song-${esc(g.id)}" title="Show on the songs page"><span class="ref-go">${NO_CD_ICON}</span><span>${stack(tt.map((x, i) => esc(x) + (at ? ` <span class="artist">(${esc(at[i])})</span>` : '')), h => h)}</span></a>`; }
+      const own = D.themes.filter(x => !x.l && !x.p && x.g === g.id && x.w).indexOf(t);   // its row on the songs page (sgx-…), in THEME_SONG's order
+      return label + `<a class="go ref-link tn-t" href="${esc(SONGS_PAGE)}#${own >= 0 ? `sgx-${esc(g.id)}-${own}` : `song-${esc(g.id)}`}" title="Show on the songs page"><span class="ref-go">${NO_CD_ICON}</span><span>${stack(tt.map((x, i) => esc(x) + (at ? ` <span class="artist">(${esc(at[i])})</span>` : '')), h => h)}</span></a>`; }
     const o = parseCd(t.p), title = o && ALBUMS[o.code]?.t[o.key], ar = o && ALBUMS[o.code]?.ar?.[o.key];
     // each language on its own line: the title, then who sings it
     const tt = title ? tri(title) : ['', '', ''], at = joinCredits(ar, t.c);
     const name = title ? stack(tt.map((x, i) => esc(x) + (at ? ` <span class="artist">(${esc(at[i])})</span>` : '')), h => h) : '';
     return label
-      // as the albums page's BGM list links: an icon (a CD), then the text, no underline until hovered; to the album track
-      + (title ? `<a class="go ref-link tn-t" href="${esc(ALBUMS_PAGE)}#${esc(trackId(o.code, o.key))}" title="${esc(placeLabel(t.p).replace(/<[^>]+>/g, ''))}: show on the albums page"><span class="ref-go">${CD_ICON}</span><span>${name}</span></a>` : `<span class="tn-t">${placeLabel(t.p)}</span>`)
+      // as the albums page's BGM list links: an icon (a CD), then the text, no underline until hovered. Two links: the CD
+      // to the album track, the text to the song on the songs page (both to the track for a recording of no song there)
+      + (title ? (sg => { const track = `${esc(ALBUMS_PAGE)}#${esc(trackId(o.code, o.key))}`, place = esc(placeLabel(t.p).replace(/<[^>]+>/g, ''));
+          return `<span class="ref-link tn-t split"><a class="go ref-go" href="${track}" title="${place}: show on the albums page" aria-label="${place}">${CD_ICON}</a>`
+            + `<a class="go" href="${sg ? `${esc(SONGS_PAGE)}#${versionRow(sg, t.p)}` : track}" title="${sg ? 'Show this version on the songs page' : `${place}: show on the albums page`}">${name}</a></span>`; })(t.g || songsOf([t.p])[0]) : `<span class="tn-t">${placeLabel(t.p)}</span>`)
       + (t.w && !t.c ? `<span class="tn-p tn-w">${en(esc(t.w))}</span>` : '');
   }).join('');
   return items ? `<div class="note theme-note" id="themes-${esc(sid)}">${items}</div>` : '';   // id: so Back from the album track it links to returns here
@@ -1718,8 +1753,11 @@ function buildEpisode(d){
 document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('epi') && d.open) buildEpisode(d); }, true);
 
 /* ---------- expand / collapse ---------- */
-document.getElementById('openAll').onclick = () => document.querySelectorAll('details').forEach(d => d.open = true);
-document.getElementById('closeAll').onclick = () => document.querySelectorAll('details').forEach(d => d.open = false);
+/* Expand all / Collapse all: light-blue text buttons just above the page's first section, and again at the end of the
+   where-you-are line while it shows (ALL_TOOLS, added there each time the line is redrawn) */
+document.addEventListener('click', e => { const b = e.target.closest('[data-all]'); if (b) document.querySelectorAll('details').forEach(d => d.open = b.dataset.all === 'open'); });
+{ const first = document.querySelector('#app>details');
+  if (first) first.insertAdjacentHTML('beforebegin', `<div class="all-tools">${ALL_TOOLS}</div>`); }
 
 /* ---------- language checkboxes ---------- */
 const langBox = document.getElementById('langs'), langInputs = [...langBox.querySelectorAll('input')];
@@ -1728,7 +1766,15 @@ function setLangs(on){
   // the page's main language (for screen readers and font choice): Japanese only when English is off
   document.documentElement.lang = on.includes('ja') && !on.includes('en') ? 'ja' : 'en';
   langInputs.forEach(i => { i.checked = on.includes(i.dataset.l); });
+  // the button shows what's on, in short: 日 · RŌ · EN
+  langNow.textContent = ['ja', 'ro', 'en'].filter(l => on.includes(l)).map(l => ({ja: '日', ro: 'RŌ', en: 'EN'})[l]).join(' · ');
 }
+/* the language button opens its little box of choices under it; a click outside, Escape or the button again closes it */
+const langBtn = document.getElementById('langBtn'), langNow = document.getElementById('langNow');
+const showLangs = open => { langBox.hidden = !open; langBtn.setAttribute('aria-expanded', open); if (open) langInputs.find(i => i.checked)?.focus(); };
+langBtn.addEventListener('click', () => showLangs(langBox.hidden));
+document.addEventListener('click', e => { if (!langBox.hidden && !e.target.closest('.lang-wrap')) showLangs(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !langBox.hidden) { showLangs(false); langBtn.focus(); } });
 /* the page opens in English; a choice the reader makes is remembered for later visits */
 langBox.addEventListener('change', e => {
   const on = langInputs.filter(i => i.checked).map(i => i.dataset.l);
@@ -1969,4 +2015,22 @@ if (matchMedia('(hover: hover)').matches) {
   });
   ['scroll', 'mousedown', 'keydown'].forEach(t => addEventListener(t, hide, true));
   document.addEventListener('mouseleave', hide);
+}
+
+/* the content's white panel (.wrap) widens with an open table wider than the page (the page then scrolls sideways
+   as a whole), so the background pattern doesn't show beside the table; checked whenever the content changes size */
+{
+  const app = document.getElementById('app');
+  if (app && window.ResizeObserver) {
+    const fit = () => {
+      app.style.minWidth = '';
+      const over = app.scrollWidth > app.clientWidth + 1;   // something sticks out past the panel
+      // the panel's width: its content's, with the same room on the right as on the left, and its side bands
+      const cs = getComputedStyle(app), px = k => parseFloat(cs[k]) || 0;
+      app.style.minWidth = over ? Math.ceil(app.scrollWidth + px('paddingRight') + px('borderLeftWidth') + px('borderRightWidth')) + 'px' : '';
+    };
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(app);
+    addEventListener('resize', fit); addEventListener('load', fit); document.fonts?.ready.then(fit);
+    document.addEventListener('toggle', () => requestAnimationFrame(fit), true);   // a section opened or closed
+  }
 }
